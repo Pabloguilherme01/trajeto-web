@@ -10,9 +10,10 @@ export function selectWeeklyPriceSource(html, pageUrl) {
     try { filename = decodeURIComponent(url.pathname).split("/").find(part => /\.(xlsx?|xlsm)$/i.test(part)) ?? ""; }
     catch { continue; }
     if (!/\.(xlsx?|xlsm)$/i.test(filename) || !/posto|revend/i.test(filename)) continue;
-    const dates = filename.match(/(\d{4}-\d{2}-\d{2})[_-](\d{4}-\d{2}-\d{2})/);
+    const dates = filename.match(/(\d{4}[-_]\d{2}[-_]\d{2})[-_](\d{4}[-_]\d{2}[-_]\d{2})/);
     if (!dates) continue;
-    const [, start, end] = dates;
+    const start = dates[1].replace(/_/g, "-");
+    const end = dates[2].replace(/_/g, "-");
     if ([start, end].some(date => !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) || start > end) continue;
     const format = date => date.split("-").reverse().join("/");
     candidates.push({ sourceUrl: url.href, referencePeriod: format(start) + " a " + format(end), end, start });
@@ -48,4 +49,36 @@ export function normalizeAnpCnpj(value) {
   }
   const digits = String(value ?? "").replace(/\D/g, "");
   return digits.length === 14 && /[1-9]/.test(digits) ? digits : "";
+}
+
+const TRANSIENT_NETWORK_CODES = new Set([
+  "ECONNRESET",
+  "ECONNREFUSED",
+  "ECONNABORTED",
+  "EAI_AGAIN",
+  "ENETUNREACH",
+  "EHOSTUNREACH",
+  "ETIMEDOUT",
+  "EPIPE",
+  "ENOTFOUND",
+  "UND_ERR_CONNECT_TIMEOUT",
+  "UND_ERR_HEADERS_TIMEOUT",
+  "UND_ERR_BODY_TIMEOUT",
+  "UND_ERR_SOCKET",
+  "UND_ERR_SOCKET_CLOSED",
+]);
+
+export function isTransientGovFetchError(error) {
+  const seen = new Set();
+  const pending = [error];
+  while (pending.length) {
+    const current = pending.pop();
+    if (!current || typeof current !== "object" || seen.has(current)) continue;
+    seen.add(current);
+    if (typeof current.code === "string" && TRANSIENT_NETWORK_CODES.has(current.code)) return true;
+    if (current.name === "TimeoutError" || current.name === "AbortError") return true;
+    if (current.cause) pending.push(current.cause);
+    if (Array.isArray(current.errors)) pending.push(...current.errors);
+  }
+  return error instanceof TypeError && /fetch failed/i.test(String(error.message ?? ""));
 }

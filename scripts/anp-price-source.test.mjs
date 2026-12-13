@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { selectWeeklyPriceSource, isAguasLindasPriceRow, findWeeklyPriceHeader, normalizeAnpCnpj } from "./anp-price-source.mjs";
+import { selectWeeklyPriceSource, isAguasLindasPriceRow, findWeeklyPriceHeader, normalizeAnpCnpj, isTransientGovFetchError } from "./anp-price-source.mjs";
 const page = "https://www.gov.br/anp/pt-br/precos";
 
 test("selects the newest dated workbook and derives its own period", () => {
@@ -33,6 +33,15 @@ test("recognizes a dated workbook followed by a Plone download path", () => {
   const url = "https://www.gov.br/anp/revendas_lpc_2026-09-27_2026-10-03.xlsx/@@download/file";
   assert.equal(selectWeeklyPriceSource(`<a href="${url}">file</a>`, page).sourceUrl, url);
 });
+test("prefers the newest underscore-dated revendas file over an older hyphenated week", () => {
+  const older = "https://www.gov.br/anp/revendas_lpc_2026-10-04_2026-10-10.xlsx";
+  const current = "https://www.gov.br/anp/revendas_lpc_2026_11_22-2026_11_28.xlsx";
+  assert.deepEqual(selectWeeklyPriceSource(`<a href="${older}">old</a><a href="${current}">new</a>`, page), {
+    sourceUrl: current,
+    referencePeriod: "22/11/2026 a 28/11/2026",
+  });
+  assert.throws(() => selectWeeklyPriceSource(`<a href="https://www.gov.br/anp/revendas_lpc_2026_02_30-2026_03_06.xlsx">bad</a>`, page), /período verificável/);
+});
 
 test("finds the reseller header after the report cover rows", () => {
   const rows = [["AGÊNCIA NACIONAL DO PETRÓLEO"], ["PERÍODO: 27/09/2026 A 03/10/2026"], [], ["CNPJ", "RAZÃO", "MUNICÍPIO", "ESTADO", "PRODUTO", "PREÇO DE REVENDA"]];
@@ -51,6 +60,26 @@ test("restores leading zeroes only for numeric Excel CNPJs", () => {
   assert.equal(normalizeAnpCnpj(2316635000128), "02316635000128");
   assert.equal(normalizeAnpCnpj("02.316.635/0001-28"), "02316635000128");
   for (const value of ["2316635000128", null, 0, "00000000000000", -1, 1.5, Number.MAX_SAFE_INTEGER + 1, "unknown"]) assert.equal(normalizeAnpCnpj(value), "");
+});
+
+test("treats connection resets and timeouts as transient and keeps HTTP or parse failures fatal", () => {
+  const reset = new TypeError("fetch failed");
+  reset.cause = Object.assign(new Error("read ECONNRESET"), { code: "ECONNRESET", errno: -104, syscall: "read" });
+  assert.equal(isTransientGovFetchError(reset), true);
+  const timeout = new Error("The operation was aborted due to timeout");
+  timeout.name = "TimeoutError";
+  assert.equal(isTransientGovFetchError(timeout), true);
+  const aggregate = new AggregateError([Object.assign(new Error("connect timeout"), { code: "UND_ERR_CONNECT_TIMEOUT" })]);
+  assert.equal(isTransientGovFetchError(aggregate), true);
+  for (const error of [
+    new Error("ANP preços HTTP 404"),
+    new Error("Planilha ANP HTTP 503"),
+    new Error("Planilha semanal da ANP com período verificável não localizada na página."),
+    new Error("Cabeçalho da planilha de revendas ANP não reconhecido; snapshot preservado."),
+    new TypeError("Cannot read properties of undefined"),
+  ]) {
+    assert.equal(isTransientGovFetchError(error), false);
+  }
 });
 
 test("ignores malformed links while retaining a valid official workbook", () => {

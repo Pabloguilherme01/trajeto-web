@@ -27,7 +27,7 @@
     "test:e2e:pages": "playwright test --config=playwright.pages.config.ts",
     "check:zero-cost": "node scripts/check-zero-cost-core.mjs",
     "audit:service-links": "tsx scripts/audit-public-service-links.ts",
-    "test:anp-source": "node --test scripts/anp-price-source.test.mjs"
+    "test:anp-source": "node --test scripts/anp-price-source.test.mjs scripts/sync-anp-prices-aguas-lindas.test.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1147.0",
