@@ -9,6 +9,7 @@ import { buildLocationEntity } from "@/lib/stationEntity";
 import { getOfflineAnpSnapshot } from "@/lib/stationMapOffline";
 import { groupAnpFuelRows, normalizeAnpFuelRow, type AnpFuelRow } from "@shared/anpRevendedores";
 import { indexAnpPricesByCnpj, loadAguasLindasAnpPrices, type AnpPriceSnapshot } from "@/lib/anpPrices";
+import { normalizeStationCnpj } from "@/lib/stationListControls";
 import { toast } from "sonner";
 
 export default function Local() {
@@ -47,18 +48,23 @@ export default function Local() {
     return () => { active = false; };
   }, [local, anpRows.length]);
 
+  const cnpj = normalizeStationCnpj(local?.cnpj);
+  const placeId = "aguas-lindas:" + cnpj;
   const anp = useMemo(() => {
-    if (!local) return null;
-    return groupAnpFuelRows(anpRows).find(item => item.cnpj === local.cnpj) ?? null;
-  }, [local, anpRows]);
+    if (cnpj.length !== 14) return null;
+    return groupAnpFuelRows(anpRows).find(item => item.cnpj === cnpj) ?? null;
+  }, [cnpj, anpRows]);
 
-  const price = useMemo(
-    () => indexAnpPricesByCnpj(priceSnapshot?.data ?? []).get(local?.cnpj ?? "")?.[0] ?? null,
-    [local?.cnpj, priceSnapshot],
-  );
+  const price = useMemo(() => {
+    if (!priceSnapshot || cnpj.length !== 14) return null;
+    const records = priceSnapshot.data
+      .filter(row => normalizeStationCnpj(row.cnpj) === cnpj)
+      .map(row => ({ ...row, cnpj }));
+    return indexAnpPricesByCnpj(records).get(cnpj)?.[0] ?? null;
+  }, [cnpj, priceSnapshot]);
 
   const entity = local ? buildLocationEntity(local, anp, price) : null;
-  const isSaved = local ? saved.some(item => item.placeId === "aguas-lindas:" + local.cnpj) : false;
+  const isSaved = local ? saved.some(item => item.placeId === placeId) : false;
 
   if (!local || !entity) {
     return (
@@ -85,7 +91,7 @@ export default function Local() {
   const toggleSaved = () => {
     if (!entity.coordinates) return;
     const result = toggleMobileStationFavorite({
-      placeId: "aguas-lindas:" + local.cnpj,
+      placeId,
       name: entity.name,
       address: entity.address,
       lat: entity.coordinates.lat,
@@ -156,7 +162,7 @@ export default function Local() {
               <div className="flex justify-between gap-3"><dt>CNPJ</dt><dd className="font-black text-white">{local.cnpj}</dd></div>
               <div className="flex justify-between gap-3"><dt>Bairro</dt><dd className="text-right font-bold text-white">{entity.neighborhood || "não informado"}</dd></div>
               <div className="flex justify-between gap-3"><dt>Nome jurídico</dt><dd className="text-right font-bold text-white">{local.legalName}</dd></div>
-              <div className="flex justify-between gap-3"><dt>Atualização</dt><dd className="text-right font-bold text-white">{entity.updatedAt ? new Date(entity.updatedAt).toLocaleDateString("pt-BR") : "não informada"}</dd></div>
+              <div className="flex justify-between gap-3"><dt>{anp ? "Data de obtenção ANP" : "Atualização"}</dt><dd className="text-right font-bold text-white">{anp ? anp.dataObtencao || "não informada" : entity.updatedAt?.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3/$2/$1") || "não informada"}</dd></div>
             </dl>
           </article>
 
@@ -190,9 +196,15 @@ export default function Local() {
         <section className="mt-3 rounded-[1.35rem] border border-white/8 bg-[#121B22] p-4">
           <p className="text-[0.52rem] font-black uppercase tracking-[.14em] text-white/35">Dados e confiança</p>
           <p className="mt-2 text-xs leading-relaxed text-white/50">{local.sourceNote}</p>
-          <p className="mt-2 text-xs text-white/45">Cadastro: {local.dataOrigin === "ANP" ? "ANP" : local.dataOrigin === "cross-check" ? "dados cruzados" : "catálogo local"}.</p>
-          <p className="mt-1 text-xs text-white/45">
-            Preço individual: {price ? price.salePrice.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) + "/" + price.unit : "não disponível"}.
+          <p className="mt-2 text-xs text-white/45">Cadastro: {anp || local.dataOrigin === "ANP" ? "ANP" : local.dataOrigin === "cross-check" ? "dados cruzados" : "catálogo local"}.</p>
+          <p className="mt-2 break-words text-sm text-white/80">
+            {price ? (
+              <>
+                Referência histórica ANP · {price.produto} · {price.referencePeriod.trim() || priceSnapshot?.referencePeriod}.
+                {" "}{price.salePrice.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}/{price.unit}.
+                {" "}Confirme o preço atual no posto.
+              </>
+            ) : "Preço individual: não disponível."}
           </p>
           {local.mapData && <p className="mt-1 text-xs text-white/45">Referência de mapas observada em {local.mapData.observedAt || "data não informada"}; não substitui cadastro ANP.</p>}
         </section>
