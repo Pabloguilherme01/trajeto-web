@@ -322,6 +322,12 @@ export default function SearchPage() {
   };
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    // Repeating a filtered search must not opt into the full business catalog.
+    if (query && input.trim() === query && searchType !== "todos") {
+      setInput(query);
+      rememberSearch(query);
+      return;
+    }
     search(input);
   };
   const openGoogleMapsSearch = (value: string) => {
