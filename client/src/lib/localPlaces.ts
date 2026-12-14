@@ -1,4 +1,4 @@
-import { matchesCatalogText } from "./catalogSearch";
+import { createCatalogMatcher } from "./catalogSearch";
 
 export type LocalPlaceCategory = "alimentacao" | "compras" | "servicos" | "referencia";
 
@@ -367,9 +367,11 @@ export function getLocalPlaces(category: LocalPlaceCategory) {
   return LOCAL_PLACES.filter(place => place.category === category);
 }
 
+const matchPlace = createCatalogMatcher<LocalPlace>(place => [
+  place.name, place.detail, place.address, place.category, ...(place.tags ?? []),
+]);
+
 export function searchLocalPlaces(query = "", category?: LocalPlaceCategory) {
-  return LOCAL_PLACES.filter(place => {
-    if (category && place.category !== category) return false;
-    return matchesCatalogText(query, [place.name, place.detail, place.address, place.category, ...(place.tags ?? [])]);
-  });
+  const matches = matchPlace(query);
+  return LOCAL_PLACES.filter(place => (!category || place.category === category) && matches(place));
 }

@@ -18,8 +18,29 @@ export function matchesCatalogTerms(
   });
 }
 
+function catalogTerms(query: string) {
+  return normalizeCatalogText(query).replace(/[ºª]/g, "").split(" ").filter(Boolean);
+}
+
+// Only for immutable bundled records. No query strings or result arrays are retained.
+export function createCatalogMatcher<T extends object>(fields: (item: T) => Array<string | undefined>) {
+  const indexes = new WeakMap<T, ReturnType<typeof createCatalogSearchIndex>>();
+  return (query: string) => {
+    const terms = catalogTerms(query);
+    return (item: T) => {
+      if (!terms.length) return true;
+      let index = indexes.get(item);
+      if (!index) {
+        index = createCatalogSearchIndex(fields(item));
+        indexes.set(item, index);
+      }
+      return matchesCatalogTerms(terms, index);
+    };
+  };
+}
+
 export function matchesCatalogText(query: string, values: Array<string | undefined>) {
-  const terms = normalizeCatalogText(query).replace(/[ºª]/g, "").split(" ").filter(Boolean);
+  const terms = catalogTerms(query);
   if (!terms.length) return true;
   return matchesCatalogTerms(terms, createCatalogSearchIndex(values));
 }
