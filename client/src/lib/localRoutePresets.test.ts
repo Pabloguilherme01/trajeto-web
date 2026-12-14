@@ -10,8 +10,8 @@ describe("local route presets", () => {
   it.each([
     ["caps", "01/10/2026", "14/12/2026"],
     ["esf-barragem-v", undefined, "09/10/2026"],
-    ["secretaria-agricultura-abastecimento", "07/10/2026", undefined],
-    ["educacao-estado", undefined, undefined],
+    ["secretaria-agricultura-abastecimento", "07/10/2026", "14/12/2026"],
+    ["educacao-estado", undefined, "14/12/2026"],
   ])("preserva consulta e conferência separadas para %s", (id, verifiedAt, sourceCheckedAt) => {
     const destination = ALL_LOCAL_ROUTE_DESTINATIONS.find(item => item.id === id);
     expect(destination).toBeDefined();
@@ -55,6 +55,18 @@ describe("local route presets", () => {
       id: "centro", label: "Centro", detail: "Região central da cidade",
       destination: "Centro, Águas Lindas de Goiás, GO", category: "centro",
     });
+  });
+
+  it("leva o endereço revisado da 17ª DRP ao atalho de rota sem duplicar o destino", () => {
+    const service = PUBLIC_SERVICES.find(item => item.id === "pcgo-17-drp")!;
+    const preset = LOCAL_ROUTE_PRESETS.find(item => item.id === "drp-17")!;
+    expect(preset).toMatchObject({
+      id: "drp-17", label: "17ª DRP", category: "servicos",
+      destination: service.mapQuery, sourceUrl: service.sourceUrl,
+      sourceCheckedAt: service.sourceCheckedAt,
+    });
+    expect(preset.destination).toContain("Jardim Pérola II, Quadra 55, Lote 08");
+    expect(ALL_LOCAL_ROUTE_DESTINATIONS.some(item => item.id === service.id)).toBe(false);
   });
 
   it("classifies derived health services in their actual destination category", () => {

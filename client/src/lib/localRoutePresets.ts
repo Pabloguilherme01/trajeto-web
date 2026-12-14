@@ -62,7 +62,7 @@ const CITY_ROUTE_PRESETS: LocalRoutePreset[] = [
   { id: "esf-pinheiro-i", label: "ESF Pinheiro I", detail: "Saúde básica · Pinheiro I", destination: "ESF Pinheiro I, Águas Lindas de Goiás, GO", category: "saude" },
   { id: "esf-setor-ii", label: "ESF Setor II", detail: "Saúde básica · Setor II", destination: "ESF Setor II, Águas Lindas de Goiás, GO", category: "saude" },
   { id: "esf-setor-09", label: "ESF Setor 09", detail: "Saúde básica · Setor 09", destination: "ESF Setor 09, Águas Lindas de Goiás, GO", category: "saude" },
-  { id: "drp-17", label: "17ª DRP", detail: "Polícia Civil · delegacia regional", destination: "17ª Delegacia Regional de Polícia, Águas Lindas de Goiás, GO", category: "servicos" },
+  { id: "drp-17", label: "17ª DRP", detail: "Polícia Civil · delegacia regional", destination: "17ª Delegacia Regional de Polícia, Jardim Pérola II, Quadra 55, Lote 08, Águas Lindas de Goiás, GO", category: "servicos" },
   { id: "superintendencia-transito", label: "Superintendência de Trânsito", detail: "Atendimento de mobilidade urbana", destination: "Superintendência Municipal de Trânsito, Águas Lindas de Goiás, GO", category: "transporte" },
   { id: "cepm-aguas-lindas", label: "CEPM Águas Lindas", detail: "Educação estadual · Colégio Militar", destination: "Colégio Estadual da Polícia Militar de Goiás de Águas Lindas, GO", category: "educacao" },
   { id: "paulo-freire", label: "Colégio Paulo Freire", detail: "Educação estadual", destination: "Colégio Estadual Paulo Freire, Águas Lindas de Goiás, GO", category: "educacao" },

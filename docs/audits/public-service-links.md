@@ -2,7 +2,54 @@
 
 O catálogo de serviços públicos utiliza URLs e datas declaradas em `client/src/lib/publicServices.ts`. Essa auditoria **não corrige os cadastros automaticamente** e não deve transformar falhas de conexão temporárias em remoções de serviços.
 
-## Consulta de conteúdo em 14/12/2026
+## Revisão das 96 pendências em 14/12/2026
+
+A segunda rodada leu as fontes correspondentes às 96 fichas que continuavam
+sem data de consulta na PR #586. Foi possível registrar `sourceCheckedAt` em
+92 delas. O catálogo agora possui **153 de 157 fichas com data de consulta**;
+as quatro restantes permanecem sem data porque o conteúdo específico não pôde
+ser lido. Não foram alteradas as datas de conferência anteriores em `verifiedAt`.
+
+O [registro por ficha](public-service-source-review-2026-12-14.json) reúne as
+URLs consultadas, os campos sustentados, as alterações e as limitações. Das
+96 fichas desta rodada, 72 têm conteúdo suficiente para os campos indicados,
+20 têm consulta parcial ou fontes divergentes e quatro estão bloqueadas.
+Esses estados descrevem a revisão documental, sem certificar atendimento
+efetivo. Uma consulta parcial recebe data somente quando houve leitura do
+conteúdo pertinente, com a limitação registrada.
+
+Foram corrigidos conteúdos de 36 fichas, além das datas. Entre os ajustes:
+
+- A [lista da PCGO de junho de 2026](https://goias.gov.br/policiacivil/wp-content/uploads/sites/71/2026/06/Lista-Telefonica-2026.pdf), páginas 3 e 11, sustenta o endereço e o celular da 17ª DRP. O catálogo e o atalho de rota usam o mesmo endereço. A divergência com a página de regionais permanece avisada.
+- O [diretório do Detran](https://goias.gov.br/detran/telefones-enderecos-e-horarios-de-atendimento/) informa endereço, e-mail e horário da Ciretran de Águas Lindas, mas a lista como sem telefone. O número antigo deixou de ser oferecido na ficha, sem afirmar que foi desativado.
+- A ficha do SEI passa a apresentar cadastro e suporte ao usuário externo. O link de ação aponta ao sistema SEI, e os contatos vêm da [página municipal do CPD](https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-administracao/assessoria-de-gestao-de-informacao-transparencia-e-processamento-de-dados/). O WhatsApp é identificado como exclusivo desse canal.
+- A orientação sobre óbitos passou a citar a [Lei 1.889/2026](https://legislacao.aguaslindasdegoias.go.gov.br/leis/1693), art. 24, após identificar a revogação da referência anterior. A norma confirma a estrutura administrativa, sem fornecer endereço, contato direto ou plantão.
+- O aviso eleitoral foi atualizado para a [reabertura do cadastro em 03/11/2026](https://www.tse.jus.br/comunicacao/noticias/2026/Novembro/justica-eleitoral-reabre-o-cadastro-eleitoral-nesta-terca-feira-3). Foram revisados também os canais da Anatel e de Desenvolvimento Econômico e substituídas fontes que não expunham conteúdo legível.
+
+### Fontes que continuam pendentes
+
+| Ficha | Resultado da tentativa | Condição para concluir |
+| --- | --- | --- |
+| `medicamentos-sus-municipal` | Acesso ao conteúdo específico bloqueado. | Ler a lista vigente e identificar sua publicação. |
+| `medicamentos-alto-custo-municipal` | Acesso ao conteúdo específico bloqueado. | Conferir o fluxo municipal e os canais responsáveis. |
+| `estoque-farmacias-publicas` | Conteúdo não obtido, inclusive por timeout. | Ler o estoque publicado e sua data de atualização. |
+| `regulacao-municipal-lista-espera` | Acesso ao conteúdo específico bloqueado. | Confirmar a publicação e a atualização, sem coletar dados de pacientes. |
+
+Menus, resultados de busca e listas históricas não foram usados como prova de
+consulta dessas quatro páginas. Cada ficha recebeu uma nota específica; a
+data da tentativa está no registro de evidências, sem preencher `sourceCheckedAt`.
+
+A auditoria estática passou com **157 fichas, 139 URLs distintas, nove fontes
+compartilhadas, quatro datas ausentes e nenhum erro estrutural**. Ela não
+substitui a leitura das fontes. Não houve telefonema, solicitação de serviço,
+cadastro, pagamento, consulta pessoal ou visita às unidades.
+
+O [roteiro de validação em aparelho](../android-connectivity-validation-389.md)
+agora inclui cinco casos específicos para os dados desta PR. Todos permanecem
+**não executados em aparelho físico**. Os testes automatizados devem ser
+reportados separadamente e não encerram essa pendência.
+
+## Primeira rodada de conteúdo em 14/12/2026
 
 Quatorze páginas oficiais responderam HTTP 200 em consultas HTTPS individuais.
 A revisão comparou o conteúdo publicado com as fichas, sem ligar para os
@@ -30,10 +77,10 @@ as duas datas quando distintas.
 | [cras-3](https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/) | Telefone, horário e endereço da unidade na ficha municipal. |
 | [creas](https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/) | Telefone, horário e endereço da unidade na ficha municipal. |
 
-Em `npm run audit:service-links`, as fichas sem data de consulta passaram de
+Na primeira rodada de `npm run audit:service-links`, as fichas sem data de consulta passaram de
 113 para 96 entre 157 fichas. As 130 URLs distintas passaram na validação
-estrutural. Prosseguir com a leitura das fontes pendentes, mantendo as datas
-originais até haver evidência específica.
+estrutural. Esses números registram o estado anterior à revisão das 96
+pendências descrita acima.
 
 ## Verificação estática (CI, sem rede)
 
@@ -57,7 +104,7 @@ O relatório JSON inclui horário da checagem, links, órgãos declarados, IDs d
 
 Não altere telefones, nomes, endereços ou links por um único resultado HTTP. Confira a página oficial e registre origem e data no catálogo antes de propor correção. Não envie localização de usuários, dados pessoais ou consultas privadas a esse processo.
 
-## 14/12/2026 — Datas compartilhadas (#369)
+## Histórico de 14/12/2026: datas compartilhadas (#369)
 
 Em `client/src/lib/publicServiceLinkAudit.ts`, o inventário guardava a última
 data lida para uma URL compartilhada. Agora `lastDeclaredCheck` representa a
@@ -67,7 +114,7 @@ for válida. Essa data não comprova a revisão de todas as fichas da URL.
 A regressão em `client/src/lib/publicServiceLinkAudit.test.ts` inverte a ordem
 das fichas e inclui 31/02/2026. Com `npm test -- publicServiceLinkAudit.test.ts`,
 a base 643984b aceitou essa data impossível (1 falha em 14). Após a correção,
-14 passaram. As 44 datas declaradas no catálogo permanecem inalteradas.
+14 passaram. Naquela rodada, as 44 datas declaradas no catálogo permaneceram inalteradas.
 
 Em `npm run audit:service-links -- --live --limit=3`, foram inventariadas
 157 fichas, 130 URLs distintas e 10 fontes compartilhadas, sem erro estrutural.

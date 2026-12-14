@@ -9,7 +9,7 @@ afterEach(cleanup);
 it("keeps service contact and closure guidance available offline without an online source action", () => {
   render(<RoutePublicServiceCard destination="Hospital Municipal Bom Jesus, Águas Lindas de Goiás, GO" online={false} />);
   expect(screen.getByRole("link", { name: /Ligar/ }).getAttribute("href")).toBe("tel:6135487604");
-  expect(screen.getByText(/desativada temporariamente por reforma, enquanto/)).toBeTruthy();
+  expect(screen.getByText(/desativada temporariamente por reforma desde fevereiro de 2026, enquanto/)).toBeTruthy();
   expect(screen.queryByRole("link", { name: /Consultar fonte/ })).toBeNull();
 });
 
@@ -23,8 +23,8 @@ it("exposes the source online and omits the card for unrelated destinations", ()
 it.each([
   ["caps", " · conferido em 01/10/2026 · fonte consultada em 14/12/2026"],
   ["heal", " · fonte consultada em 14/12/2026"],
-  ["hospital-bom-jesus", " · conferido em 01/10/2026"],
-  ["educacao-estado", " · cadastro local"],
+  ["hospital-bom-jesus", " · conferido em 01/10/2026 · fonte consultada em 14/12/2026"],
+  ["educacao-estado", " · fonte consultada em 14/12/2026"],
 ])("mantém as datas declaradas e o aviso de atendimento na rota para %s", (id, dates) => {
   const service = PUBLIC_SERVICES.find(item => item.id === id)!;
   render(<RoutePublicServiceCard destination={service.mapQuery ?? service.name} online={false} />);

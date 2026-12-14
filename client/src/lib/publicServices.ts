@@ -79,6 +79,8 @@ export type PublicService = {
     | "Ministério da Defesa"
     | "Governo Digital"
     | "Anatel"
+    | "TIM"
+    | "Ministério das Comunicações"
     | "Ibama"
     | "ANEEL"
     | "Detran-GO"
@@ -150,8 +152,6 @@ const CT =
   "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/conselho-tutelar/";
 const PCGO =
   "https://goias.gov.br/policiacivil/telefones-enderecos-e-horarios-de-atendimento/";
-const PCGO_REGIONAIS =
-  "https://goias.gov.br/policiacivil/delegacias-regionais/";
 const SEDUC =
   "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/";
 const ASSISTENCIA =
@@ -240,6 +240,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     guidance:
       "A legislação municipal atribui ao Município o custeio do auxílio funeral como benefício eventual. Procure a rede de assistência social para confirmar critérios, documentação e fluxo atual antes de contratar serviços por conta própria.",
     verifiedAt: "07/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1417",
@@ -249,7 +250,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     name: "Controle de óbitos e sepultamentos",
     category: "obitos",
     description:
-      "Estrutura municipal responsável por orientar familiares, organizar registros e fiscalizar procedimentos ligados a óbitos e sepultamentos no município.",
+      "Orientação municipal às famílias sobre óbitos, documentação e serviços funerários, vinculada à estrutura da Assistência Social.",
     keywords: [
       "obito",
       "óbito",
@@ -264,11 +265,13 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "cadastro de óbitos",
     ],
     guidance:
-      "A legislação municipal prevê orientação aos familiares e controle dos registros de sepultamento. Como a fonte atual não publica nesta página um contato ou endereço único da divisão responsável, o Trajeto não cria telefone ou rota presumidos.",
+      "A estrutura publicada em 2026 inclui assessoria de óbitos e serviços funerários na Assistência Social. Consulte o órgão para confirmar setor responsável, documentos e procedimentos antes de se deslocar. As normas consultadas não informam contato direto, endereço ou plantão dessa assessoria.",
     verifiedAt: "07/10/2026",
+    verificationNote: "A referência à Lei 1.286/2017, revogada, foi substituída pela Lei 1.889/2026, art. 24. Orientação e apoio documental também constam da Lei 1.775/2025, art. 148-H. Não houve confirmação de atendimento presencial.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
-      "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1342",
+      "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1693",
   },
   {
     id: "alvara-funcionamento-municipal",
@@ -292,6 +295,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     guidance:
       "A Prefeitura orienta iniciar a viabilidade pelo Portal do Empreendedor Goiano/SIGFÁCIL. A Lei municipal nº 1.787/2025 prevê validade de 5 anos para o alvará de funcionamento, salvo situações específicas, com renovação no último ano de vigência.",
     verifiedAt: "07/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://aguaslindasdegoias.go.gov.br/portaria-n-o01-2024-define-e-regulamenta-os-procedimentos-de-licenciamento-e-renovacao-do-alvara-de-funcionamento-e-da-outras-providencias-smde/",
@@ -318,8 +322,9 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "projeto obra",
     ],
     guidance:
-      "A legislação municipal atual exige alvará para execução de obras e prevê taxa no protocolo do requerimento de análise de projeto de obra ou loteamento. Consulte a Prefeitura antes de iniciar a execução.",
+      "O Código de Obras exige alvará para execução de obras e licença prévia para demolição. Confirme com a Prefeitura os documentos, taxas e procedimentos aplicáveis ao projeto de obra ou loteamento antes de iniciar a execução.",
     verifiedAt: "07/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1723",
@@ -345,6 +350,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     guidance:
       "O Código Sanitário municipal de 2026 prevê licenciamento obrigatório para atividades de médio e alto risco e procedimento preferencialmente eletrônico, vinculado à inscrição municipal. Atividades de baixo risco podem ter dispensa conforme a classificação aplicável.",
     verifiedAt: "07/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1628",
@@ -373,6 +379,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     guidance:
       "Entre em contato antes de se deslocar para confirmar o atendimento indicado para sua necessidade e os documentos eventualmente exigidos.",
     verifiedAt: "07/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-agricultura/",
@@ -397,6 +404,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Abrir Celular Seguro",
     guidance:
       "Entre com a conta gov.br. Se possível, cadastre o aparelho e uma pessoa de confiança antes de uma ocorrência. Em caso de crime, registre também o boletim de ocorrência pelos canais oficiais.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério da Justiça",
     sourceUrl:
       "https://www.gov.br/mj/pt-br/acesso-a-informacao/acoes-e-programas/celular-seguro/celular-seguro/",
@@ -438,6 +446,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Abrir serviço de Nota Fiscal",
     guidance:
       "O número informado pela Prefeitura é de atendimento por WhatsApp para Nota Fiscal/ISS. Confirme no canal oficial os documentos e a etapa adequada antes de se deslocar.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: "https://aguaslindasdegoias.go.gov.br/servico/nota-fiscal-eletronica/",
     verifiedAt: "06/10/2026",
@@ -454,6 +463,8 @@ export const PUBLIC_SERVICES: PublicService[] = [
     keywords: ["itbi", "imovel", "transferencia imovel", "tributo municipal"],
     guidance:
       "O canal de ITBI é informado pela Secretaria de Fazenda como atendimento somente por WhatsApp. Confirme documentos, valores e procedimento diretamente com a Prefeitura.",
+    verificationNote: "A página oficial publica números diferentes para ITBI no cabeçalho e na Gerência de Fiscalização Tributária. Confirme o canal por WhatsApp antes de enviar documentos.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-economia/",
     verifiedAt: "06/10/2026",
@@ -472,6 +483,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     keywords: ["pcd", "pessoa com deficiencia", "igualdade racial", "acessibilidade", "inclusao"],
     guidance:
       "Entre em contato para confirmar o atendimento indicado para sua necessidade e os documentos necessários.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-da-pessoa-com-deficiencia-e-da-igualdade-racial/",
@@ -489,6 +501,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     keywords: ["apreensao animais", "animal solto", "animais na via", "risco transito"],
     guidance:
       "Use este contato para a finalidade indicada pela Prefeitura. Em situação de risco imediato a pessoas ou acidente, acione o serviço de emergência adequado.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-transito-e-mobilidade-urbana/",
@@ -512,6 +525,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Abrir emissão de taxas",
     guidance:
       "A página oficial da Prefeitura direciona este serviço ao SIG municipal. Se o sistema solicitar autenticação ou não exibir o tributo procurado, confirme o atendimento com a Secretaria de Fazenda.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: "https://aguaslindasdegoias.go.gov.br/servico/emitir-taxas/",
     verifiedAt: "06/10/2026",
@@ -536,6 +550,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Abrir serviço de Bem-Estar Animal",
     guidance:
       "Use a página oficial para acessar o serviço e conferir as regras e a disponibilidade atuais antes de solicitar o atendimento.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://aguaslindasdegoias.go.gov.br/servico/projeto-bem-estar-animal/",
@@ -566,6 +581,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Abrir Vigilância em Saúde",
     guidance:
       "A estrutura municipal de 2026 inclui um Departamento de Zoonoses. Use o contato da Vigilância em Saúde para confirmar o encaminhamento adequado antes de se deslocar.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1606",
     mapQuery:
@@ -581,6 +597,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     hours: "Segunda a sexta, 08h–12h e 13h–17h",
     keywords: ["juventude", "jovem", "direitos jovem", "conselho juventude", "participacao jovem", "inclusao jovem"],
     guidance: "Use o contato institucional para confirmar qual equipe ou programa atende sua demanda. A página municipal atual vincula a juventude à estrutura de assistência social e cidadania; esta ficha não presume inscrição ou programa aberto.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/",
     verifiedAt: "06/10/2026",
@@ -593,9 +610,10 @@ export const PUBLIC_SERVICES: PublicService[] = [
     keywords: ["id jovem", "identidade jovem", "meia entrada jovem", "passagem jovem", "transporte interestadual jovem", "cadunico jovem"],
     actionUrl: "https://idjovem.juventude.gov.br/emitir-id-jovem",
     actionLabel: "Emitir ID Jovem",
-    guidance: "O programa atende jovens de 15 a 29 anos, com renda familiar de até dois salários mínimos e Cadastro Único atualizado. CPF ou NIS podem ser usados conforme as regras atuais do programa.",
+    guidance: "O programa atende jovens de 15 a 29 anos, com renda familiar de até dois salários mínimos e Cadastro Único atualizado nos últimos 24 meses. CPF ou NIS podem ser usados conforme as regras atuais do programa.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Secretaria Nacional de Juventude",
-    sourceUrl: "https://idjovem.juventude.gov.br/emitir-id-jovem",
+    sourceUrl: "https://www.gov.br/pt-br/servicos/obter-a-carteira-de-identidade-jovem",
     verifiedAt: "06/10/2026",
   },
   {
@@ -607,6 +625,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/aprendizagem-profissional",
     actionLabel: "Consultar Aprendizagem Profissional",
     guidance: "A política atende, em regra, jovens de 14 a 24 anos; para pessoas com deficiência não há limite máximo de idade. Consulte cursos autorizados na sua localidade. A página não representa vaga aberta garantida.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério do Trabalho e Emprego",
     sourceUrl: "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/aprendizagem-profissional",
     verifiedAt: "06/10/2026",
@@ -620,6 +639,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     email: "esporteelazer@aguaslindasdegoias.go.gov.br",
     keywords: ["esporte", "lazer", "secretaria esporte", "atividade fisica", "campeonato", "torneio", "projeto esportivo"],
     guidance: "Entre em contato para confirmar programação, inscrições, locais e requisitos atuais. A legislação municipal de 2026 atribui à Secretaria a execução de projetos e programas de esporte e lazer.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: "https://aguaslindasdegoias.go.gov.br/contatos/",
     verifiedAt: "06/10/2026",
@@ -633,6 +653,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://aguaslindasdegoias.go.gov.br/prefeitura-de-aguas-lindas-por-intermedio-da-secretaria-de-esporte-torna-publico-o-edital-de-chamamento-publico-visando-a-selecao-de-organizacao-da-sociedade-civil-interessada-em-celebrar-termo-de-c/",
     actionLabel: "Consultar Projeto MultiEsportes",
     guidance: "O edital de 2025 documenta a execução do projeto, mas não implica turma ou vaga aberta hoje. Confirme calendário, inscrições e locais atuais com a Secretaria de Esporte e Lazer.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: "https://aguaslindasdegoias.go.gov.br/prefeitura-de-aguas-lindas-por-intermedio-da-secretaria-de-esporte-torna-publico-o-edital-de-chamamento-publico-visando-a-selecao-de-organizacao-da-sociedade-civil-interessada-em-celebrar-termo-de-c/",
     verifiedAt: "06/10/2026",
@@ -650,6 +671,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://cultura.aguaslindasdegoias.go.gov.br/plataforma-cultural-aguas-lindas",
     actionLabel: "Abrir Plataforma Cultural",
     guidance: "Use o WhatsApp institucional para orientação e confirme presencialmente quando o atendimento exigir documentos ou suporte assistido.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: "https://cultura.aguaslindasdegoias.go.gov.br/plataforma-cultural-aguas-lindas",
     mapQuery: "Secretaria Municipal de Cultura e Turismo, Instituto Marques Paiva, Rua 20, Quadra 32, Lote 11, Jardim Brasília, Águas Lindas de Goiás, GO",
@@ -661,11 +683,12 @@ export const PUBLIC_SERVICES: PublicService[] = [
     category: "cultura",
     description: "Cadastro oficial e gratuito para artistas, coletivos, produtores, mestres, espaços e demais agentes culturais do município.",
     keywords: ["agente cultural", "cadastro cultural", "artista", "coletivo cultural", "carteira agente cultural"],
-    actionUrl: "https://cultura.aguaslindasdegoias.go.gov.br/plataforma-cultural-aguas-lindas.html?abrir=cadastro",
+    actionUrl: "https://cultura.aguaslindasdegoias.go.gov.br/plataforma-cultural-aguas-lindas?abrir=cadastro",
     actionLabel: "Fazer cadastro cultural",
     guidance: "O cadastro é gratuito. A plataforma informa os documentos e comprovações exigidos antes do envio e oferece atendimento presencial para quem tiver dificuldade de acesso digital.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
-    sourceUrl: "https://cultura.aguaslindasdegoias.go.gov.br/plataforma-cultural-aguas-lindas.html?abrir=cadastro",
+    sourceUrl: "https://cultura.aguaslindasdegoias.go.gov.br/plataforma-cultural-aguas-lindas?abrir=cadastro",
     verifiedAt: "06/10/2026",
   },
   {
@@ -677,6 +700,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://cultura.aguaslindasdegoias.go.gov.br/editais",
     actionLabel: "Consultar editais culturais",
     guidance: "Confira o cronograma e os documentos da edição atual antes de se inscrever; prazos e etapas podem mudar por retificação oficial.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: "https://cultura.aguaslindasdegoias.go.gov.br/editais",
     verifiedAt: "06/10/2026",
@@ -685,13 +709,14 @@ export const PUBLIC_SERVICES: PublicService[] = [
     id: "mapa-cultural",
     name: "Mapa Cultural de Águas Lindas",
     category: "cultura",
-    description: "Mapa público de agentes, Pontos e Pontões de Cultura, com filtros por segmento e tipo.",
+    description: "Mapa público de agentes, espaços e Pontos de Cultura, com filtros por linguagem e tipo.",
     keywords: ["mapa cultural", "agentes culturais", "ponto de cultura", "espaco cultural", "artistas mapa"],
-    actionUrl: "https://cultura.aguaslindasdegoias.go.gov.br/mapa-cultural.html",
+    actionUrl: "https://cultura.aguaslindasdegoias.go.gov.br/mapa-cultural",
     actionLabel: "Abrir Mapa Cultural",
     guidance: "O portal municipal informa que a localização pública do agente usa região aproximada para preservar privacidade, sem exibir o endereço residencial exato.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
-    sourceUrl: "https://cultura.aguaslindasdegoias.go.gov.br/mapa-cultural.html",
+    sourceUrl: "https://cultura.aguaslindasdegoias.go.gov.br/mapa-cultural",
     verifiedAt: "06/10/2026",
   },
   {
@@ -703,6 +728,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://cultura.aguaslindasdegoias.go.gov.br/calendario-cultural",
     actionLabel: "Abrir calendário cultural",
     guidance: "Consulte a agenda oficial antes de sair para confirmar data, horário e local de cada atividade.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: "https://cultura.aguaslindasdegoias.go.gov.br/calendario-cultural",
     verifiedAt: "06/10/2026",
@@ -727,6 +753,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     ],
     guidance:
       "Confirme o atendimento pelo canal informado pela Prefeitura antes de se deslocar, especialmente em feriados e datas com expediente alterado.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-educacao/biblioteca/",
@@ -746,6 +773,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Consultar lista de medicamentos",
     guidance:
       "Confira a data da informação publicada. Se a consulta não carregar, use os canais oficiais da Secretaria Municipal de Saúde para confirmar disponibilidade e retirada.",
+    verificationNote: "A fonte não pôde ser consultada em 14/12/2026 por restrição de acesso. A lista vigente permanece pendente de confirmação.",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/medicamentos_sus",
@@ -763,6 +791,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Consultar medicamentos de alto custo",
     guidance:
       "Use a consulta como referência e confirme critérios, documentos e fluxo de atendimento nos canais oficiais de saúde antes de se deslocar.",
+    verificationNote: "O conteúdo desta fonte não pôde ser verificado em 14/12/2026 por restrição de acesso. Confirme o fluxo municipal nos canais oficiais de saúde.",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/medicamentos_altocusto",
@@ -780,6 +809,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Consultar estoque das farmácias",
     guidance:
       "O estoque pode mudar ao longo do dia. Consulte a publicação mais recente e confirme a disponibilidade com a rede municipal quando necessário.",
+    verificationNote: "A publicação do estoque não pôde ser conferida em 14/12/2026. A disponibilidade atual e a data da última atualização permanecem sem confirmação.",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/estoque_medicamentos_farmacias",
@@ -797,6 +827,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Consultar fila da regulação",
     guidance:
       "Consulte a atualização publicada no portal. Para dúvidas sobre posição, encaminhamento ou prioridade, use os canais oficiais da rede de saúde.",
+    verificationNote: "A publicação da fila e sua atualização não puderam ser confirmadas na revisão de 14/12/2026. Para acompanhar um encaminhamento, use a orientação da rede municipal de saúde.",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/lista_espera_regulacoes",
@@ -813,6 +844,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Recuperar acesso",
     guidance:
       "Siga as opções do portal oficial. Se não conseguir recuperar o acesso, use o formulário indicado na página de ajuda. Nunca compartilhe senha ou código de acesso.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Governo Digital",
     sourceUrl:
       "https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/atendimento-gov.br/duvidas-na-conta-gov.br/recuperar-senha-da-conta-gov.br",
@@ -825,7 +857,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     description:
       "Canal oficial para reclamações sobre telefonia, internet e TV por assinatura.",
     phone: "1331",
-    hours: "Segunda a sexta, 08h–20h",
+    hours: "Dias úteis, 8h às 20h",
     keywords: [
       "operadora",
       "telefonia",
@@ -835,12 +867,13 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "1331",
     ],
     documents: ["Número do protocolo de atendimento da operadora"],
-    actionUrl: "https://apps.anatel.gov.br/anatelconsumidor/",
+    actionUrl: "https://apps.anatel.gov.br/AnatelConsumidor/",
     actionLabel: "Abrir Anatel Consumidor",
     guidance:
       "Procure primeiro sua operadora e guarde o protocolo. Se não resolver, fale com a ouvidoria da operadora e depois registre a reclamação na Anatel.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Anatel",
-    sourceUrl: "https://www.gov.br/anatel/pt-br/consumidor/quer-reclamar/reclamacao",
+    sourceUrl: "https://www.gov.br/pt-br/servicos/atendimento-ao-consumidor",
     verifiedAt: "07/10/2026",
   },
   {
@@ -861,8 +894,9 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Consultar linhas pré-pagas",
     guidance:
       "A consulta informa em quais prestadoras há linhas pré-pagas ativas no CPF, sem mostrar número de telefone nem quantidade de linhas. Se aparecer algo inesperado, contate a prestadora indicada para pedir correção ou desvinculação.",
-    sourceLabel: "Anatel",
-    sourceUrl: "https://www.gov.br/anatel/pt-br/dados/utilidade-publica/cadastro-pre-pago/",
+    sourceCheckedAt: "14/12/2026",
+    sourceLabel: "TIM",
+    sourceUrl: "https://www.tim.com.br/para-voce/projeto-cadastro-pre",
     verifiedAt: "07/10/2026",
   },
   {
@@ -883,8 +917,9 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Cadastrar no Não Me Perturbe",
     guidance:
       "O bloqueio cobre ofertas de telecomunicações e de instituições financeiras participantes para crédito consignado. Cobranças, prevenção a fraude e outros contatos legítimos podem não ser bloqueados.",
-    sourceLabel: "Anatel",
-    sourceUrl: "https://www.gov.br/anatel/pt-br/consumidor/chamadas-abusivas",
+    sourceCheckedAt: "14/12/2026",
+    sourceLabel: "Ministério das Comunicações",
+    sourceUrl: "https://www.gov.br/mcom/pt-br/noticias/2026/copy_of_julho/saiba-como-bloquear-ligacoes-indesejadas-e-se-proteger-de-golpes-telefonicos",
     verifiedAt: "07/10/2026",
   },
   {
@@ -906,6 +941,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Consultar denúncia ambiental",
     guidance:
       "Informe local, descrição e evidências disponíveis pelo canal oficial. Não se exponha para reunir provas; este canal não substitui atendimento de emergência.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ibama",
     sourceUrl:
       "https://www.gov.br/ibama/pt-br/assuntos/fiscalizacao-e-protecao-ambiental/fiscalizacao-ambiental/denuncias",
@@ -953,8 +989,9 @@ export const PUBLIC_SERVICES: PublicService[] = [
     phone: "(61) 3548-7604",
     hours: "Atendimento a confirmar antes de sair",
     guidance:
-      "O cadastro CNES consultado em 01/10/2026 marca a unidade como desativada temporariamente por reforma, enquanto a página municipal ainda informa atendimento 24h. Confirme o funcionamento antes do deslocamento.",
+      "O CNES mantém a unidade como desativada temporariamente por reforma desde fevereiro de 2026, enquanto a página municipal ainda informa atendimento 24h. As fontes também divergem no telefone. Confirme o funcionamento antes do deslocamento.",
     verifiedAt: "01/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "CNES/DATASUS",
     sourceUrl: HMBJ_CNES,
     actionUrl: HMBJ,
@@ -1217,7 +1254,9 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "Unidade da Polícia Civil para registros e atendimento policial.",
     address:
       "Rua Adélia, Quadra 3, Área Especial, Setor Sol Nascente, Águas Lindas de Goiás - GO",
-    phone: "(61) 3618-2716",
+    phone: "(61) 3618-5359",
+    verificationNote: "A página da PCGO lista este número para o plantão da 1ª DP. A lista telefônica de junho de 2026 publica outros contatos; confirme o canal e o horário do atendimento administrativo antes de sair.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Polícia Civil de Goiás",
     sourceUrl: PCGO,
     mapQuery: "1ª Delegacia de Polícia de Águas Lindas de Goiás",
@@ -1229,13 +1268,15 @@ export const PUBLIC_SERVICES: PublicService[] = [
     description:
       "Delegacia regional da Polícia Civil com atendimento em Águas Lindas.",
     address:
-      "Quadra 27, Rua 22, Área Especial, Parque Águas Bonitas I, Águas Lindas de Goiás - GO, 72926-052",
-    phone: "(61) 3613-4160",
+      "Jardim Pérola II, Quadra 55, Lote 08, Águas Lindas de Goiás - GO, 72911-316",
+    phone: "(62) 99506-5190",
     verifiedAt: "01/10/2026",
+    verificationNote: "Endereço e celular publicados na lista oficial de junho de 2026. A página de regionais ainda informa outro endereço e o PDF apresenta fixos divergentes; confirme o local pelo celular antes de sair.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Polícia Civil de Goiás",
-    sourceUrl: PCGO_REGIONAIS,
+    sourceUrl: "https://goias.gov.br/policiacivil/wp-content/uploads/sites/71/2026/06/Lista-Telefonica-2026.pdf",
     mapQuery:
-      "17ª Delegacia Regional de Polícia, Quadra 27, Rua 22, Parque Águas Bonitas I, Águas Lindas de Goiás, GO",
+      "17ª Delegacia Regional de Polícia, Jardim Pérola II, Quadra 55, Lote 08, Águas Lindas de Goiás, GO",
   },
   {
     id: "policia-civil-2",
@@ -1249,6 +1290,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     guidance:
       "Contato conferido na lista telefônica oficial da Polícia Civil de Goiás de 2026. Em emergência imediata, ligue 190.",
     verifiedAt: "06/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Polícia Civil de Goiás",
     sourceUrl:
       "https://goias.gov.br/policiacivil/wp-content/uploads/sites/71/2026/06/Lista-Telefonica-2026.pdf",
@@ -1268,6 +1310,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     guidance:
       "Contatos conferidos na lista telefônica oficial de 2026. Para risco imediato, ligue 190; o Ligue 180 também orienta mulheres em situação de violência.",
     verifiedAt: "06/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Polícia Civil de Goiás",
     sourceUrl:
       "https://goias.gov.br/policiacivil/wp-content/uploads/sites/71/2026/06/Lista-Telefonica-2026.pdf",
@@ -1437,6 +1480,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     phone: "(61) 92003-6668",
     extraPhone: "(61) 92003-6674",
     hours: "Segunda a sexta, 08h às 12h e 13h às 17h",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: TRANSITO,
     mapQuery:
@@ -1452,6 +1496,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     phone: "(61) 99310-4493",
     extraPhone: "(61) 99310-4219",
     hours: "Segunda a sexta, 08h às 12h e 13h às 17h",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-transito-e-mobilidade-urbana/superintendencia-municipal-de-transito/",
@@ -1464,6 +1509,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     category: "educacao",
     description:
       "Lista oficial de escolas estaduais, com logradouro e município.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "SEDUC Goiás",
     sourceUrl: SEDUC,
     mapQuery: "escolas estaduais, Águas Lindas de Goiás, GO",
@@ -1475,6 +1521,8 @@ export const PUBLIC_SERVICES: PublicService[] = [
     description: "Centro estadual em período integral.",
     address:
       "Rua Mansões Odisseia, Parque Mansões Odisseia, Águas Lindas de Goiás - GO",
+    email: "52075583@seduc.go.gov.br",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "SEDUC Goiás",
     sourceUrl: SEDUC,
     mapQuery:
@@ -1487,6 +1535,8 @@ export const PUBLIC_SERVICES: PublicService[] = [
     description: "Colégio estadual com Ensino Fundamental e Ensino Médio.",
     address:
       "Rua 38, esq. com 4ª Avenida, Mansões Village, Águas Lindas de Goiás - GO",
+    email: "52079562@seduc.go.gov.br",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "SEDUC Goiás",
     sourceUrl: SEDUC,
     mapQuery: "Colégio Estadual Cora Coralina, Águas Lindas de Goiás, GO",
@@ -1498,6 +1548,8 @@ export const PUBLIC_SERVICES: PublicService[] = [
     description: "Unidade estadual de educação vinculada à rede da SEDUC.",
     address:
       "Quadra 31, Área Especial, Avenida 02/03, Águas Lindas I, Águas Lindas de Goiás - GO",
+    email: "52069630@seduc.go.gov.br",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "SEDUC Goiás",
     sourceUrl: SEDUC,
     mapQuery:
@@ -1510,6 +1562,8 @@ export const PUBLIC_SERVICES: PublicService[] = [
     description: "Colégio estadual com Ensino Fundamental e Ensino Médio.",
     address:
       "Área Especial I, Quadra 53, Lote 01-H, Jardim Brasília, Águas Lindas de Goiás - GO",
+    email: "52077411@seduc.go.gov.br",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "SEDUC Goiás",
     sourceUrl: SEDUC,
     mapQuery: "Colégio Estadual Paulo Freire, Águas Lindas de Goiás, GO",
@@ -1662,8 +1716,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     name: "Secretaria Municipal de Desenvolvimento Econômico",
     category: "empreendedor",
     description: "Atendimento municipal para desenvolvimento econômico, comércio, serviços, empresas e geração de renda.",
-    phone: "(61) 99649-2690",
-    extraPhone: "(61) 99310-6862",
+    phone: "(61) 92003-8797",
     hours: "Segunda a sexta, 08h–12h e 13h–17h",
     email: "industria.comercio@aguaslindasdegoias.go.gov.br",
     address: "Quadra 50, Lote 45, Conjunto A, Setor 01, Parque da Barragem, Águas Lindas de Goiás - GO",
@@ -1671,6 +1724,8 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-desenvolvimento-economico/",
     actionLabel: "Abrir Secretaria de Desenvolvimento Econômico",
     guidance: "Confirme com a Secretaria o atendimento adequado para abertura, expansão, regularização ou programas de desenvolvimento antes de sair.",
+    verificationNote: "Telefone principal conforme a página da Secretaria. A lista geral de contatos da Prefeitura ainda apresenta números diferentes; confirme o atendimento antes de se deslocar.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-desenvolvimento-economico/",
     mapQuery: "Secretaria Municipal de Desenvolvimento Econômico, Quadra 50, Lote 45, Conjunto A, Setor 01, Parque da Barragem, Águas Lindas de Goiás, GO",
@@ -1689,6 +1744,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://aguaslindasdegoias.go.gov.br/servico/sala-do-empreendedor/",
     actionLabel: "Abrir serviço da Sala do Empreendedor",
     guidance: "A página oficial informa que as demandas do serviço devem ser solicitadas via WhatsApp. Confirme requisitos e documentos antes do deslocamento.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: "https://aguaslindasdegoias.go.gov.br/servico/sala-do-empreendedor/",
     mapQuery: "Sala do Empreendedor, Quadra 50, Conjunto A, 45, Setor 1, Parque da Barragem, Águas Lindas de Goiás, GO",
@@ -1703,8 +1759,9 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/",
     actionLabel: "Abrir Portal do Empreendedor",
     guidance: "Use somente o portal oficial. Alguns serviços exigem autenticação gov.br. A formalização do MEI é gratuita no canal oficial.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Empresas & Negócios",
-    sourceUrl: "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/",
+    sourceUrl: "https://www.gov.br/pt-br/servicos/realizar-registro-como-microempreendedor-individual-mei",
     verifiedAt: "06/10/2026",
   },
   {
@@ -1713,11 +1770,12 @@ export const PUBLIC_SERVICES: PublicService[] = [
     category: "empreendedor",
     description: "Fluxo oficial para abrir CNPJ de empresa, negócio ou associação, com viabilidade, registro e licenciamento.",
     keywords: ["abrir cnpj","abrir empresa","redesim","viabilidade","registro empresa","licenciamento empresa"],
-    actionUrl: "https://www.gov.br/empresas-e-negocios/pt-br/redesim/abrir-cnpj",
+    actionUrl: "https://www.gov.br/pt-br/servicos/inscrever-no-cnpj",
     actionLabel: "Abrir serviço de CNPJ",
     guidance: "Antes de iniciar, confira a viabilidade do endereço e as exigências de licenciamento do município. Para MEI, use o Portal do Empreendedor.",
-    sourceLabel: "Empresas & Negócios",
-    sourceUrl: "https://www.gov.br/empresas-e-negocios/pt-br/redesim/abrir-cnpj",
+    sourceCheckedAt: "14/12/2026",
+    sourceLabel: "Receita Federal",
+    sourceUrl: "https://www.gov.br/pt-br/servicos/inscrever-no-cnpj",
     verifiedAt: "06/10/2026",
   },
   {
@@ -1792,6 +1850,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "Central estadual para falta de energia, contas e atendimento da distribuidora.",
     phone: "0800 062 0196",
     hours: "24 horas, todos os dias",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Equatorial Goiás",
     sourceUrl: "https://go.equatorialenergia.com.br/canais-de-atendimento/",
     actionUrl: "https://go.equatorialenergia.com.br/canais-de-atendimento/",
@@ -1822,9 +1881,10 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Registrar reclamação na ANEEL",
     guidance:
       "Primeiro fale com a distribuidora e guarde o protocolo. Se não resolver, procure a ouvidoria da distribuidora; depois, registre a demanda na ANEEL com os protocolos anteriores.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "ANEEL",
     sourceUrl:
-      "https://www.gov.br/aneel/pt-br/canais_atendimento/reclame-da-distribuidora",
+      "https://www.gov.br/pt-br/servicos/registrar-reclamacao-sobre-demanda-junto-a-distribuidora-de-energia-eletrica-ANEEL",
     verifiedAt: "06/10/2026",
   },
   {
@@ -1853,6 +1913,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     description:
       "Acesso à carteira de trabalho e aos contratos registrados pelo portal oficial.",
     phone: "158",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério do Trabalho e Emprego",
     sourceUrl: "https://www.gov.br/pt-br/servicos/obter-a-carteira-de-trabalho",
     actionUrl: "https://www.gov.br/pt-br/servicos/obter-a-carteira-de-trabalho",
@@ -1875,6 +1936,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "Canal oficial para pedidos, acompanhamento de benefícios e extratos previdenciários, como o CNIS.",
     phone: "135",
     hours: "Central 135: segunda a sábado, 7h–22h (Brasília)",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "INSS",
     sourceUrl:
       "https://www.gov.br/inss/pt-br/canais_atendimento/meu-inss/meu-inss",
@@ -1911,6 +1973,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Solicitar BPC para pessoa idosa",
     guidance:
       "O serviço é destinado à pessoa idosa com 65 anos ou mais que cumpra os critérios de renda. O Cadastro Único deve estar atualizado e o pedido pode ser feito pelo Meu INSS. O BPC não exige contribuição prévia ao INSS.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "INSS",
     sourceUrl: "https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-ao-idoso",
     verifiedAt: "07/10/2026",
@@ -1934,6 +1997,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Solicitar BPC para pessoa com deficiência",
     guidance:
       "O pedido é feito pelo Meu INSS. O benefício não exige contribuição prévia, mas depende dos critérios socioeconômicos e das avaliações previstas para comprovação da deficiência.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "INSS",
     sourceUrl: "https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-a-pessoa-com-deficiencia",
     verifiedAt: "07/10/2026",
@@ -1957,6 +2021,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Solicitar benefício por incapacidade",
     guidance:
       "O pedido é iniciado pelo Meu INSS. Em muitos casos a análise pode usar documentação médica pelo Atestmed; quando necessário, o INSS pode exigir perícia. Consulte os requisitos e envie documentos legíveis.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "INSS",
     sourceUrl: "https://www.gov.br/inss/pt-br/direitos-e-deveres/beneficios-por-incapacidade/auxilio-por-incapacidade-temporaria",
     verifiedAt: "07/10/2026",
@@ -1979,6 +2044,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Solicitar salário-maternidade",
     guidance:
       "O pedido é feito pela internet no Meu INSS para os casos atendidos pelo INSS. Empregada de empresa deve observar a regra de pagamento pela empresa. Confira a documentação e a condição aplicável ao seu vínculo.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "INSS",
     sourceUrl: "https://www.gov.br/pt-br/servicos/solicitar-salario-maternidade-urbano",
     verifiedAt: "07/10/2026",
@@ -1992,8 +2058,9 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://www.go.gov.br/servicos/servico/solicitar-carteira-de-identidade-nacional--cin",
     actionLabel: "Solicitar ou agendar CIN",
     guidance: "Use o Portal Expresso para conferir documentos, regras e unidades disponíveis. Em situações elegíveis, a segunda via simplificada pode ser solicitada digitalmente. Confirme o local de atendimento no sistema antes de sair.",
-    sourceLabel: "Polícia Civil de Goiás",
-    sourceUrl: "https://goias.gov.br/policiacivil/instituto-de-identificacao/",
+    sourceCheckedAt: "14/12/2026",
+    sourceLabel: "SEAD Goiás",
+    sourceUrl: "https://goias.gov.br/administracao/carteira-de-identidade-nacional-pode-ser-solicitada-sem-agendamento-no-vapt-vupt-em-duas-situacoes/",
     verifiedAt: "07/10/2026",
   },
   {
@@ -2015,6 +2082,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Acessar CNH Digital",
     guidance:
       "Disponível para quem possui CNH válida com QR Code e conta gov.br. O documento digital é acessado pelo aplicativo oficial CNH do Brasil; confira os requisitos atuais antes de iniciar.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Senatran",
     sourceUrl:
       "https://www.gov.br/pt-br/servicos/emitir-a-carteira-nacional-de-habilitacao-digital-cnh-e",
@@ -2029,8 +2097,9 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://www.go.gov.br/servicos/servico/obter-atestado-de-antecedentes-criminais-online",
     actionLabel: "Emitir atestado de antecedentes",
     guidance: "A emissão é online pelo Portal Expresso. Confira os dados informados e use apenas o documento gerado pelo serviço oficial.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Polícia Civil de Goiás",
-    sourceUrl: "https://goias.gov.br/policiacivil/instituto-de-identificacao/",
+    sourceUrl: "https://goias.gov.br/policiacivil/antecedentes-criminais/",
     verifiedAt: "07/10/2026",
   },
   {
@@ -2065,6 +2134,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     guidance:
       "Abra SIC online na página oficial e guarde o protocolo para acompanhar a resposta.",
     verifiedAt: "01/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://aguaslindasdegoias.go.gov.br/servico-de-informacao-ao-cidadao/",
@@ -2081,6 +2151,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     phone: "(61) 99306-3637",
     hours: "Segunda a sexta, 8h–12h e 13h–17h",
     email: "ouvidoria@aguaslindasdegoias.go.gov.br",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://aguaslindasdegoias.go.gov.br/estrutura/gabinete-do-prefeito/ouvidoria-municipal/",
@@ -2102,25 +2173,30 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://aguaslindasdegoias.go.gov.br/transparencia/",
     actionLabel: "Abrir Portal da Transparência",
     guidance: "Use os filtros do portal oficial para localizar o assunto desejado. Informações do SIC e da Ouvidoria continuam disponíveis para pedidos, reclamações e acompanhamento.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: "https://aguaslindasdegoias.go.gov.br/transparencia/",
     verifiedAt: "06/10/2026",
   },
   {
     id: "portal-sei-processos",
-    name: "Portal SEI · pesquisar processos e autenticar documentos",
+    name: "Portal SEI · cadastro e suporte ao usuário externo",
     category: "transparencia",
-    description: "Portal municipal para pesquisa de processos eletrônicos, autenticação de documentos e acesso de usuário externo ao SEI.",
+    description: "Cadastro de usuário externo e canais municipais de suporte ao Sistema Eletrônico de Informações.",
     keywords: ["sei", "processo eletronico", "processo eletrônico", "pesquisar processo", "acompanhar processo", "autenticar documento", "usuario externo", "usuário externo", "cadastro sei", "gov.br", "processo administrativo"],
     phone: "(61) 99303-5012",
-    email: "seigestor@aguaslindasdegoias.go.gov.br",
-    address: "Quadra 15, Conjunto B, Lote 40, Setor 4, Águas Lindas de Goiás - GO",
-    mapQuery: "Secretaria Municipal de Administração, Quadra 15, Conjunto B, Lote 40, Setor 4, Águas Lindas de Goiás, GO",
-    actionUrl: "https://portalsei.aguaslindasdegoias.go.gov.br/cadastro-de-usuario-externo/",
+    email: "cpd@aguaslindasdegoias.go.gov.br",
+    address: "Quadra 15, Conjunto B, Lote 40, Bloco B, Setor 04, Loja 03, Águas Lindas de Goiás - GO",
+    mapQuery: "Departamento de Informática da Administração Geral CPD, Quadra 15, Conjunto B, Lote 40, Bloco B, Setor 04, Loja 03, Águas Lindas de Goiás, GO",
+    actionUrl: "https://sei.aguaslindasdegoias.go.gov.br/sei/controlador_externo.php?acao=usuario_externo_avisar_cadastro&id_orgao_acesso_externo=1",
     actionLabel: "Cadastrar usuário externo",
-    guidance: "Pesquise processos e autentique documentos no Portal SEI. Para usuário externo, contas Gov.br Prata ou Ouro têm liberação automática; conta Bronze segue o cadastro e envio da documentação exigida ao suporte do SEI.",
+    guidance: "Use o cadastro de usuário externo no sistema oficial SEI. Confirme com o suporte municipal por WhatsApp ou e-mail os documentos e o procedimento de liberação antes de enviar documentação.",
+    whatsappOnly: ["(61) 99303-5012"],
+    hours: "Segunda a sexta, 08h–12h e 13h–17h",
+    verificationNote: "A página informativa do Portal SEI apresentou links externos alheios ao serviço nesta consulta. O acesso indicado leva diretamente ao sistema; o contato de suporte foi conferido na página municipal do CPD.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
-    sourceUrl: "https://portalsei.aguaslindasdegoias.go.gov.br/cadastro-de-usuario-externo/",
+    sourceUrl: "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-administracao/assessoria-de-gestao-de-informacao-transparencia-e-processamento-de-dados/",
     verifiedAt: "07/10/2026",
   },
   {
@@ -2129,11 +2205,12 @@ export const PUBLIC_SERVICES: PublicService[] = [
     category: "transparencia",
     description: "Base oficial para consultar leis municipais e atos normativos de Águas Lindas de Goiás.",
     keywords: ["lei municipal", "legislacao", "lei aguas lindas", "ato normativo", "norma municipal", "decreto"],
-    actionUrl: "https://legislacao.aguaslindasdegoias.go.gov.br/",
+    actionUrl: "https://legislacao.aguaslindasdegoias.go.gov.br/leis",
     actionLabel: "Consultar legislação municipal",
     guidance: "Pesquise pelo número, ano ou assunto da norma. Para atos ou publicações específicas, confirme sempre o texto oficial disponível no sistema municipal.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
-    sourceUrl: "https://legislacao.aguaslindasdegoias.go.gov.br/",
+    sourceUrl: "https://legislacao.aguaslindasdegoias.go.gov.br/leis",
     verifiedAt: "06/10/2026",
   },
   {
@@ -2161,8 +2238,9 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "Central de atendimento para abastecimento de água, esgoto e serviços da conta.",
     phone: "0800 645 0115",
     hours: "24 horas, todos os dias",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Saneago",
-    sourceUrl: "https://www.saneago.com.br/site",
+    sourceUrl: "https://site.saneago.com.br/site",
     actionUrl: "https://agencia-virtual.saneago.com.br/",
     actionLabel: "Abrir agência virtual",
     guidance:
@@ -2184,6 +2262,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     category: "tributos",
     description:
       "Ponto de atendimento conveniado da Receita Federal em Águas Lindas de Goiás.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Receita Federal",
     sourceUrl:
       "https://www.gov.br/receitafederal/pt-br/canais_atendimento/fale-conosco/presencial/go/aguas-lindas-de-goias",
@@ -2240,15 +2319,19 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "crlv",
       "renovar cnh",
     ],
-    phone: "(61) 3613-4058",
     actionUrl: "https://www.detran.go.gov.br/",
     actionLabel: "Abrir serviços digitais do Detran",
     guidance:
       "Para consultas digitais, use o portal oficial. Para atendimento presencial, confirme o serviço e o agendamento antes de sair.",
     verifiedAt: "06/10/2026",
+    address: "Rua Sem Nome, Quadra 72, Conjunto B, Lote 62, Setor 09, Águas Lindas de Goiás - GO, 72925-003",
+    email: "aguaslindasdegoiasciretran@detran.go.gov.br",
+    hours: "8h às 17h; confirme os dias e o agendamento no portal oficial.",
+    verificationNote: "O diretório estadual consultado lista a Ciretran de Águas Lindas sem telefone. Para confirmar o atendimento presencial, use o e-mail publicado ou o agendamento oficial.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Detran-GO",
-    sourceUrl: "https://www.detran.go.gov.br/",
-    mapQuery: "Detran-GO, Águas Lindas de Goiás, GO",
+    sourceUrl: "https://goias.gov.br/detran/telefones-enderecos-e-horarios-de-atendimento/",
+    mapQuery: "Ciretran Águas Lindas de Goiás, Rua Sem Nome, Quadra 72, Conjunto B, Lote 62, Setor 09, Águas Lindas de Goiás, GO",
   },
   {
     id: "samu",
@@ -2430,6 +2513,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Abrir página do CMDI",
     guidance:
       "Use o contato oficial para confirmar o atendimento e o encaminhamento adequado. Em situação de violência ou violação de direitos, o Disque 100 também é um canal nacional de denúncia.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/conselho-municipal-do-direito-do-idoso-cmdi/",
@@ -2455,6 +2539,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     ],
     guidance:
       "Confirme atividades, inscrição e atendimento com a Assistência Social ou com o CMDI antes de sair; esta ficha não presume programação ou vagas atuais.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/conselho-municipal-do-direito-do-idoso-cmdi/",
@@ -2484,6 +2569,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "Número de Identificação Social (NIS)",
       "Acesso à conta gov.br para emissão online",
     ],
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério do Desenvolvimento Social",
     sourceUrl: "https://www.gov.br/pt-br/servicos/adquirir-carteira-do-idoso/",
     verifiedAt: "06/10/2026",
@@ -2541,10 +2627,11 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "https://www.tse.jus.br/servicos-eleitorais/autoatendimento-eleitoral",
     actionLabel: "Consultar serviços eleitorais",
     guidance:
-      "Entre 07/05/2026 e 02/11/2026, primeiro título, transferência, atualização de dados e regularização de título cancelado estão suspensos por causa do calendário eleitoral. Os demais serviços e certidões continuam disponíveis no TSE.",
+      "O cadastro eleitoral foi reaberto em 03/11/2026. Primeiro título, transferência, atualização de dados e regularização podem ser solicitados pelo Autoatendimento Eleitoral ou em uma unidade da Justiça Eleitoral, conforme os requisitos de cada serviço. Acompanhe o pedido e eventuais exigências no canal oficial.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Tribunal Superior Eleitoral",
     sourceUrl:
-      "https://www.tse.jus.br/servicos-eleitorais/autoatendimento-eleitoral",
+      "https://www.tse.jus.br/comunicacao/noticias/2026/Novembro/justica-eleitoral-reabre-o-cadastro-eleitoral-nesta-terca-feira-3",
     verifiedAt: "07/10/2026",
   },
   {
@@ -2565,6 +2652,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Consultar empresas e registrar reclamação",
     guidance:
       "Confira se a empresa participa da plataforma antes de registrar a reclamação. O canal trata problemas de consumo com empresas cadastradas; para demandas da Prefeitura, use a Ouvidoria Municipal. O atendimento acontece no portal externo e requer internet.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério da Justiça",
     sourceUrl:
       "https://www.gov.br/mj/pt-br/acesso-a-informacao/perguntas-frequentes/consumidor/consumidor.Gov",
@@ -2589,9 +2677,10 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://goias.gov.br/policiacivil/delegacia-virtual/",
     actionLabel: "Abrir Delegacia Virtual",
     guidance:
-      "Use somente o canal oficial. Situações com violência, ameaça ou risco imediato devem ser tratadas pelo 190 ou presencialmente conforme a orientação policial.",
+      "Confira no canal oficial quais ocorrências podem ser registradas pela internet. Se houver risco imediato, ligue 190 ou procure atendimento policial presencial.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Polícia Civil de Goiás",
-    sourceUrl: "https://goias.gov.br/policiacivil/delegacia-virtual/",
+    sourceUrl: "https://goias.gov.br/policiacivil/acesso-a-informacao/projetos-de-inovacao-no-servico-publico-pagina/delegacia-virtual/",
     verifiedAt: "06/10/2026",
   },
   {
@@ -2613,6 +2702,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Solicitar Seguro-Desemprego",
     guidance:
       "Tenha o número do requerimento entregue pelo empregador, quando aplicável, e entre com sua conta gov.br. A análise e a elegibilidade são do Ministério do Trabalho e Emprego.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério do Trabalho e Emprego",
     sourceUrl:
       "https://www.gov.br/pt-br/servicos/solicitar-o-seguro-desemprego",
@@ -2635,8 +2725,9 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Abrir Portal Expresso",
     guidance:
       "Use o portal para localizar serviços estaduais digitais e presenciais. Alguns atendimentos exigem autenticação pela conta gov.br.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "SEAD Goiás",
-    sourceUrl: "https://www.go.gov.br/",
+    sourceUrl: "https://goias.gov.br/administracao/expresso-portal/",
     verifiedAt: "06/10/2026",
   },
   {
@@ -2658,6 +2749,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Abrir portal da Saúde de Goiás",
     guidance:
       "A disponibilidade depende do serviço estadual e do seu atendimento na rede. Consulte o portal oficial para acessar cada ferramenta e verificar os requisitos.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "SES-GO",
     sourceUrl:
       "https://goias.gov.br/saude/saiba-como-acessar-os-servicos-digitais-da-saude-em-goias/",
@@ -2693,6 +2785,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "Foto digital",
     ],
     verifiedAt: "06/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Desenvolvimento Social de Goiás",
     sourceUrl:
       "https://goias.gov.br/social/passe-livre-da-pessoa-com-deficiencia/",
@@ -2724,6 +2817,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     guidance:
       "Informe o tipo de problema e a localização com referência clara. Os serviços municipais atendem espaços públicos; confirme o protocolo e o atendimento pelo canal oficial.",
     verifiedAt: "06/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-infraestrutura-e-obras/",
@@ -2758,6 +2852,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     guidance:
       "A DPE-GO orienta procurar a unidade do município e verificar a área de atendimento. A assistência é gratuita para quem se enquadra nos critérios institucionais; confirme o direcionamento pela Central Virtual antes de sair.",
     verifiedAt: "06/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Defensoria Pública de Goiás",
     sourceUrl: "https://www2.defensoria.go.def.br/unidades-de-atendimento",
     mapQuery:
@@ -2775,6 +2870,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://www.tjgo.jus.br/index.php/bc-virtual",
     actionLabel: "Abrir Balcão Virtual do TJGO",
     guidance: "Escolha a unidade judiciária no portal oficial. O Balcão Virtual permite atendimento direto por videoconferência; horários específicos podem variar por unidade.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Tribunal de Justiça de Goiás",
     sourceUrl: "https://www.tjgo.jus.br/index.php/bc-virtual",
     verifiedAt: "07/10/2026",
@@ -2788,6 +2884,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://www.tjgo.jus.br/index.php/processos/consulta-processual/",
     actionLabel: "Consultar processo no TJGO",
     guidance: "Use a consulta oficial para localizar processos e movimentações disponíveis ao público. Processos sob sigilo ou com acesso restrito podem exigir autenticação ou não exibir todos os dados.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Tribunal de Justiça de Goiás",
     sourceUrl: "https://www.tjgo.jus.br/index.php/processos/consulta-processual/",
     verifiedAt: "07/10/2026",
@@ -2815,6 +2912,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     guidance:
       "Consulte o guia e a lista de espera atual antes de procurar uma unidade. A Prefeitura publica critérios de prioridade e orientações da Gerência de Matrículas Escolares.",
     verifiedAt: "06/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://aguaslindasdegoias.go.gov.br/lista-de-espera-em-creches/",
@@ -2851,8 +2949,10 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://aguaslindasdegoias.go.gov.br/servicos/",
     actionLabel: "Consultar serviços municipais",
     guidance:
-      "Use a busca de serviços da Prefeitura para localizar o atendimento correspondente. Esta ficha não presume endereço ou telefone porque a fonte consultada confirma a estrutura e as competências, mas não um único canal público para todas as áreas.",
+      "Use o e-mail institucional ou a busca de serviços da Prefeitura para confirmar a área responsável e o encaminhamento. A estrutura inclui vigilância sanitária, epidemiológica, ambiental, saúde do trabalhador e zoonoses.",
     verifiedAt: "07/10/2026",
+    email: "vigilanciasaude@aguaslindasdegoias.go.gov.br",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1606",
   },
@@ -2873,6 +2973,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Iniciar alistamento online",
     guidance:
       "O período, o público e as etapas seguem as regras oficiais do Ministério da Defesa. Fora do prazo ou quando o serviço online não se aplicar, consulte a Junta de Serviço Militar indicada no portal.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério da Defesa",
     sourceUrl:
       "https://www.gov.br/pt-br/servicos/alistar-se-no-servico-militar-obrigatorio",
@@ -2888,8 +2989,9 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://estudante.pedemeia.mec.gov.br/",
     actionLabel: "Consultar Pé-de-Meia",
     guidance: "A consulta exige internet e acesso com a conta gov.br no portal do MEC. Confira a situação e os canais de atendimento oficiais; o Trajeto não coleta seus dados de estudante nem confirma elegibilidade ou pagamento.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério da Educação",
-    sourceUrl: "https://estudante.pedemeia.mec.gov.br/",
+    sourceUrl: "https://www.gov.br/pt-br/servicos/consultar-elegibilidade-para-o-programa-pe-de-meia",
     verifiedAt: "07/10/2026",
   },
   {
@@ -2901,6 +3003,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://www.gov.br/pt-br/servicos/obter-financiamento-do-fies",
     actionLabel: "Consultar financiamento do Fies",
     guidance: "Fies é financiamento, com obrigações contratuais. Confira edital, prazos, requisitos e condições no canal oficial antes de solicitar. Para bolsas de estudo, consulte também o Prouni. O acesso ao processo seletivo precisa de internet.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério da Educação",
     sourceUrl: "https://www.gov.br/pt-br/servicos/obter-financiamento-do-fies",
     verifiedAt: "07/10/2026",
@@ -2914,6 +3017,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://sisualuno.mec.gov.br/",
     actionLabel: "Acessar Sisu",
     guidance: "Confira o edital e o calendário atual no canal oficial. O acesso utiliza a conta gov.br; requisitos, edições aceitas do Enem e etapas dependem do processo seletivo. A inscrição e o acompanhamento precisam de internet.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério da Educação",
     sourceUrl: "https://www.gov.br/pt-br/servicos/inscrever-se-no-sisu-sistema-de-selecao-unificada",
     verifiedAt: "07/10/2026",
@@ -2927,6 +3031,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://prounialuno.mec.gov.br/",
     actionLabel: "Acessar Prouni",
     guidance: "Consulte o edital atual para confirmar prazos, critérios e documentos exigidos pela instituição. A conta gov.br é usada no canal oficial. Não envie documentos pelo Trajeto; a inscrição e a consulta de resultados precisam de internet.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério da Educação",
     sourceUrl: "https://www.gov.br/pt-br/servicos/obter-bolsa-de-estudo-do-prouni",
     verifiedAt: "07/10/2026",
@@ -2941,6 +3046,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://aprendamais.mec.gov.br/",
     actionLabel: "Consultar cursos do Aprenda Mais",
     guidance: "Escolha o curso no catálogo oficial e confira requisitos, carga horária e critérios de aprovação. O cadastro e as aulas são realizados na plataforma do MEC e precisam de internet. O Trajeto não coleta seus dados de matrícula.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério da Educação",
     sourceUrl: "https://aprendamais.mec.gov.br/mod/page/view.php?id=100&lang=pt_br",
     verifiedAt: "07/10/2026",
@@ -2954,6 +3060,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://www.escolavirtual.gov.br/",
     actionLabel: "Consultar cursos da EV.G",
     guidance: "Consulte o público, os prazos e as condições de conclusão do curso escolhido. Faça o cadastro e a inscrição diretamente na EV.G; o acesso às aulas e a emissão de certificado precisam de internet.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Enap",
     sourceUrl: "https://www.gov.br/pt-br/servicos/inscrever-se-em-cursos-autoinstrucionais-na-escola-virtual-de-governo",
     verifiedAt: "07/10/2026",
@@ -2967,8 +3074,9 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://valoresareceber.bcb.gov.br/",
     actionLabel: "Consultar Valores a Receber",
     guidance: "Faça a consulta somente no site oficial. Para acessar valores e solicitações, o sistema exige conta gov.br prata ou ouro com verificação em duas etapas. Confira no canal oficial as regras para empresas e pessoas falecidas. O Trajeto não solicita CPF, senha, Pix ou pagamento para liberar valores.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Banco Central do Brasil",
-    sourceUrl: "https://www.bcb.gov.br/meubc/valores-a-receber",
+    sourceUrl: "https://www.gov.br/pt-br/servicos/consultar-e-solicitar-a-devolucao-de-valores-a-receber",
     verifiedAt: "07/10/2026",
   },
   {
@@ -2981,6 +3089,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Consultar relatório SCR",
     documents: ["Conta gov.br prata ou ouro com verificação em duas etapas; empresas devem conferir também o certificado digital exigido no canal oficial"],
     guidance: "Acesse o relatório sigiloso diretamente no Meu BC. O Trajeto não recebe contratos nem dados bancários. Se encontrar uma operação que não reconhece, procure a instituição responsável e consulte as orientações oficiais do Banco Central.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Banco Central do Brasil",
     sourceUrl: "https://www.gov.br/pt-br/servicos/obter-relatorio-do-sistema-de-informacoes-de-credito-scr",
     verifiedAt: "07/10/2026",
@@ -2994,6 +3103,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://meubc.bcb.gov.br/",
     actionLabel: "Consultar relatório CCS",
     guidance: "Consulte as condições de acesso no Meu BC e emita o relatório diretamente no serviço oficial. Se identificar relacionamento desconhecido, entre em contato com a instituição informada. Seus dados bancários não são coletados pelo Trajeto.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Banco Central do Brasil",
     sourceUrl: "https://www.gov.br/pt-br/servicos/gerar-relatorio-de-contas-e-investimentos-ccs",
     verifiedAt: "07/10/2026",
@@ -3007,6 +3117,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionUrl: "https://www.bcb.gov.br/meubc/registrar_reclamacao",
     actionLabel: "Registrar reclamação no BC",
     guidance: "Guarde os protocolos do atendimento e da ouvidoria da instituição. O acesso de pessoa física exige gov.br prata ou ouro com verificação em duas etapas. A resposta é enviada pela instituição reclamada; o Banco Central não resolve o contrato individual nem garante a solução do caso. Confira também Procon e Consumidor.gov.br.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Banco Central do Brasil",
     sourceUrl: "https://www.gov.br/pt-br/servicos/registrar-reclamacao-contra-instituicao-supervisionada-pelo-banco-central",
     verifiedAt: "07/10/2026",
