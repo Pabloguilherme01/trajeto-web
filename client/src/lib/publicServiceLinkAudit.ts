@@ -34,6 +34,15 @@ function checkedHost(url: string): string | null {
   }
 }
 
+function checkDateKey(value: string | null): string {
+  const match = value?.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!match) return "";
+  const [, day, month, year] = match;
+  const iso = `${year}-${month}-${day}`;
+  const date = new Date(iso);
+  return Number.isFinite(date.getTime()) && date.toISOString().startsWith(iso) ? iso : "";
+}
+
 /** Metadata-only inventory: no HTTP requests, no geolocation and no mutations. */
 export function auditPublicServiceLinks(services: readonly PublicService[]) {
   const links = new Map<string, ServiceLink>();
@@ -61,7 +70,8 @@ export function auditPublicServiceLinks(services: readonly PublicService[]) {
       if (!entry.roles.includes(role)) entry.roles.push(role);
       if (!entry.serviceIds.includes(service.id)) entry.serviceIds.push(service.id);
       if (!entry.sourceLabels.includes(service.sourceLabel)) entry.sourceLabels.push(service.sourceLabel);
-      if (service.sourceCheckedAt && role === "source") {
+      if (role === "source" && service.sourceCheckedAt &&
+          checkDateKey(service.sourceCheckedAt) > checkDateKey(entry.lastDeclaredCheck)) {
         entry.lastDeclaredCheck = service.sourceCheckedAt;
       }
     }
