@@ -5,8 +5,8 @@ import AppUpdateCheck from "@/components/AppUpdateCheck";
 import { appUrl } from "@/lib/appUrl";
 
 const steps = [
-  { n: "01", icon: Landmark, title: "Encontre", text: "Busque serviços de saúde, assistência e cidadania. Consulte contatos, horários e a fonte oficial." },
-  { n: "02", icon: RouteIcon, title: "Planeje", text: "Informe o destino. O cálculo próprio é opcional e a navegação externa continua disponível." },
+  { n: "01", icon: Landmark, title: "Encontre", text: "Busque serviços de saúde, assistência e cidadania. Confira a fonte e confirme horários e atendimento com o órgão responsável." },
+  { n: "02", icon: RouteIcon, title: "Planeje", text: "Informe origem e destino. Compare as opções de rota; estimativas não garantem condições da via nem tempo de chegada." },
   { n: "03", icon: Fuel, title: "Salve", text: "Toque no coração para guardar serviços e postos. Rotas calculadas também podem ser salvas no aparelho." },
 ];
 
@@ -34,7 +34,7 @@ export default function Help() {
           </details>
         </section>
         <section className="mt-6 rounded-[1.7rem] border border-white/10 bg-[#121B22] p-5 sm:p-7">
-          <p className="text-sm leading-relaxed text-white/75">Encontre o atendimento que precisa, veja como chegar e guarde seus atalhos neste aparelho. A central reúne serviços públicos de Águas Lindas e canais estaduais e nacionais de apoio.</p>
+          <p className="text-sm leading-relaxed text-white/75">Encontre o atendimento que precisa, veja como chegar e guarde seus atalhos neste aparelho. A central reúne serviços públicos de Águas Lindas e canais estaduais e nacionais de apoio. O Trajeto é uma ferramenta de consulta, não um órgão de atendimento.</p>
           <div className="mt-5 grid gap-2 sm:grid-cols-3">
             {steps.map(step => (
               <article key={step.n} className="rounded-2xl border border-white/8 bg-[#0B1014] p-4">
@@ -91,6 +91,7 @@ export default function Help() {
             <details><summary className="min-h-12 cursor-pointer py-3 font-bold">Como criar atalhos para os serviços que uso?</summary><p className="pb-4 leading-relaxed">Na central, toque no coração do serviço. Use Serviços salvos para encontrar seus contatos sem repetir a busca. Os favoritos ficam neste navegador e funcionam offline depois da preparação do app.</p><Link href={appUrl("/servicos") + "?salvos=1"} className="mb-4 inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3 font-bold">Abrir serviços salvos</Link></details>
             <details><summary className="min-h-12 cursor-pointer py-3 font-bold">Como colocar o Trajeto na tela inicial?</summary><p className="pb-4 leading-relaxed">Use Instalar app quando o navegador oferecer essa opção. No Android, também procure Instalar ou Adicionar à tela inicial no menu do navegador. No iPhone, abra no Safari e use Compartilhar → Adicionar à Tela de Início. Se aparecer, ative Abrir como App da Web e confirme Adicionar. Instalar não substitui a conferência do pacote offline acima.</p></details>
             <details><summary className="min-h-12 cursor-pointer py-3 font-bold">O que fazer se não abrir sem internet?</summary><p className="pb-4 leading-relaxed">Abra o site com internet e toque em Preparar acesso offline. O app confere e tenta recuperar os arquivos que faltam, sem apagar seus favoritos ou rotas. Se houver uma versão nova, use Atualizar e confira novamente. Quando aparecer Pronto para usar sem internet, desligue a conexão e teste a central. Esse pacote inclui o app, os dados preparados e as ruas da área urbana de Águas Lindas. Novas rotas viárias e trânsito ao vivo exigem conexão; sem rede, use rotas salvas ou estimativas identificadas. Evite o modo privado para guardar atalhos e não limpe os dados do navegador se quiser manter os favoritos e rotas.</p></details>
+            <details><summary className="min-h-12 cursor-pointer py-3 font-bold">Os preços dos postos são de hoje?</summary><p className="pb-4 leading-relaxed">Os valores da ANP são referências da pesquisa publicada, não preços em tempo real. Confira o período e a data de coleta. Se a fonte estiver indisponível, o aplicativo pode manter a última base válida. Confirme o valor no posto antes de abastecer.</p></details>
             <details><summary className="min-h-12 cursor-pointer py-3 font-bold">Por que meu favorito não foi salvo?</summary><p className="pb-4 leading-relaxed">O navegador pode bloquear o armazenamento ou estar sem espaço. Verifique as permissões do site e o espaço do aparelho, tente salvar novamente e recarregue para conferir. O app informa quando a gravação falha.</p></details>
             <details><summary className="min-h-12 cursor-pointer py-3 font-bold">Como informar um problema ou contato incorreto?</summary><p className="pb-3 leading-relaxed">Informe a tela, o que tentou fazer e a mensagem exibida. O formulário de suporte é público; descreva o problema sem documentos pessoais. Para uma solicitação sobre atendimento municipal, use a Ouvidoria e guarde o protocolo.</p><div className="mb-4 flex flex-wrap gap-2"><a href="https://github.com/Pabloguilherme01/trajeto-web/issues/new" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3 font-bold">Suporte do Trajeto · online</a><Link href={appUrl("/servicos") + "?servico=ouvidoria-municipal"} className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3 font-bold">Ouvidoria Municipal</Link></div></details>
           </div>
