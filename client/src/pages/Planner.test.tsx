@@ -117,7 +117,11 @@ it.each([
   ["CAPS", /^Fonte: Prefeitura de Águas Lindas · conferido em 01\/10\/2026 · fonte consultada em 14\/12\/2026$/i],
   ["ESF Barragem V", /^Fonte: Prefeitura de Águas Lindas · fonte consultada em 09\/10\/2026$/i],
   ["Agricultura e Abastecimento", /^Fonte: Prefeitura de Águas Lindas · conferido em 07\/10\/2026$/i],
-  ["Centro", /^Fonte: Cadastro local; fonte individual não informada$/i],
+  ["Vapt Vupt", /^Fonte: SEAD Goiás · conferido em 01\/10\/2026 · fonte consultada em 14\/12\/2026$/i],
+  ["Conselho Tutelar", /^Fonte: Prefeitura de Águas Lindas · conferido em 07\/10\/2026 · fonte consultada em 14\/12\/2026$/i],
+  ["HEAL", /^Fonte: SES-GO · fonte consultada em 14\/12\/2026$/i],
+  ["UPA", /^Fonte: Prefeitura de Águas Lindas · fonte consultada em 14\/12\/2026$/i],
+  ["Região central da cidade", /^Fonte: Cadastro local; fonte individual não informada$/i],
 ])("identifica as datas da fonte no destino %s sem promover consulta a conferência", (query, sourceText) => {
   state.search = "destinos=1";
   render(<Planner />);

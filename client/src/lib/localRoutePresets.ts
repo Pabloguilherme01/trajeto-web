@@ -118,10 +118,28 @@ const CITY_ROUTE_PRESETS: LocalRoutePreset[] = [
   { id: "setor-09", label: "Setor 09", detail: "Setor urbano · ponto aproximado", destination: "Setor 09, Águas Lindas de Goiás, GO", category: "centro" },
 ];
 
-// A legacy shortcut must not recreate a route deliberately absent in the official catalog.
-export const LOCAL_ROUTE_PRESETS = CITY_ROUTE_PRESETS.filter(preset => {
-  const service = PUBLIC_SERVICES.find(item => item.id === preset.id);
-  return !service || Boolean(service.mapQuery);
+// Matching IDs link directly to the catalog; legacy aliases stay explicit.
+const PUBLIC_SERVICE_PRESET_ALIASES: Partial<Record<string, string>> = {
+  upa: "upa-mansoes-odisseia",
+  "policia-civil": "policia-civil-1",
+  "drp-17": "pcgo-17-drp",
+  transito: "transito-mobilidade",
+  "cora-coralina": "coralina",
+  "cepi-jk": "cepi-juscelino",
+  "cepm-aguas-lindas": "pm-go-aguas-lindas",
+};
+
+export const LOCAL_ROUTE_PRESETS = CITY_ROUTE_PRESETS.flatMap<LocalRoutePreset>(preset => {
+  const serviceId = PUBLIC_SERVICE_PRESET_ALIASES[preset.id] ?? preset.id;
+  const service = PUBLIC_SERVICES.find(item => item.id === serviceId);
+  if (!service) return [preset];
+  // A shortcut must not recreate a route deliberately absent in the official catalog.
+  if (!service.mapQuery) return [];
+  return [{
+    ...preset,
+    sourceLabel: service.sourceLabel, sourceUrl: service.sourceUrl,
+    verifiedAt: service.verifiedAt, sourceCheckedAt: service.sourceCheckedAt,
+  }];
 });
 
 const LOCAL_PLACE_DESTINATIONS: LocalRoutePreset[] = LOCAL_PLACES.map(place => ({
@@ -134,11 +152,9 @@ const LOCAL_PLACE_DESTINATIONS: LocalRoutePreset[] = LOCAL_PLACES.map(place => (
 
 // Public contacts with a route feed the destination picker automatically.
 // Preserve established shortcut IDs and skip services they already represent.
-const representedServices = new Set([
-  ...LOCAL_ROUTE_PRESETS.map(item => item.id),
-  "upa-mansoes-odisseia", "policia-civil-1", "pcgo-17-drp", "transito-mobilidade",
-  "coralina", "cepi-juscelino", "pm-go-aguas-lindas",
-]);
+const representedServices = new Set(LOCAL_ROUTE_PRESETS.map(item =>
+  PUBLIC_SERVICE_PRESET_ALIASES[item.id] ?? item.id,
+));
 const SUPPORT_DESTINATIONS: LocalRoutePreset[] = PUBLIC_SERVICES.filter(service => service.mapQuery && !representedServices.has(service.id)).map(service => ({
   id: service.id, label: service.name, detail: service.description, destination: service.mapQuery ?? service.address ?? service.name,
   category: service.category === "saude" ? "saude" : service.category === "educacao" ? "educacao" : service.category === "transito" ? "transporte" : "servicos",

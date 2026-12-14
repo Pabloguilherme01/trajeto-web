@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { PUBLIC_SERVICES } from "./publicServices";
 import {
   ALL_LOCAL_ROUTE_DESTINATIONS,
   getLocalRoutePresets,
@@ -16,6 +17,44 @@ describe("local route presets", () => {
     expect(destination).toBeDefined();
     expect(destination?.verifiedAt).toBe(verifiedAt);
     expect(destination?.sourceCheckedAt).toBe(sourceCheckedAt);
+  });
+
+  it.each([
+    {
+      id: "vapt-vupt", serviceId: "vapt-vupt", label: "Vapt Vupt", category: "servicos",
+      destination: "Vapt Vupt, Rua Um, 2210, Jardim da Barragem IV, Águas Lindas de Goiás, GO",
+      verifiedAt: "01/10/2026", sourceCheckedAt: "14/12/2026",
+    },
+    {
+      id: "conselho-tutelar", serviceId: "conselho-tutelar", label: "Conselho Tutelar", category: "servicos",
+      destination: "Conselho Tutelar, Quadra 11, Jardim Querência, Águas Lindas de Goiás, GO",
+      verifiedAt: "07/10/2026", sourceCheckedAt: "14/12/2026",
+    },
+    {
+      id: "heal", serviceId: "heal", label: "HEAL", category: "saude",
+      destination: "HEAL Hospital Estadual de Águas Lindas Ronaldo Ramos Caiado Filho, Rua 19, 792, Parque da Barragem 9, Águas Lindas de Goiás, GO",
+      verifiedAt: undefined, sourceCheckedAt: "14/12/2026",
+    },
+    {
+      id: "upa", serviceId: "upa-mansoes-odisseia", label: "UPA", category: "saude",
+      destination: "UPA Mansões Odisseia, Águas Lindas de Goiás, GO",
+      verifiedAt: undefined, sourceCheckedAt: "14/12/2026",
+    },
+  ])("completa a fonte do atalho $id preservando identidade, endereço e datas", ({ serviceId, ...expected }) => {
+    const service = PUBLIC_SERVICES.find(item => item.id === serviceId)!;
+    const preset = LOCAL_ROUTE_PRESETS.find(item => item.id === expected.id);
+    expect(preset).toMatchObject({ ...expected, sourceLabel: service.sourceLabel, sourceUrl: service.sourceUrl });
+    expect(ALL_LOCAL_ROUTE_DESTINATIONS.filter(item => item.id === expected.id)).toEqual([preset]);
+    if (serviceId !== expected.id) {
+      expect(ALL_LOCAL_ROUTE_DESTINATIONS.some(item => item.id === serviceId)).toBe(false);
+    }
+  });
+
+  it("mantém Centro como referência local sem atribuir uma fonte de serviço", () => {
+    expect(LOCAL_ROUTE_PRESETS.find(item => item.id === "centro")).toEqual({
+      id: "centro", label: "Centro", detail: "Região central da cidade",
+      destination: "Centro, Águas Lindas de Goiás, GO", category: "centro",
+    });
   });
 
   it("classifies derived health services in their actual destination category", () => {
