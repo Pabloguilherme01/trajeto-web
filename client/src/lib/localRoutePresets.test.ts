@@ -6,6 +6,18 @@ import {
 } from "./localRoutePresets";
 
 describe("local route presets", () => {
+  it.each([
+    ["caps", "01/10/2026", "14/12/2026"],
+    ["esf-barragem-v", undefined, "09/10/2026"],
+    ["secretaria-agricultura-abastecimento", "07/10/2026", undefined],
+    ["educacao-estado", undefined, undefined],
+  ])("preserva consulta e conferência separadas para %s", (id, verifiedAt, sourceCheckedAt) => {
+    const destination = ALL_LOCAL_ROUTE_DESTINATIONS.find(item => item.id === id);
+    expect(destination).toBeDefined();
+    expect(destination?.verifiedAt).toBe(verifiedAt);
+    expect(destination?.sourceCheckedAt).toBe(sourceCheckedAt);
+  });
+
   it("classifies derived health services in their actual destination category", () => {
     expect(getLocalRoutePresets("Barragem V", "saude").some(item => item.id === "esf-barragem-v")).toBe(true);
     expect(getLocalRoutePresets("Barragem V", "servicos").some(item => item.id === "esf-barragem-v")).toBe(false);

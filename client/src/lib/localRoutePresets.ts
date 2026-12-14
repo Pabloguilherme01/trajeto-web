@@ -21,6 +21,7 @@ export type LocalRoutePreset = {
   sourceLabel?: string;
   sourceUrl?: string;
   verifiedAt?: string;
+  sourceCheckedAt?: string;
 };
 
 const CITY_ROUTE_PRESETS: LocalRoutePreset[] = [
@@ -142,7 +143,7 @@ const SUPPORT_DESTINATIONS: LocalRoutePreset[] = PUBLIC_SERVICES.filter(service 
   id: service.id, label: service.name, detail: service.description, destination: service.mapQuery ?? service.address ?? service.name,
   category: service.category === "saude" ? "saude" : service.category === "educacao" ? "educacao" : service.category === "transito" ? "transporte" : "servicos",
   sourceLabel: service.sourceLabel, sourceUrl: service.sourceUrl,
-  verifiedAt: service.sourceCheckedAt ?? service.verifiedAt,
+  verifiedAt: service.verifiedAt, sourceCheckedAt: service.sourceCheckedAt,
 }));
 function normalizeDestinationKey(value: string) {
   return value
