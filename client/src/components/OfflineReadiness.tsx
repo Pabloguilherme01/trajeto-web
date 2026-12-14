@@ -57,6 +57,7 @@ export default function OfflineReadiness() {
       setCoreReady(status.coreReady === true || status.ready);
       setBusinessesReady(status.businessesReady === true);
       setStorageStatus(storage);
+      setFeedback(current => current === preparationMessages.unsupported ? "" : current);
     } catch {
       if (request !== statusRequest.current || preparingRef.current) return;
       setReady(false);

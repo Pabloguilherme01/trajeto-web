@@ -186,6 +186,11 @@ describe("offline preparation feedback", () => {
     expect(await screen.findByText(/Este navegador não permitiu preparar o app/)).toBeTruthy();
     expect(screen.getByText(/Catálogo de empresas ainda não preparado para offline/)).toBeTruthy();
     expect(screen.queryByText("Pronto para usar sem internet neste aparelho.")).toBeNull();
+
+    state.check.mockResolvedValueOnce({ ready: false, coreReady: true, businessesReady: false });
+    act(() => { window.dispatchEvent(new Event("online")); });
+    expect(await screen.findByText(/Abra o site com internet ou toque/)).toBeTruthy();
+    expect(screen.queryByText(/Este navegador não permitiu preparar o app/)).toBeNull();
   });
 
 });
