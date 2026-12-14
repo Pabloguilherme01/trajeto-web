@@ -207,3 +207,15 @@ it("does not report zero companies before loading the optional catalog", () => {
   expect(screen.getByRole("status").textContent).toContain("empresas pendentes");
   expect(screen.getByText("Empresas ainda não contabilizadas.")).toBeTruthy();
 });
+
+it("preserva o filtro e evita carregar empresas ao reenviar a mesma consulta", () => {
+  window.history.replaceState(null, "", "/buscar?q=cras&tipo=services");
+  render(<SearchPage />);
+  const input = screen.getByRole("textbox", { name: "Buscar locais e serviços" });
+  fireEvent.change(input, { target: { value: " cras " } });
+  fireEvent.click(screen.getByRole("button", { name: "Pesquisar" }));
+  expect(new URLSearchParams(window.location.search).get("tipo")).toBe("services");
+  expect(screen.getByRole("button", { name: "Serviços (3)" }).getAttribute("aria-pressed")).toBe("true");
+  expect(businessCatalog.useBusinessCatalog).not.toHaveBeenCalledWith(true);
+  expect((input as HTMLInputElement).value).toBe("cras");
+});

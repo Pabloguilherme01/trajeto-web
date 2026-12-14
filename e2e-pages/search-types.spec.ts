@@ -56,5 +56,9 @@ test("a service-only deep link leaves company counts unknown without downloading
   await expect(page.getByRole("button", { name: "Empresas (…)" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Tudo (3+)" })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Serviços públicos/ })).toBeVisible();
+  await page.getByRole("textbox", { name: "Buscar locais e serviços" }).press("Enter");
+  await expect(page.getByRole("button", { name: "Serviços (3)" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page).toHaveURL(/tipo=services/);
+  await expect(page.getByRole("button", { name: "Empresas (…)" })).toBeVisible();
   expect(commercialRequests).toEqual([]);
 });

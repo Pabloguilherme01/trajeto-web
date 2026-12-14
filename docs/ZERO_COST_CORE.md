@@ -50,3 +50,23 @@ O Mapbox pode enriquecer rotas online quando `VITE_MAPBOX_PUBLIC_TOKEN` estiver 
 - nunca usar token secreto `sk` no cliente.
 
 Para produção, use um token público específico do Trajeto, com o menor conjunto de permissões e restrições de URL compatíveis com o GitHub Pages. A integração comercial continua opcional porque o Directions API é medido por requisições.
+
+## Ficha de posto e navegação — 14/12/2026
+
+A ficha usa o CNPJ com 14 dígitos para cruzar o catálogo local, o cadastro
+ANP e o levantamento de preços. A pontuação original permanece visível.
+A comparação anterior em `client/src/pages/Local.tsx` ignorava todas as
+correspondências por comparar formatos diferentes.
+
+Nos arquivos da base 643984b, dos 41 postos locais, 33 correspondem ao
+cadastro após normalizar e agrupar as linhas da ANP. Há 27 pares de
+coordenadas válidos. Sem um par válido, `client/src/lib/stationEntity.ts`
+mantém a navegação por endereço. O levantamento de 27/09 a 03/10/2026 tem
+referências para oito CNPJs do catálogo. Essa amostra histórica não garante
+o preço atual nem o funcionamento do posto.
+
+Para reproduzir, executar o cenário “ficha associa CNPJ” de
+`e2e-pages/stations-mobile.spec.ts` no build Pages. Em 320 px, a busca por
+CNPJ deve abrir a ficha, permitir salvar e preservar o favorito após recarga.
+O teste compara o destino do Google Maps com o arquivo oficial sem abrir
+o aplicativo externo e verifica o estado sem preço em uma resposta vazia.

@@ -57,10 +57,15 @@ export default function OfflineReadiness() {
       setCoreReady(status.coreReady === true || status.ready);
       setBusinessesReady(status.businessesReady === true);
       setStorageStatus(storage);
+      setFeedback(current => current === preparationMessages.unsupported ? "" : current);
     } catch {
       if (request !== statusRequest.current || preparingRef.current) return;
       setReady(false);
       setCoreReady(false);
+      // A falha da verificação invalida também a confirmação anterior do catálogo.
+      // Sem isso, um status antigo poderia anunciar empresas offline incorretamente.
+      setBusinessesReady(false);
+      setStorageStatus(null);
       setFeedback(preparationMessages.unsupported);
     } finally {
       if (request === statusRequest.current && !preparingRef.current) setChecking(false);
@@ -97,6 +102,9 @@ export default function OfflineReadiness() {
         ? "O navegador aceitou manter os dados offline com proteção reforçada contra limpeza automática."
         : "O navegador não garantiu armazenamento persistente. As rotas continuam salvas normalmente.");
       setStorageStatus(await getOfflineStorageStatus());
+    } catch {
+      // Quota/IndexedDB podem falhar em modo privado ou quando o aparelho perde espaço.
+      setFeedback("Não foi possível conferir o armazenamento agora. Suas rotas salvas não foram alteradas.");
     } finally {
       setRequestingPersistence(false);
     }

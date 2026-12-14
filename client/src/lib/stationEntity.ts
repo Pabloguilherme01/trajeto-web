@@ -1,3 +1,4 @@
+import { stationCoordinateWithFallback } from "./stationListControls";
 import type { AnpStation } from "@shared/anpRevendedores";
 import type { AnpPriceRecord } from "@shared/anpPrices";
 import type { LocalStationRecord } from "@/lib/aguasLindasStations";
@@ -64,12 +65,7 @@ export type LocationEntity = {
 export function buildLocationEntity(local?: LocalStationRecord | null, anp?: AnpStation | null, price?: AnpPriceRecord | null): LocationEntity | null {
   const id = local?.id || anp?.cnpj || null;
   if (!id) return null;
-  const coordinates =
-    Number.isFinite(anp?.latitude) && Number.isFinite(anp?.longitude)
-      ? { lat: Number(anp?.latitude), lng: Number(anp?.longitude) }
-      : Number.isFinite(local?.anp?.latitude) && Number.isFinite(local?.anp?.longitude)
-        ? { lat: Number(local?.anp?.latitude), lng: Number(local?.anp?.longitude) }
-        : null;
+  const coordinates = stationCoordinateWithFallback(anp, local?.anp);
   const address = [
     anp?.endereco || local?.address,
     anp?.complemento,
