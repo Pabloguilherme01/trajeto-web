@@ -84,3 +84,91 @@ retornaram HTTP 200 e transferiram juntos 310.864 bytes. Isso mede o peso
 dos recursos da versão pública anterior. A instalação após o deploy ainda
 precisa ser medida. Para reproduzir, comparar as listas de requisições por
 caminho, desconsiderando o parâmetro de versão do precache.
+
+## Consultas repetidas aos catálogos locais: 14/12/2026
+
+Medição local em Node v24.24.0, comparando a base publicada
+`4f7c597f0b77d5f374f418f91fa9f366df78a272` com a implementação de índices
+reutilizados da PR #580. Foram chamadas `searchLocalPlaces`,
+`searchPublicDataResources` e `searchSemiurbanFares`, com oito consultas por
+função: `cras`, `saude`, `escola`, `hospital`, `onibus`, `documentos`, `cultura`
+e texto vazio.
+
+Cada processo executou 20 repetições da lista para aquecimento. Depois,
+foram medidas sete amostras de 100 repetições, ou 2.400 chamadas por amostra.
+A mediana considera todas as sete amostras. Não houve descarte da primeira.
+
+| Amostra, tempo em ms | Sem reutilizar índices | Com reutilização |
+| --- | ---: | ---: |
+| 1 | 387,125951 | 14,419644 |
+| 2 | 408,756216 | 5,163150 |
+| 3 | 359,973390 | 4,928753 |
+| 4 | 362,487527 | 4,680485 |
+| 5 | 361,627542 | 4,974090 |
+| 6 | 364,703973 | 4,730569 |
+| 7 | 398,784454 | 4,780493 |
+| **Mediana** | **364,703973** | **4,928753** |
+
+A soma dos tamanhos das respostas, incluindo o aquecimento, foi 33.120 nas
+duas versões. A comparação do snapshot completo das 24 saídas, sem reduzir
+os resultados a IDs, preservou objetos e ordem. A serialização sem
+indentação foi idêntica e teve SHA-256
+`05689e5ba6fad3f1e5005fc17ef5e56eda0932cca80925400d586ed9d3566643`.
+
+Para reproduzir, use o mesmo Node e as mesmas dependências em cada checkout.
+Execute o comando abaixo na raiz do repositório, uma versão por vez e sem
+testes, builds ou outro benchmark concorrente. Ele usa os módulos do
+próprio projeto; não exige arquivos temporários da medição original.
+
+```sh
+node --import tsx --input-type=module <<'NODE'
+import { performance } from "node:perf_hooks";
+import { createHash } from "node:crypto";
+import { searchLocalPlaces } from "./client/src/lib/localPlaces.ts";
+import { searchPublicDataResources, searchSemiurbanFares } from "./client/src/lib/publicDataHub.ts";
+
+const queries = ["cras", "saude", "escola", "hospital", "onibus", "documentos", "cultura", ""];
+let checksum = 0;
+function batch(repetitions) {
+  for (let n = 0; n < repetitions; n += 1) {
+    for (const query of queries) {
+      checksum += searchLocalPlaces(query).length;
+      checksum += searchPublicDataResources(query).length;
+      checksum += searchSemiurbanFares(query).length;
+    }
+  }
+}
+batch(20);
+const samples = [];
+for (let round = 0; round < 7; round += 1) {
+  const start = performance.now();
+  batch(100);
+  samples.push(performance.now() - start);
+}
+const snapshot = queries.map(query => ({
+  query,
+  places: searchLocalPlaces(query),
+  resources: searchPublicDataResources(query),
+  fares: searchSemiurbanFares(query),
+}));
+const serialized = JSON.stringify(snapshot);
+console.log(JSON.stringify({
+  node: process.version,
+  queries,
+  repetitionsPerSample: 100,
+  callsPerSample: 100 * queries.length * 3,
+  samplesMs: samples,
+  medianMs: [...samples].sort((a, b) => a - b)[3],
+  checksum,
+  snapshotSha256: createHash("sha256").update(serialized).digest("hex"),
+}, null, 2));
+NODE
+```
+
+O resultado mede o custo de consultas repetidas em memória, depois que os
+índices já foram aquecidos. Não mede DOM, renderização, rede, primeira
+consulta, inicialização, aparelho físico ou a busca universal completa.
+Também não quantifica a memória retida pelos índices. Os tempos não devem
+ser usados para estimar a melhora do aplicativo inteiro ou a latência
+percebida por quem usa um celular. Novas medições podem variar com máquina,
+carga do processo e versão do runtime.
