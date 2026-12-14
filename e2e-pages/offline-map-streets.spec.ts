@@ -12,12 +12,14 @@ test.afterEach(async ({ page }, testInfo) => {
         const dataCache = await caches.open(dataCacheName);
         mapPrepared = Boolean(await dataCache.match("/trajeto-web/data/aguas-lindas-city-atlas.json"));
       }
+      const progress = document.querySelector<HTMLProgressElement>('progress[aria-label="Arquivos preparados para uso offline"]');
       const readinessText = document.querySelector('[aria-labelledby="offline-readiness-title"] [role="status"]')?.textContent?.trim();
       return {
         serviceWorkerControlled: Boolean(navigator.serviceWorker.controller),
         registrationReady: Boolean((await navigator.serviceWorker.getRegistration())?.active),
         offlineReadyLabelVisible: Boolean(document.body?.textContent?.includes("Pronto para usar sem internet neste aparelho.")),
         offlineStatusLabel: readinessText ?? null, // App status only; no coordinates or searches.
+        download: progress ? { completed: progress.value, total: progress.max } : null,
         cacheCount: keys.length,
         mapPrepared,
       };
@@ -158,6 +160,7 @@ test("Pages: imported companies reload offline and plan all modes from their act
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 320, height: 640 });
   await test.step("prepare offline package and confirm ready on Pages", async () => {
+    const started = performance.now();
     await page.goto("ajuda");
     // The installation is asynchronous. Prepare only after this page is
     // controlled, just as the other Pages offline preparation test does.
@@ -167,8 +170,22 @@ test("Pages: imported companies reload offline and plan all modes from their act
       await page.reload({ waitUntil: "domcontentloaded" });
     }
     await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)), { timeout: 20000 }).toBe(true);
-    await page.getByRole("button", { name: "Preparar acesso offline", exact: true }).click();
-    await expect(page.getByText("Pronto para usar sem internet neste aparelho.")).toBeVisible({ timeout: 65000 });
+    const controlled = performance.now();
+    const prepare = page.getByRole("button", { name: "Preparar acesso offline", exact: true });
+    let confirmed = false;
+    try {
+      await prepare.click();
+      await expect(page.getByText("Pronto para usar sem internet neste aparelho.")).toBeVisible({ timeout: 65000 });
+      confirmed = true;
+    } finally {
+      // Includes UI latency. Keep timing available in CI even without trace artifacts.
+      console.log("[pages-offline-timing]", JSON.stringify({
+        controlMs: Math.round(controlled - started),
+        preparationMs: Math.round(performance.now() - controlled),
+        confirmed,
+      }));
+    }
+    await expect(page.getByText("Catálogo de empresas disponível offline neste aparelho.")).toBeVisible();
   });
   await page.goto("mapa");
   await page.getByRole("button", { name: "Explorar empresas", exact: true }).click();
