@@ -204,13 +204,19 @@ describe("service worker", () => {
       if (url.includes("offline-assets.json")) return new Response(JSON.stringify({
         entry: { file: "assets/main.js" }, stations: { file: "assets/stations.js" },
       }));
-      return new Response('<script type="module" src="./assets/main.js"></script>');
+      return new Response('<link href="./favicon.svg"><script type="module" src="./assets/main.js"></script><script src="./assets/html-only.js"></script>');
     });
     const install = worker.self.addEventListener.mock.calls.find((call: any[]) => call[0] === "install")[1];
     let completion!: Promise<unknown>;
     install({ waitUntil: (promise: Promise<unknown>) => { completion = promise; } });
     await completion;
-    for (const path of ["assets/stations.js", "data/aguas-lindas-anp.json", "data/aguas-lindas-anp-precos.json"])
+    // Resolve relative manifest entries and absolute HTML references to one request.
+    expect(new Set(saved).size).toBe(saved.length);
+    for (const path of ["", "index.html", "404.html"]) {
+      expect(saved).not.toContain(new URL(path, worker.self.registration.scope).href);
+      expect(worker.cache.put).toHaveBeenCalledWith("./" + path, expect.any(Response));
+    }
+    for (const path of ["assets/main.js", "assets/html-only.js", "favicon.svg", "assets/stations.js", "data/aguas-lindas-anp.json", "data/aguas-lindas-anp-precos.json"])
       expect(saved).toContain(new URL(path, worker.self.registration.scope).href);
     for (const path of ["data/aguas-lindas-offline-map.json", "data/aguas-lindas-city-atlas.json"])
       expect(saved).not.toContain(new URL(path, worker.self.registration.scope).href);

@@ -9,9 +9,9 @@ const CORE_SNAPSHOTS = ["./data/aguas-lindas-anp.json", "./data/aguas-lindas-anp
 const OPTIONAL_OFFLINE_SNAPSHOTS = ["./data/aguas-lindas-offline-map.json", "./data/aguas-lindas-city-atlas.json"];
 const LOCAL_SNAPSHOTS = [...CORE_SNAPSHOTS, ...OPTIONAL_OFFLINE_SNAPSHOTS];
 
+const SHELL_DOCUMENTS = ["./", "./index.html", "./404.html"];
 const STATIC_SHELL = [
-  "./",
-  "./index.html",
+  ...SHELL_DOCUMENTS,
   "./site.webmanifest",
   "./favicon.svg",
   "./icon-192.png",
@@ -19,31 +19,33 @@ const STATIC_SHELL = [
   "./icon-512-maskable.png",
   "./icon-1024.png",
   "./robots.txt",
-  "./404.html",
 ];
 
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(STATIC_CACHE)
       .then(async cache => {
-        await precacheFresh(cache, STATIC_SHELL);
         const response = await fetch("./index.html?precache=" + VERSION, { cache: "no-store" });
         if (!response.ok) throw new Error("App indisponível");
         // Use the same fresh document that identifies this build's assets.
         // The browser's HTTP cache may still contain an older index.html.
-        await cache.put("./", response.clone());
-        await cache.put("./index.html", response.clone());
-        await cache.put("./404.html", response.clone());
+        for (const path of SHELL_DOCUMENTS) await cache.put(path, response.clone());
         const html = await response.text();
-        const assets = collectIndexAssets(html);
-        await precacheFresh(cache, assets);
 
         // A public filename keeps the manifest inside the Pages artifact.
         // Installation only succeeds after all route chunks have been saved.
         const manifestResponse = await fetch("./offline-assets.json?precache=" + VERSION, { cache: "no-store" });
         if (!manifestResponse.ok) throw new Error("Pacote offline indisponível");
         const manifest = await manifestResponse.json();
-        await precacheFresh(cache, collectManifestAssets(manifest, false));
+        // The same chunk can appear as an absolute preload and a relative
+        // manifest entry. Fetch it once, retaining HTML-only dependencies.
+        const assets = new Set([
+          ...STATIC_SHELL,
+          ...collectIndexAssets(html),
+          ...collectManifestAssets(manifest, false),
+        ].map(path => new URL(path, self.registration.scope).href));
+        for (const path of SHELL_DOCUMENTS) assets.delete(new URL(path, self.registration.scope).href);
+        await precacheFresh(cache, [...assets]);
         await preservePreparedBusinesses(cache, manifest);
         await cache.put("./offline-assets.json", new Response(JSON.stringify(manifest), {
           headers: { "Content-Type": "application/json" },
