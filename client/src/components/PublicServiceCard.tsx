@@ -520,11 +520,10 @@ export default function PublicServiceCard({
           ? <BadgeCheck className="mr-1.5 inline size-3.5 text-accent" />
           : <ExternalLink className="mr-1.5 inline size-3.5 text-muted-foreground" />}
         Fonte: {service.sourceLabel}
-        {service.verifiedAt
-          ? " · conferido em " + service.verifiedAt
-          : service.sourceCheckedAt
-            ? " · fonte consultada em " + service.sourceCheckedAt
-            : " · data de conferência não informada"}
+        {service.verifiedAt && " · conferido em " + service.verifiedAt}
+        {service.sourceCheckedAt && service.sourceCheckedAt !== service.verifiedAt &&
+          " · fonte consultada em " + service.sourceCheckedAt}
+        {!service.verifiedAt && !service.sourceCheckedAt && " · data de conferência não informada"}
       </a>
     </article>
   );
