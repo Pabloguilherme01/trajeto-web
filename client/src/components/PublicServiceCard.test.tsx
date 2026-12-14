@@ -85,5 +85,5 @@ it.each([
   { verifiedAt: "14/12/2026", sourceCheckedAt: "14/12/2026", dates: " · conferido em 14/12/2026" },
 ])("apresenta somente as datas declaradas: $dates", ({ verifiedAt, sourceCheckedAt, dates }) => {
   showService({ ...baseService, verifiedAt, sourceCheckedAt });
-  expect(screen.getByRole("link", { name: `Fonte: ${baseService.sourceLabel}${dates}`, exact: true })).toBeTruthy();
+  expect(screen.getByRole("link", { name: `Fonte: ${baseService.sourceLabel}${dates}` })).toBeTruthy();
 });
