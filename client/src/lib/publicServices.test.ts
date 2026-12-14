@@ -732,3 +732,12 @@ it("distinguishes source consultation from verification and discloses conflictin
   }
   expect(PUBLIC_SERVICES.find(item => item.id === "secretaria-mulher")!.verificationNote).toContain("99695-8255");
 });
+
+it("não apresenta horários de visitas ou da ouvidoria como atendimento geral do HEAL", () => {
+  const hospital = PUBLIC_SERVICES.find(service => service.id === "heal")!;
+  expect(hospital.hours).toBeUndefined();
+  expect(hospital.description).not.toMatch(/pronto atendimento/i);
+  expect(hospital.verificationNote).toMatch(/recepção/);
+  expect(hospital.phone).toBe("(61) 3774-2660");
+  expect(hospital.sourceCheckedAt).toBe("14/12/2026");
+});

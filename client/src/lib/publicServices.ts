@@ -419,6 +419,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Consultar regras da Tarifa Social",
     guidance:
       "A concessão é automática quando os cadastros e a titularidade atendem às regras. Se você se enquadra e o benefício não aparece na fatura, confirme seus dados no CadÚnico/BPC e fale com a distribuidora.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "ANEEL",
     sourceUrl: "https://www.gov.br/aneel/pt-br/assuntos/tarifas/tarifa-social",
     verifiedAt: "06/10/2026",
@@ -920,6 +921,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "Quadra 3B, Lote 1/3, Mansões Odisseia, Águas Lindas de Goiás - GO",
     phone: "(61) 3618-1602",
     hours: "24 horas",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: UPA,
     mapQuery: "UPA Mansões Odisseia, Águas Lindas de Goiás, GO",
@@ -929,11 +931,12 @@ export const PUBLIC_SERVICES: PublicService[] = [
     name: "HEAL · Hospital Estadual de Águas Lindas Ronaldo Ramos Caiado Filho",
     category: "saude",
     description:
-      "Hospital estadual de média e alta complexidade com pronto atendimento e linhas especializadas.",
+      "Hospital estadual de média e alta complexidade, referência em gestação de alto risco, ginecologia e mastologia.",
     address:
       "Rua 19, nº 792-902, Parque da Barragem 9, Águas Lindas de Goiás - GO",
     phone: "(61) 3774-2660",
-    hours: "Sempre aberto",
+    verificationNote: "Confirme com a recepção os horários e a forma de acesso ao atendimento antes de sair.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "SES-GO",
     sourceUrl: HEAL,
     mapQuery:
@@ -980,6 +983,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "apoio psicologico",
     ],
     verifiedAt: "01/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: CAPS,
     mapQuery:
@@ -1321,6 +1325,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     hours: "Segunda a sexta, 08h às 12h e 13h às 17h",
     guidance:
       "Procure o Conselho Tutelar para orientação ou denúncia de ameaça ou violação de direitos de crianças e adolescentes. Em risco imediato, acione também o serviço de emergência adequado.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: CT,
     verifiedAt: "07/10/2026",
@@ -1335,6 +1340,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     address: "Quadra 53, Lote 1B, Jardim Brasília, Águas Lindas de Goiás - GO",
     phone: "(61) 99294-2109",
     hours: "Segunda a sexta, 08h às 12h e 13h às 17h",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl:
       "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/centro-de-referencia-da-assistencia-social-cras-i-jardim-brasilia/",
@@ -1359,6 +1365,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "bolsa familia",
     ],
     verifiedAt: "01/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: ASSISTENCIA,
     mapQuery:
@@ -1377,6 +1384,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     guidance:
       "Confirme por telefone qual unidade atende seu bairro antes de sair.",
     verifiedAt: "01/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: ASSISTENCIA,
     mapQuery:
@@ -1395,6 +1403,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "Confirme por telefone qual unidade atende seu bairro antes de sair.",
     keywords: ["cras ceu"],
     verifiedAt: "01/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: ASSISTENCIA,
     mapQuery:
@@ -1413,6 +1422,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     guidance:
       "Entre em contato para orientação sobre o atendimento. Em emergência policial, ligue 190.",
     verifiedAt: "01/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Prefeitura de Águas Lindas",
     sourceUrl: ASSISTENCIA,
     mapQuery: "CREAS, Quadra 42, Casa 51, Setor 02, Águas Lindas de Goiás, GO",
@@ -2200,6 +2210,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     address:
       "Rua Um, 2210, Jardim da Barragem IV, Águas Lindas de Goiás - GO, 72910-000",
     hours: "Segunda a sexta, 8h–17h; sem atendimento aos sábados",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "SEAD Goiás",
     sourceUrl:
       "https://www.vaptvupt.goias.gov.br/unidade/aguas-lindas-de-goias",
@@ -2275,6 +2286,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     phone: "180",
     hours: "24 horas, todos os dias",
     email: "central180@mulheres.gov.br",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério das Mulheres",
     sourceUrl: "https://www.gov.br/mulheres/pt-br/ligue180",
     actionUrl: "https://www.gov.br/mulheres/pt-br/ligue180",
@@ -2310,6 +2322,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     phone: "100",
     hours: "24 horas, todos os dias",
     email: "ouvidoria@mdh.gov.br",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Direitos Humanos e Cidadania",
     sourceUrl:
       "https://www.gov.br/pt-br/servicos/denunciar-violacao-de-direitos-humanos",
@@ -2340,6 +2353,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "136",
     ],
     verifiedAt: "06/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério da Saúde",
     sourceUrl: "https://www.gov.br/saude/pt-br/canais-de-atendimento/ouvsus",
   },
@@ -2362,6 +2376,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "desconto",
     ],
     verifiedAt: "06/10/2026",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério da Saúde",
     sourceUrl:
       "https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/publicacoes/farmacias-participante-do-programa-farmacia-popular/view",
@@ -2385,6 +2400,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
     actionLabel: "Acessar Meu SUS Digital",
     guidance:
       "Entre no canal oficial para consultar os registros disponíveis. O catálogo do Trajeto pode ser lido offline; o acesso aos seus dados no Meu SUS Digital depende do serviço online. Não é um canal de emergência: em urgência, ligue 192.",
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Ministério da Saúde",
     sourceUrl:
       "https://www.gov.br/saude/pt-br/composicao/seidigi/meususdigital/perguntas-e-respostas/cidadao/2-quais-os-servicos-que",
@@ -2501,6 +2517,7 @@ export const PUBLIC_SERVICES: PublicService[] = [
       "Documentos do responsável legal, se menor de idade",
       "Comprovante de endereço em Goiás e foto digital",
     ],
+    sourceCheckedAt: "14/12/2026",
     sourceLabel: "Desenvolvimento Social de Goiás",
     sourceUrl:
       "https://goias.gov.br/social/carteira-de-identificacao-do-autista/",

@@ -70,3 +70,10 @@ it("preloads only the planner when a service route is about to be opened", () =>
   fireEvent.pointerEnter(screen.getByRole("button", { name: /Planejar rota/i }));
   expect(plannerPreload).toHaveBeenCalledWith("/planejar");
 });
+
+it("mostra a consulta da fonte sem ocultar a conferência anterior", () => {
+  showService({ ...baseService, verifiedAt: "01/10/2026", sourceCheckedAt: "14/12/2026" });
+  expect(screen.getByRole("link", {
+    name: /conferido em 01\/10\/2026.*fonte consultada em 14\/12\/2026/,
+  })).toBeTruthy();
+});
