@@ -173,3 +173,46 @@ test("Pages: enriched station favorites survive reload without duplicate identit
   await expect(card.getByRole("button", { name: "Salvar posto neste aparelho" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
+
+test("Pages: ficha associa CNPJ formatado à ANP e usa a mesma identidade dos favoritos", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  const cnpj = "13902675000178";
+  const snapshot = await (await page.request.get("data/aguas-lindas-anp.json")).json();
+  const official = snapshot.data.find((row: { cnpj: string }) => row.cnpj === cnpj);
+  expect(official).toBeTruthy();
+  await page.goto("buscar?q=" + encodeURIComponent("13.902.675/0001-78"));
+  await page.getByRole("button", { name: /Aguas Lindas Combustiveis/ }).click();
+  await expect(page).toHaveURL(/local\/aguas-lindas-combustiveis/);
+  const save = page.getByRole("button", { name: "Salvar local neste aparelho" });
+  await expect(save).toBeEnabled();
+  await expect(page.getByText("ANP", { exact: true })).toBeVisible();
+  await expect(page.getByText("Invalid Date")).toHaveCount(0);
+  const prices = await (await page.request.get("data/aguas-lindas-anp-precos.json")).json();
+  const hasPrice = prices.data.some((row: { cnpj: string }) => row.cnpj === cnpj);
+  if (hasPrice) {
+    await expect(page.getByText(/Referência histórica ANP/)).toContainText(prices.referencePeriod);
+    await expect(page.getByText(/Confirme o preço atual no posto/)).toBeVisible();
+  }
+  await page.evaluate(() => {
+    window.open = url => {
+      document.body.dataset.destination = new URL(String(url)).searchParams.get("destination") ?? "";
+      return null;
+    };
+  });
+  await page.getByRole("button", { name: "Google Maps", exact: true }).click();
+  await expect(page.locator("body")).toHaveAttribute("data-destination",
+    Number(official.latitude) + "," + Number(official.longitude));
+  await save.click();
+  const favorite = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("trajeto-mobile-station-favorites") || "[]")[0]
+  );
+  expect(favorite).toMatchObject({
+    placeId: "aguas-lindas:" + cnpj, lat: Number(official.latitude), lng: Number(official.longitude),
+  });
+  await page.route("**/aguas-lindas-anp-precos.json", route =>
+    route.fulfill({ json: { ...prices, data: [], totalRows: 0, totalStations: 0 } }));
+  await page.reload();
+  await expect(page.getByText("Preço individual: não disponível.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Remover local dos salvos" })).toBeEnabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
