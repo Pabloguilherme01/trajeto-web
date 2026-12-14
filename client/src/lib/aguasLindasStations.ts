@@ -251,6 +251,15 @@ export const AGUAS_LINDAS_STATION_STATS = (() => {
 export function searchAguasLindasStations(query: string) {
   const normalized = query.trim().toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const normalizedCompact = normalized.replace(/[^a-z0-9]+/g, " ").trim();
+  if (normalized && !normalizedCompact) return [];
+  if (/^\d{14}$/.test(normalized)) {
+    return AGUAS_LINDAS_STATIONS.filter(station => station.cnpj.replace(/\D/g, "") === normalized);
+  }
+  const road = normalized.match(/^(?:postos?\s+(?:na\s+)?)?br\s*[-–—]?\s*(\d{3})$/);
+  if (road) {
+    const identifier = new RegExp(`\\bbr\\s*[-–—]?\\s*${road[1]}\\b`);
+    return AGUAS_LINDAS_STATIONS.filter(station => identifier.test(getStationSearchText(station)));
+  }
   const isAguasLindasQuery =
     normalizedCompact === "aguas lindas" ||
     normalizedCompact.startsWith("aguas lindas de goias") ||

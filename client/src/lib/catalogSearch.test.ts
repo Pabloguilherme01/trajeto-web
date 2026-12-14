@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchesCatalogText, normalizeCatalogText } from "./catalogSearch";
+import { createCatalogMatcher, matchesCatalogText, normalizeCatalogText } from "./catalogSearch";
 
 describe("catalog search", () => {
   it("normalizes accents, case and repeated whitespace", () => {
@@ -26,3 +26,20 @@ describe("catalog search", () => {
   const fields = new Proxy([], { get() { throw new Error("unnecessary indexing"); } });
   expect(matchesCatalogText("  ", fields)).toBe(true);
  });
+
+it("indexes immutable records only on demand and keeps distinct snapshots separate", () => {
+  let reads = 0;
+  const match = createCatalogMatcher<{ name: string }>(item => {
+    reads++;
+    return [item.name];
+  });
+  const place = { name: "Farmácia BR-070" };
+  expect(match(" ")(place)).toBe(true);
+  expect(reads).toBe(0);
+  expect(match("farmacia")(place)).toBe(true);
+  expect(match("BR 070")(place)).toBe(true);
+  expect(match("07")(place)).toBe(false);
+  expect(reads).toBe(1);
+  expect(match("farmacia")({ name: "Escola" })).toBe(false);
+  expect(reads).toBe(2);
+});

@@ -51,3 +51,18 @@ describe("diretório de postos de Águas Lindas", () => {
     expect(stationMapsSearchUrl(station)).toContain(encodeURIComponent(station.displayName));
   });
 });
+
+it("encontra a mesma rodovia com ou sem separador, sem confundir identificadores", () => {
+  const road = searchAguasLindasStations("BR-070");
+  expect(road.length).toBeGreaterThan(0);
+  for (const query of ["BR070", "br 070", "BR – 070", "postos na BR-070"]) {
+    expect(searchAguasLindasStations(query)).toEqual(road);
+  }
+  expect(searchAguasLindasStations("BR0701")).toEqual([]);
+});
+
+it("aceita CNPJ completo sem pontuação e evita listar tudo para pontuação isolada", () => {
+  expect(searchAguasLindasStations("00375386000205")).toEqual(searchAguasLindasStations("00.375.386/0002-05"));
+  expect(searchAguasLindasStations("...")).toEqual([]);
+  expect(searchAguasLindasStations(" ")).toHaveLength(41);
+});
