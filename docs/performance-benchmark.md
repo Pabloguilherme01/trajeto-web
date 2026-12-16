@@ -46,3 +46,129 @@ fora desta amostra.
 ## Limites de interpretação
 
 As métricas de build são de artefatos locais, não uma medição de usuário real. A taxa e a velocidade de conversão devem ser acompanhadas no painel pelo funil de eventos agregados, sem dados identificáveis. O cálculo de economia líquida aparece somente quando existe referência oficial de gasolina, desvio calculado em rota real e consumo declarado.
+
+## Transferência na instalação offline — 14/12/2026
+
+O instalador em `client/public/sw.js` usava três listas independentes para
+arquivos fixos, HTML e manifesto. Agora resolve os endereços na base da
+aplicação e baixa cada recurso compartilhado uma vez por instalação.
+A raiz, `index.html` e `404.html` usam a mesma resposta atualizada. Os lotes
+continuam limitados a três requisições. A regressão em
+`client/src/lib/serviceWorker.test.ts` também exige o arquivo exclusivo do
+HTML e os recursos exclusivos do manifesto.
+
+Medição em Chromium local, build Pages de 643984b antes e depois da alteração.
+Usar três contextos novos por versão, 360 × 780, um por vez. Abrir
+`buscar?q=cras&tipo=services` e aguardar o título dos serviços públicos e o
+controle pelo service worker. Medir no servidor de prévia os corpos HTTP
+transferidos até esse momento, incluindo o tráfego do worker e sem contar
+cabeçalhos. Em seguida abrir Ajuda e preparar o pacote até a confirmação.
+
+| Mediana de três execuções | Antes | Depois |
+| --- | ---: | ---: |
+| Requisições iniciais | 80 | 65 |
+| Bytes iniciais | 1.243.496 | 935.679 |
+| Tempo até o controle (ms) | 508 | 493 |
+| Partes comerciais na busca de serviços | 0 | 0 |
+| Requisições adicionais para preparar | 40 | 40 |
+| Bytes adicionais para preparar | 1.850.619 | 1.850.619 |
+| Partes comerciais na preparação | 38 | 38 |
+
+Redução local de 307.817 bytes (24,75%) na primeira etapa. A variação de
+tempo em localhost é pequena e não estima o desempenho em rede móvel.
+
+As 15 requisições eliminadas correspondem a 1.490.943 bytes brutos no
+build local e 305.965 bytes com gzip nível 6. Consultados separadamente no
+Pages publicado com `curl --compressed` e `size_download`, os 15 caminhos
+retornaram HTTP 200 e transferiram juntos 310.864 bytes. Isso mede o peso
+dos recursos da versão pública anterior. A instalação após o deploy ainda
+precisa ser medida. Para reproduzir, comparar as listas de requisições por
+caminho, desconsiderando o parâmetro de versão do precache.
+
+## Consultas repetidas aos catálogos locais: 14/12/2026
+
+Medição local em Node v24.24.0, comparando a base publicada
+`4f7c597f0b77d5f374f418f91fa9f366df78a272` com a implementação de índices
+reutilizados da PR #580. Foram chamadas `searchLocalPlaces`,
+`searchPublicDataResources` e `searchSemiurbanFares`, com oito consultas por
+função: `cras`, `saude`, `escola`, `hospital`, `onibus`, `documentos`, `cultura`
+e texto vazio.
+
+Cada processo executou 20 repetições da lista para aquecimento. Depois,
+foram medidas sete amostras de 100 repetições, ou 2.400 chamadas por amostra.
+A mediana considera todas as sete amostras. Não houve descarte da primeira.
+
+| Amostra, tempo em ms | Sem reutilizar índices | Com reutilização |
+| --- | ---: | ---: |
+| 1 | 387,125951 | 14,419644 |
+| 2 | 408,756216 | 5,163150 |
+| 3 | 359,973390 | 4,928753 |
+| 4 | 362,487527 | 4,680485 |
+| 5 | 361,627542 | 4,974090 |
+| 6 | 364,703973 | 4,730569 |
+| 7 | 398,784454 | 4,780493 |
+| **Mediana** | **364,703973** | **4,928753** |
+
+A soma dos tamanhos das respostas, incluindo o aquecimento, foi 33.120 nas
+duas versões. A comparação do snapshot completo das 24 saídas, sem reduzir
+os resultados a IDs, preservou objetos e ordem. A serialização sem
+indentação foi idêntica e teve SHA-256
+`05689e5ba6fad3f1e5005fc17ef5e56eda0932cca80925400d586ed9d3566643`.
+
+Para reproduzir, use o mesmo Node e as mesmas dependências em cada checkout.
+Execute o comando abaixo na raiz do repositório, uma versão por vez e sem
+testes, builds ou outro benchmark concorrente. Ele usa os módulos do
+próprio projeto; não exige arquivos temporários da medição original.
+
+```sh
+node --import tsx --input-type=module <<'NODE'
+import { performance } from "node:perf_hooks";
+import { createHash } from "node:crypto";
+import { searchLocalPlaces } from "./client/src/lib/localPlaces.ts";
+import { searchPublicDataResources, searchSemiurbanFares } from "./client/src/lib/publicDataHub.ts";
+
+const queries = ["cras", "saude", "escola", "hospital", "onibus", "documentos", "cultura", ""];
+let checksum = 0;
+function batch(repetitions) {
+  for (let n = 0; n < repetitions; n += 1) {
+    for (const query of queries) {
+      checksum += searchLocalPlaces(query).length;
+      checksum += searchPublicDataResources(query).length;
+      checksum += searchSemiurbanFares(query).length;
+    }
+  }
+}
+batch(20);
+const samples = [];
+for (let round = 0; round < 7; round += 1) {
+  const start = performance.now();
+  batch(100);
+  samples.push(performance.now() - start);
+}
+const snapshot = queries.map(query => ({
+  query,
+  places: searchLocalPlaces(query),
+  resources: searchPublicDataResources(query),
+  fares: searchSemiurbanFares(query),
+}));
+const serialized = JSON.stringify(snapshot);
+console.log(JSON.stringify({
+  node: process.version,
+  queries,
+  repetitionsPerSample: 100,
+  callsPerSample: 100 * queries.length * 3,
+  samplesMs: samples,
+  medianMs: [...samples].sort((a, b) => a - b)[3],
+  checksum,
+  snapshotSha256: createHash("sha256").update(serialized).digest("hex"),
+}, null, 2));
+NODE
+```
+
+O resultado mede o custo de consultas repetidas em memória, depois que os
+índices já foram aquecidos. Não mede DOM, renderização, rede, primeira
+consulta, inicialização, aparelho físico ou a busca universal completa.
+Também não quantifica a memória retida pelos índices. Os tempos não devem
+ser usados para estimar a melhora do aplicativo inteiro ou a latência
+percebida por quem usa um celular. Novas medições podem variar com máquina,
+carga do processo e versão do runtime.

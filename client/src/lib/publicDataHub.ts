@@ -1,4 +1,4 @@
-import { matchesCatalogText } from "./catalogSearch";
+import { createCatalogMatcher } from "./catalogSearch";
 
 export type PublicDataCategory =
   | "transporte"
@@ -571,32 +571,19 @@ export const PUBLIC_DATA_RESOURCES: PublicDataResource[] = [
 
 ];
 
+const matchResource = createCatalogMatcher<PublicDataResource>(item => [
+  item.title, item.description, item.sourceLabel, item.category, item.keywords.join(" "),
+]);
+const matchFare = createCatalogMatcher<SemiurbanFare>(item => [
+  item.origin, item.destination, item.operator, item.sourceLabel, item.keywords.join(" "),
+]);
+
 export function searchPublicDataResources(query: string) {
-  const value = query.trim();
-  if (!value) return [];
-  return PUBLIC_DATA_RESOURCES.filter(item =>
-    matchesCatalogText(value, [
-      item.title,
-      item.description,
-      item.sourceLabel,
-      item.category,
-      item.keywords.join(" "),
-    ]),
-  );
+  return query.trim() ? PUBLIC_DATA_RESOURCES.filter(matchResource(query)) : [];
 }
 
 export function searchSemiurbanFares(query: string) {
-  const value = query.trim();
-  if (!value) return [];
-  return SEMIURBAN_FARES.filter(item =>
-    matchesCatalogText(value, [
-      item.origin,
-      item.destination,
-      item.operator,
-      item.sourceLabel,
-      item.keywords.join(" "),
-    ]),
-  );
+  return query.trim() ? SEMIURBAN_FARES.filter(matchFare(query)) : [];
 }
 
 export function findPublicDataResource(id: string) {

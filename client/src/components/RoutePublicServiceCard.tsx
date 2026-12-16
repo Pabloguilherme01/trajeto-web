@@ -19,7 +19,14 @@ export default function RoutePublicServiceCard({ destination, online }: { destin
         {service.phone && <a href={"tel:" + service.phone.replace(/[^\d+]/g, "")} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-3 text-sm font-bold text-primary-foreground"><Phone className="size-4" aria-hidden="true" />Ligar {service.phone}</a>}
         {online && <a href={service.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 px-3 text-sm font-semibold text-foreground">Consultar fonte <ExternalLink className="size-4" aria-hidden="true" /></a>}
       </div>
-      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Fonte: {service.sourceLabel}{service.verifiedAt ? " · conferido em " + service.verifiedAt : " · cadastro local"}. Confirme o atendimento antes de sair.{!online && " Informações salvas; a fonte online exige internet."}</p>
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+        Fonte: {service.sourceLabel}
+        {service.verifiedAt && " · conferido em " + service.verifiedAt}
+        {service.sourceCheckedAt && service.sourceCheckedAt !== service.verifiedAt &&
+          " · fonte consultada em " + service.sourceCheckedAt}
+        {!service.verifiedAt && !service.sourceCheckedAt && " · cadastro local"}
+        . Confirme o atendimento antes de sair.{!online && " Informações salvas; a fonte online exige internet."}
+      </p>
     </section>
   );
 }

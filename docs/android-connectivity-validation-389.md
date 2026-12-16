@@ -1,4 +1,4 @@
-# Teste físico de conectividade — PR #389 (Trajeto)
+# Teste físico de conectividade e dados do Trajeto
 
 **Estado:** roteiro de validação, **não** comprovação de testes físicos executados.  
 **Alteração de origem:** [PR #389](https://github.com/Pabloguilherme01/trajeto-web/pull/389), integrada em 10/10/2026.  
@@ -12,6 +12,34 @@
 | Inscrição e remoção de listeners após desmontagem | Testes de hook/CI | Retomada após segundo plano e navegação repetida sem congelamentos |
 | Fluxos Search, CityMap, ReadyRouteShortcuts, PublicServices, Planner e Stations | CI, Mobile QA e Responsive da PR #389 | Interação e continuidade real no Android modesto |
 | Processamento de ~21.486 marcadores na PR #388 | Cobertura de invariantes da PR #388 | Latência, FPS, memória e bateria não comprovados fisicamente |
+
+## Rodada de fontes e dados da PR #586
+
+**Estado em 14/12/2026: não executada em aparelho físico.** A consulta das fontes
+oficiais verifica o conteúdo publicado pelos órgãos. Os testes automatizados
+verificam o comportamento do aplicativo. Nenhum desses resultados comprova
+interação, instalação ou retomada em um telefone real.
+
+Usar uma versão HTTPS que corresponda ao commit revisado da
+[PR #586](https://github.com/Pabloguilherme01/trajeto-web/pull/586). Registrar o
+SHA do aplicativo e do build antes da execução. Se a versão publicada ainda
+for anterior à PR, essa versão não valida os dados novos. A falta de aparelho
+ou de uma publicação correspondente deve ser registrada como bloqueio.
+
+Executar C01 a C07 e acrescentar os casos abaixo. Não é necessário concluir
+ligações, enviar mensagens ou fornecer dados pessoais para conferir os links.
+
+| ID | Passos | Critério de aprovação | Resultado atual |
+| --- | --- | --- | --- |
+| D01 | Abrir Serviços públicos, buscar 17ª DRP e comparar ficha, planejador e atalho da unidade. | Fonte e data de consulta coerentes; destino compatível com o endereço da ficha; ressalva sobre divergências visível. | Não executado |
+| D02 | Abrir uma ficha com consulta recente e conferência anterior, como CAPS, e depois uma ficha sem conferência declarada. | Consulta e conferência permanecem separadas; ausência de conferência não recebe data presumida. | Não executado |
+| D03 | Inspecionar as ações de telefone, fonte e agendamento das fichas revisadas. | Telefone abre o número mostrado; fonte e agendamento apontam para o canal oficial indicado; cancelar antes de ligar ou enviar qualquer dado. | Não executado |
+| D04 | Preparar o acesso offline, ativar modo avião, fechar a PWA e reabrir a Central de Serviços. | Fichas, datas, notas e buscas locais permanecem disponíveis; conteúdo externo continua dependente de rede. | Não executado |
+| D05 | Atualizar uma instalação da versão anterior para o build da PR e repetir D01 e D04. | A instalação apresenta o catálogo novo após a atualização, sem misturar endereço antigo com fonte recente; favoritos e preferências persistem. | Não executado |
+
+Registrar cada resultado com aparelho, sistema, navegador, modo instalado/aba,
+commit, conexão e evidência observada, usando o modelo ao fim deste documento.
+Não marcar os casos como aprovados apenas porque a CI terminou com sucesso.
 
 ## Preparação
 

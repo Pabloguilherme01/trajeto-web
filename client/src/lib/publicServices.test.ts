@@ -152,11 +152,12 @@ describe("public services catalog", () => {
       true
     );
     const regional = PUBLIC_SERVICES.find(item => item.id === "pcgo-17-drp")!;
-    expect(regional.address).toContain("Quadra 27, Rua 22");
-    expect(regional.address).toContain("Parque Águas Bonitas I");
-    expect(regional.phone).toBe("(61) 3613-4160");
+    expect(regional.address).toContain("Quadra 55, Lote 08");
+    expect(regional.address).toContain("Jardim Pérola II");
+    expect(regional.phone).toBe("(62) 99506-5190");
     expect(regional.verifiedAt).toBe("01/10/2026");
-    expect(regional.sourceUrl).toContain("delegacias-regionais");
+    expect(regional.sourceUrl).toContain("2026/06/Lista-Telefonica-2026.pdf");
+    expect(regional.verificationNote).toMatch(/confirme o local/i);
     const firstDp = PUBLIC_SERVICES.find(
       item => item.id === "policia-civil-1"
     )!;
@@ -264,6 +265,9 @@ describe("public services catalog", () => {
     const detran = PUBLIC_SERVICES.find(item => item.id === "detran")!;
     expect(detran.actionUrl).toBe("https://www.detran.go.gov.br/");
     expect(detran.verifiedAt).toBe("06/10/2026");
+    expect(detran.phone).toBeUndefined();
+    expect(detran.email).toBe("aguaslindasdegoiasciretran@detran.go.gov.br");
+    expect(detran.verificationNote).toContain("sem telefone");
   });
 
   it("organizes the expanded premium utility categories without duplicate records", () => {
@@ -330,7 +334,7 @@ describe("public services catalog", () => {
     expect(cnh.sourceLabel).toBe("Senatran");
     expect(cnh.actionUrl).toContain("carteira-nacional-de-habilitacao-digital");
     const electoral = PUBLIC_SERVICES.find(item => item.id === "autoatendimento-eleitoral")!;
-    expect(electoral.guidance).toContain("02/11/2026");
+    expect(electoral.guidance).toContain("reaberto em 03/11/2026");
     expect(electoral.verifiedAt).toBe("07/10/2026");
   });
 
@@ -384,7 +388,7 @@ describe("public services catalog", () => {
     );
     const anatel = PUBLIC_SERVICES.find(item => item.id === "anatel-consumidor")!;
     expect(anatel.phone).toBe("1331");
-    expect(anatel.hours).toMatch(/08h–20h/);
+    expect(anatel.hours).toBe("Dias úteis, 8h às 20h");
     for (const id of ["anatel-consumidor", "cadastro-pre-pago", "nao-me-perturbe"]) {
       const service = PUBLIC_SERVICES.find(item => item.id === id)!;
       expect(service.category).toBe("telecom");
@@ -424,7 +428,7 @@ describe("public services catalog", () => {
     expect(sei.category).toBe("transparencia");
     expect(sei.actionUrl).toMatch(/^https:\/\//);
     expect(sei.address).toContain("Quadra 15");
-    expect(sei.mapQuery).toContain("Secretaria Municipal de Administração");
+    expect(sei.mapQuery).toContain("Departamento de Informática da Administração Geral CPD");
     expect(PUBLIC_SERVICES.find(item => item.id === "sic")?.category).toBe("transparencia");
     expect(PUBLIC_SERVICES.find(item => item.id === "ouvidoria-municipal")?.category).toBe("transparencia");
   });
@@ -554,10 +558,13 @@ describe("public services catalog", () => {
   it("keeps Portal SEI actionable for external users and physical support", () => {
     const sei = PUBLIC_SERVICES.find(item => item.id === "portal-sei-processos")!;
     expect(sei.phone).toBe("(61) 99303-5012");
-    expect(sei.email).toBe("seigestor@aguaslindasdegoias.go.gov.br");
+    expect(sei.email).toBe("cpd@aguaslindasdegoias.go.gov.br");
     expect(sei.address).toContain("Quadra 15");
-    expect(sei.mapQuery).toContain("Secretaria Municipal de Administração");
-    expect(sei.actionUrl).toContain("cadastro-de-usuario-externo");
+    expect(sei.mapQuery).toContain("Departamento de Informática da Administração Geral CPD");
+    const registrationUrl = new URL(sei.actionUrl!);
+    expect(registrationUrl.hostname).toBe("sei.aguaslindasdegoias.go.gov.br");
+    expect(registrationUrl.searchParams.get("acao")).toBe("usuario_externo_avisar_cadastro");
+    expect(sei.whatsappOnly).toContain(sei.phone);
     expect(sei.verifiedAt).toBe("07/10/2026");
     expect(searchPublicServices("acompanhar processo").map(item => item.id)).toContain(
       "portal-sei-processos"
@@ -715,12 +722,27 @@ it("validates every catalog identity, source URL and recorded review date withou
       expect(url.protocol, service.id).toBe("https:");
       expect(url.username + url.password, service.id).toBe("");
     }
-    if (service.verifiedAt) {
-      const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(service.verifiedAt);
-      expect(match, service.id).not.toBeNull();
+    for (const field of ["verifiedAt", "sourceCheckedAt"] as const) {
+      const value = service[field];
+      if (!value) continue;
+      const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
+      expect(match, `${service.id}.${field}`).not.toBeNull();
       const iso = match![3] + "-" + match![2] + "-" + match![1];
-      expect(new Date(iso).toISOString().slice(0, 10), service.id).toBe(iso);
+      expect(new Date(iso).toISOString().slice(0, 10), `${service.id}.${field}`).toBe(iso);
     }
+  }
+});
+
+it("mantém as fontes de saúde bloqueadas sem data de consulta concluída", () => {
+  for (const id of [
+    "medicamentos-sus-municipal",
+    "medicamentos-alto-custo-municipal",
+    "estoque-farmacias-publicas",
+    "regulacao-municipal-lista-espera",
+  ]) {
+    const service = PUBLIC_SERVICES.find(item => item.id === id)!;
+    expect(service.sourceCheckedAt, id).toBeUndefined();
+    expect(service.verificationNote, id).toMatch(/não p[ôu]/i);
   }
 });
 
@@ -731,4 +753,13 @@ it("distinguishes source consultation from verification and discloses conflictin
     expect(service.verificationNote).toMatch(/Confirme/);
   }
   expect(PUBLIC_SERVICES.find(item => item.id === "secretaria-mulher")!.verificationNote).toContain("99695-8255");
+});
+
+it("não apresenta horários de visitas ou da ouvidoria como atendimento geral do HEAL", () => {
+  const hospital = PUBLIC_SERVICES.find(service => service.id === "heal")!;
+  expect(hospital.hours).toBeUndefined();
+  expect(hospital.description).not.toMatch(/pronto atendimento/i);
+  expect(hospital.verificationNote).toMatch(/recepção/);
+  expect(hospital.phone).toBe("(61) 3774-2660");
+  expect(hospital.sourceCheckedAt).toBe("14/12/2026");
 });

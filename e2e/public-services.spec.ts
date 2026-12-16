@@ -2,10 +2,25 @@ import { expect, test } from "@playwright/test";
 
 test("filtro de contato prioriza telefone no card mobile", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
-  await page.goto("/servicos?q=detran&recurso=contato", { waitUntil: "domcontentloaded" });
-  const card = page.locator("article").filter({ hasText: "Detran-GO · CNH, veículo e licenciamento" });
-  const actions = card.locator("a, button");
-  await expect(actions.filter({ hasText: /Ligar/i }).first()).toBeVisible();
+  await page.goto("/servicos?q=caps&recurso=contato", { waitUntil: "domcontentloaded" });
+  const card = page.locator("#service-caps");
+  const primaryActions = card.getByRole("group", { name: "Ações principais do serviço" });
+  const phone = primaryActions.getByRole("link", { name: /Ligar/i });
+  await expect(phone).toBeVisible();
+  await expect(phone).toHaveAttribute("href", "tel:6136181559");
+});
+
+test("Ciretran sem telefone mantém o e-mail oficial e a ressalva de atendimento", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/servicos?q=detran", { waitUntil: "domcontentloaded" });
+  const card = page.locator("#service-detran");
+  await expect(card.getByRole("heading", { name: "Detran-GO · CNH, veículo e licenciamento" })).toBeVisible();
+  await expect(card.locator('a[href^="tel:"]')).toHaveCount(0);
+  await expect(card.getByText(/lista a Ciretran de Águas Lindas sem telefone/)).toBeVisible();
+  await card.locator("summary").filter({ hasText: "Mais opções" }).click();
+  const email = card.getByRole("link", { name: "aguaslindasdegoiasciretran@detran.go.gov.br", exact: true });
+  await expect(email).toBeVisible();
+  await expect(email).toHaveAttribute("href", "mailto:aguaslindasdegoiasciretran@detran.go.gov.br");
 });
 
 test("filtro online expõe a ação digital principal no card", async ({ page }) => {

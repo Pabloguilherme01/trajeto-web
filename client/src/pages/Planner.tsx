@@ -932,7 +932,12 @@ export default function Planner() {
                               <span className="rounded-full border border-border/15 bg-muted/[.04] px-1.5 py-0.5 text-[0.6rem] font-black uppercase tracking-[.07em] text-primary">{destinationCategoryLabel[item.category]}</span>
                             </span>
                             <span className="mt-1 block line-clamp-2 text-xs leading-relaxed text-muted-foreground">{item.detail}</span>
-                            <span className="mt-1 block text-[11px] leading-relaxed text-muted-foreground">Fonte: {item.sourceLabel ?? "Cadastro local; fonte individual não informada"}{item.verifiedAt ? " · Conferido em " + item.verifiedAt : ""}</span>
+                            <span className="mt-1 block text-[11px] leading-relaxed text-muted-foreground">
+                              Fonte: {item.sourceLabel ?? "Cadastro local; fonte individual não informada"}
+                              {item.verifiedAt && " · conferido em " + item.verifiedAt}
+                              {item.sourceCheckedAt && item.sourceCheckedAt !== item.verifiedAt &&
+                                " · fonte consultada em " + item.sourceCheckedAt}
+                            </span>
                           </span>
                           <span className="shrink-0 rounded-full bg-primary/10 px-2 py-1 text-[0.65rem] font-black uppercase tracking-[.08em] text-primary">Escolher</span>
                         </button>

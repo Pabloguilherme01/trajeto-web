@@ -21,6 +21,7 @@ export type LocalRoutePreset = {
   sourceLabel?: string;
   sourceUrl?: string;
   verifiedAt?: string;
+  sourceCheckedAt?: string;
 };
 
 const CITY_ROUTE_PRESETS: LocalRoutePreset[] = [
@@ -61,7 +62,7 @@ const CITY_ROUTE_PRESETS: LocalRoutePreset[] = [
   { id: "esf-pinheiro-i", label: "ESF Pinheiro I", detail: "Saúde básica · Pinheiro I", destination: "ESF Pinheiro I, Águas Lindas de Goiás, GO", category: "saude" },
   { id: "esf-setor-ii", label: "ESF Setor II", detail: "Saúde básica · Setor II", destination: "ESF Setor II, Águas Lindas de Goiás, GO", category: "saude" },
   { id: "esf-setor-09", label: "ESF Setor 09", detail: "Saúde básica · Setor 09", destination: "ESF Setor 09, Águas Lindas de Goiás, GO", category: "saude" },
-  { id: "drp-17", label: "17ª DRP", detail: "Polícia Civil · delegacia regional", destination: "17ª Delegacia Regional de Polícia, Águas Lindas de Goiás, GO", category: "servicos" },
+  { id: "drp-17", label: "17ª DRP", detail: "Polícia Civil · delegacia regional", destination: "17ª Delegacia Regional de Polícia, Jardim Pérola II, Quadra 55, Lote 08, Águas Lindas de Goiás, GO", category: "servicos" },
   { id: "superintendencia-transito", label: "Superintendência de Trânsito", detail: "Atendimento de mobilidade urbana", destination: "Superintendência Municipal de Trânsito, Águas Lindas de Goiás, GO", category: "transporte" },
   { id: "cepm-aguas-lindas", label: "CEPM Águas Lindas", detail: "Educação estadual · Colégio Militar", destination: "Colégio Estadual da Polícia Militar de Goiás de Águas Lindas, GO", category: "educacao" },
   { id: "paulo-freire", label: "Colégio Paulo Freire", detail: "Educação estadual", destination: "Colégio Estadual Paulo Freire, Águas Lindas de Goiás, GO", category: "educacao" },
@@ -117,10 +118,28 @@ const CITY_ROUTE_PRESETS: LocalRoutePreset[] = [
   { id: "setor-09", label: "Setor 09", detail: "Setor urbano · ponto aproximado", destination: "Setor 09, Águas Lindas de Goiás, GO", category: "centro" },
 ];
 
-// A legacy shortcut must not recreate a route deliberately absent in the official catalog.
-export const LOCAL_ROUTE_PRESETS = CITY_ROUTE_PRESETS.filter(preset => {
-  const service = PUBLIC_SERVICES.find(item => item.id === preset.id);
-  return !service || Boolean(service.mapQuery);
+// Matching IDs link directly to the catalog; legacy aliases stay explicit.
+const PUBLIC_SERVICE_PRESET_ALIASES: Partial<Record<string, string>> = {
+  upa: "upa-mansoes-odisseia",
+  "policia-civil": "policia-civil-1",
+  "drp-17": "pcgo-17-drp",
+  transito: "transito-mobilidade",
+  "cora-coralina": "coralina",
+  "cepi-jk": "cepi-juscelino",
+  "cepm-aguas-lindas": "pm-go-aguas-lindas",
+};
+
+export const LOCAL_ROUTE_PRESETS = CITY_ROUTE_PRESETS.flatMap<LocalRoutePreset>(preset => {
+  const serviceId = PUBLIC_SERVICE_PRESET_ALIASES[preset.id] ?? preset.id;
+  const service = PUBLIC_SERVICES.find(item => item.id === serviceId);
+  if (!service) return [preset];
+  // A shortcut must not recreate a route deliberately absent in the official catalog.
+  if (!service.mapQuery) return [];
+  return [{
+    ...preset,
+    sourceLabel: service.sourceLabel, sourceUrl: service.sourceUrl,
+    verifiedAt: service.verifiedAt, sourceCheckedAt: service.sourceCheckedAt,
+  }];
 });
 
 const LOCAL_PLACE_DESTINATIONS: LocalRoutePreset[] = LOCAL_PLACES.map(place => ({
@@ -133,16 +152,14 @@ const LOCAL_PLACE_DESTINATIONS: LocalRoutePreset[] = LOCAL_PLACES.map(place => (
 
 // Public contacts with a route feed the destination picker automatically.
 // Preserve established shortcut IDs and skip services they already represent.
-const representedServices = new Set([
-  ...LOCAL_ROUTE_PRESETS.map(item => item.id),
-  "upa-mansoes-odisseia", "policia-civil-1", "pcgo-17-drp", "transito-mobilidade",
-  "coralina", "cepi-juscelino", "pm-go-aguas-lindas",
-]);
+const representedServices = new Set(LOCAL_ROUTE_PRESETS.map(item =>
+  PUBLIC_SERVICE_PRESET_ALIASES[item.id] ?? item.id,
+));
 const SUPPORT_DESTINATIONS: LocalRoutePreset[] = PUBLIC_SERVICES.filter(service => service.mapQuery && !representedServices.has(service.id)).map(service => ({
   id: service.id, label: service.name, detail: service.description, destination: service.mapQuery ?? service.address ?? service.name,
   category: service.category === "saude" ? "saude" : service.category === "educacao" ? "educacao" : service.category === "transito" ? "transporte" : "servicos",
   sourceLabel: service.sourceLabel, sourceUrl: service.sourceUrl,
-  verifiedAt: service.sourceCheckedAt ?? service.verifiedAt,
+  verifiedAt: service.verifiedAt, sourceCheckedAt: service.sourceCheckedAt,
 }));
 function normalizeDestinationKey(value: string) {
   return value
