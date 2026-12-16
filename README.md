@@ -147,6 +147,15 @@ O Trajeto separa:
 
 Preço de referência da ANP não é apresentado como preço de bomba nem como oferta comercial.
 
+## Licença e atribuições
+
+O código original do Trajeto é disponibilizado sob a [Licença MIT](LICENSE). Código, dependências e outros materiais de terceiros permanecem sujeitos às suas respectivas licenças e avisos.
+
+- **Mapa offline e referências viárias:** dados © OpenStreetMap contributors, sob a [ODbL 1.0](https://www.openstreetmap.org/copyright). Para informações sobre a extração da malha, consulte o [aviso do mapa offline](client/public/data/aguas-lindas-offline-map.LICENSE.txt).
+- **Cadastro de postos e preços de referência:** fontes da [ANP](https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos). Os arquivos de [cadastro](client/public/data/aguas-lindas-anp.json) e [preços](client/public/data/aguas-lindas-anp-precos.json) não são abrangidos pela licença MIT do código; consulte a fonte e a data de referência de cada base.
+
+A licença MIT do código não concede direitos sobre marcas, imagens, serviços externos ou outros materiais de terceiros.
+
 ## Arquitetura
 
 O Trajeto mantém um **núcleo público de custo obrigatório R$ 0** que precisa funcionar no GitHub Pages sem banco, login ou API comercial.
