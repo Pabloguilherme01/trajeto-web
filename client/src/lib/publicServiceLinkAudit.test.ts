@@ -10,6 +10,16 @@ function service(id: string, sourceUrl: string, actionUrl?: string): PublicServi
 }
 
 describe("auditoria de links públicos sem acessar a rede", () => {
+  it("preserva a data mais recente da fonte em qualquer ordem das fichas", () => {
+    const url = "https://example.gov.br/fonte";
+    const rows = ["02/01/2026", "31/12/2025", "31/02/2026"].map((sourceCheckedAt, i) => ({
+      ...service(String(i), url), sourceCheckedAt,
+    }));
+    for (const services of [rows, [...rows].reverse()]) {
+      expect(auditPublicServiceLinks(services).links[0].lastDeclaredCheck).toBe("02/01/2026");
+    }
+  });
+
   it("keeps unique official source/action URLs and distinguishes legitimate shared sources", () => {
     const report = auditPublicServiceLinks([
       service("posto-a", "https://example.gov.br/fontes", "https://example.gov.br/servico"),

@@ -24,6 +24,7 @@ test.afterEach(async ({ page }, testInfo) => {
     ]);
     snapshot.layout = layout ?? "unavailable";
   }
+  console.log("[responsive-failure-state]", JSON.stringify(snapshot));
   await testInfo.attach("responsive-failure-state", {
     body: JSON.stringify(snapshot),
     contentType: "application/json",

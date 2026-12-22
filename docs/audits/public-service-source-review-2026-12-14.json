@@ -1,0 +1,2523 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-14",
+  "baseCommit": "683fc3300b76b7c781d69c9ad2cc74715422d385",
+  "scope": "Revisão de conteúdo das 96 fichas que não tinham data de consulta da fonte na PR #586.",
+  "method": "Leitura de páginas e documentos de fontes primárias. Quando a URL original não expôs conteúdo legível, uma fonte primária alternativa foi registrada. Data de tentativa não equivale a consulta concluída. Nenhuma data verifiedAt foi alterada.",
+  "statusDefinitions": {
+    "confirmed": "Conteúdo público suficiente para conferir os campos indicados em supportedFields. Não comprova atendimento efetivo nem funcionamento completo do serviço.",
+    "partial": "Conteúdo lido, com divergência entre fontes ou campos relevantes ainda sem confirmação. A consulta é datada e a limitação é explicitada.",
+    "blocked": "Conteúdo específico não pôde ser lido. A ficha permanece sem sourceCheckedAt."
+  },
+  "summary": {
+    "totalServices": 157,
+    "reviewedServices": 96,
+    "datesAdded": 92,
+    "servicesWithSourceCheckDate": 153,
+    "missingDateBefore": 96,
+    "missingDateAfter": 4,
+    "confirmed": 72,
+    "partial": 20,
+    "blocked": 4,
+    "servicesWithContentChanges": 36
+  },
+  "operationalValidation": "Não foram feitos telefonemas, solicitações, cadastros, pagamentos, consultas de dados pessoais nem visitas às unidades. Não houve teste em aparelho físico. Consulte docs/android-connectivity-validation-389.md para a rodada pendente.",
+  "records": [
+    {
+      "id": "auxilio-funeral-municipal",
+      "name": "Auxílio funeral · assistência social",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1417",
+      "sourceUrl": "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1417",
+      "consultedUrls": [
+        "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1417"
+      ],
+      "evidenceSummary": "A Lei 1.633/2022, art. 38, atribui ao Município o pagamento de auxílio funeral e prevê critérios/normativa própria para benefícios eventuais. O texto não publica fluxo operacional atual nem contato específico.",
+      "supportedFields": [
+        "description",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Fonte normativa de 2022 consultada; disponibilidade, critérios e execução atuais dependem de confirmação com a Assistência Social."
+    },
+    {
+      "id": "controle-obitos-sepultamentos",
+      "name": "Controle de óbitos e sepultamentos",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1342",
+      "sourceUrl": "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1693",
+      "consultedUrls": [
+        "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1342",
+        "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1542",
+        "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1693"
+      ],
+      "evidenceSummary": "A fonte antiga declara revogação da Lei 1.286/2017 pela Lei 1.770/2024. A Lei 1.775/2025, art. 148-H, atribui orientação às famílias e auxílio documental à assessoria de óbitos e serviços funerários. A Lei 1.889/2026, art. 24, mantém essa assessoria na Assistência Social ao alterar o art. 133. Substituída a referência revogada pela estrutura publicada em 2026.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl"
+      ],
+      "unconfirmedFields": [
+        "contato direto",
+        "endereço de atendimento",
+        "horário de atendimento",
+        "regras operacionais e valores"
+      ],
+      "changedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "verificationNote",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Consulta de normas, sem confirmação operacional do atendimento. A página da Lei 1.770/2024 (/leis/1541) não pôde ser aberta; o conteúdo dos dispositivos posteriores citados foi lido."
+    },
+    {
+      "id": "alvara-funcionamento-municipal",
+      "name": "Alvará de funcionamento · abrir ou regularizar empresa",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/portaria-n-o01-2024-define-e-regulamenta-os-procedimentos-de-licenciamento-e-renovacao-do-alvara-de-funcionamento-e-da-outras-providencias-smde/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/portaria-n-o01-2024-define-e-regulamenta-os-procedimentos-de-licenciamento-e-renovacao-do-alvara-de-funcionamento-e-da-outras-providencias-smde/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/portaria-n-o01-2024-define-e-regulamenta-os-procedimentos-de-licenciamento-e-renovacao-do-alvara-de-funcionamento-e-da-outras-providencias-smde/",
+        "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1578"
+      ],
+      "evidenceSummary": "A Portaria 01/2024 orienta iniciar a viabilidade no SIGFÁCIL. A Lei 1.787/2025 confirma validade de cinco anos, ressalvadas situações específicas, e renovação no último ano.",
+      "supportedFields": [
+        "description",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Consulta do conteúdo normativo; não foi simulado requerimento no SIGFÁCIL."
+    },
+    {
+      "id": "alvara-construcao-loteamento",
+      "name": "Alvará de construção e licença para loteamento",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1723",
+      "sourceUrl": "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1723",
+      "consultedUrls": [
+        "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1723",
+        "https://legislacao.aguaslindasdegoias.go.gov.br/leis/239"
+      ],
+      "evidenceSummary": "A Lei 1.905/2026 altera o Código de Obras e confirma alvará para construção, reconstrução, ampliação e demolição. O Código de Obras vinculado menciona pagamento de taxas, mas a fonte principal não sustenta a afirmação específica de taxa no protocolo para loteamento.",
+      "supportedFields": [
+        "description"
+      ],
+      "unconfirmedFields": [
+        "guidance (taxa no protocolo de loteamento)"
+      ],
+      "changedFields": [
+        "guidance",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Taxa e etapa exatas para loteamento não confirmadas nas fontes consultadas; proposta remove a afirmação específica sem comprovação."
+    },
+    {
+      "id": "licenciamento-sanitario-municipal",
+      "name": "Licenciamento sanitário e Alvará de Licença Sanitária",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1628",
+      "sourceUrl": "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1628",
+      "consultedUrls": [
+        "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1628"
+      ],
+      "evidenceSummary": "A LC 024/2026, arts. 52 a 59, confirma alvará para médio e alto risco, dispensa de licenciamento para baixo risco conforme classificação e emissão preferencialmente eletrônica vinculada à inscrição municipal.",
+      "supportedFields": [
+        "description",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "A consulta confirma o texto legal; não houve envio de requerimento ou confirmação de prazo operacional."
+    },
+    {
+      "id": "secretaria-agricultura-abastecimento",
+      "name": "Secretaria Municipal de Agricultura e Abastecimento",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-agricultura/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-agricultura/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-agricultura/"
+      ],
+      "evidenceSummary": "A página da Secretaria mantém o telefone 61 99310-6862, o e-mail agricultura@, o atendimento das 08h às 12h e 13h às 17h e a Área Especial 01 no Condomínio Embaixador.",
+      "supportedFields": [
+        "name",
+        "description",
+        "address",
+        "phone",
+        "email",
+        "hours"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": ""
+    },
+    {
+      "id": "celular-seguro",
+      "name": "Celular Seguro · bloquear aparelho e linha",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/mj/pt-br/acesso-a-informacao/acoes-e-programas/celular-seguro/celular-seguro/",
+      "sourceUrl": "https://www.gov.br/mj/pt-br/acesso-a-informacao/acoes-e-programas/celular-seguro/celular-seguro/",
+      "consultedUrls": [
+        "https://www.gov.br/mj/pt-br/acesso-a-informacao/acoes-e-programas/celular-seguro/celular-seguro/",
+        "https://www.policiacivil.pr.gov.br/ndrcc"
+      ],
+      "evidenceSummary": "A página do Ministério da Justiça apresenta acesso por gov.br, registro do aparelho, indicação de pessoa de confiança, emissão de alerta e bloqueios integrados. O material oficial da PCPR também menciona perda, roubo e furto e esclarece que o alerta não substitui o boletim de ocorrência.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "O conteúdo oficial foi lido. Não houve cadastro de aparelho, emissão de alerta ou teste do aplicativo em aparelho físico."
+    },
+    {
+      "id": "nota-fiscal-iss",
+      "name": "Nota Fiscal eletrônica e ISS · Águas Lindas",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/servico/nota-fiscal-eletronica/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/servico/nota-fiscal-eletronica/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/servico/nota-fiscal-eletronica/",
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-economia/"
+      ],
+      "evidenceSummary": "A página do serviço direciona ao Ginfes. A Secretaria de Fazenda confirma Nota Fiscal/ISS por WhatsApp no 61 99305-7551; a Gerência de Fiscalização Tributária publica o atendimento das 08h às 12h e 13h às 17h.",
+      "supportedFields": [
+        "name",
+        "description",
+        "phone",
+        "whatsappOnly",
+        "hours",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": ""
+    },
+    {
+      "id": "itbi-municipal",
+      "name": "ITBI · atendimento tributário municipal",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-economia/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-economia/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-economia/"
+      ],
+      "evidenceSummary": "O cabeçalho da Secretaria confirma ITBI por WhatsApp no 61 92005-3453 e horário das 08h às 12h e 13h às 17h, mas a seção Gerência de Fiscalização Tributária da mesma página informa 61 99305-8153 para ITBI.",
+      "supportedFields": [
+        "name",
+        "description",
+        "hours",
+        "whatsappOnly"
+      ],
+      "unconfirmedFields": [
+        "phone (divergência entre seções)"
+      ],
+      "changedFields": [
+        "verificationNote",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Divergência interna na fonte oficial; o telefone atual do catálogo coincide com o cabeçalho, mas não é confirmação de atendimento efetivo."
+    },
+    {
+      "id": "secretaria-pcd-igualdade",
+      "name": "Secretaria da Pessoa com Deficiência e da Igualdade Racial",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-da-pessoa-com-deficiencia-e-da-igualdade-racial/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-da-pessoa-com-deficiencia-e-da-igualdade-racial/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-da-pessoa-com-deficiencia-e-da-igualdade-racial/"
+      ],
+      "evidenceSummary": "A página da Secretaria mantém o telefone 61 99304-9971, e-mail smdracial@, horário das 8h às 12h e 13h às 17h e endereço no Instituto Marques Paiva, Quadra 32, Lote 11, Rua 20, Jardim Brasília.",
+      "supportedFields": [
+        "name",
+        "description",
+        "address",
+        "phone",
+        "email",
+        "hours"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": ""
+    },
+    {
+      "id": "apreensao-animais",
+      "name": "Apreensão de animais · Trânsito e Mobilidade",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-transito-e-mobilidade-urbana/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-transito-e-mobilidade-urbana/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-transito-e-mobilidade-urbana/"
+      ],
+      "evidenceSummary": "O cabeçalho da Secretaria identifica expressamente 61 92003-6679 como contato para apreensão de animais.",
+      "supportedFields": [
+        "name",
+        "description",
+        "phone"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": ""
+    },
+    {
+      "id": "emitir-taxas-municipais",
+      "name": "Emitir impostos e taxas municipais",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/servico/emitir-taxas/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/servico/emitir-taxas/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/servico/emitir-taxas/",
+        "https://aguaslindas.prodataweb.inf.br/sig/app.html"
+      ],
+      "evidenceSummary": "A página municipal descreve emissão de impostos e taxas e vincula o acesso ao endereço SIG já usado no catálogo. O sistema de destino não pôde ser lido pela ferramenta.",
+      "supportedFields": [
+        "name",
+        "description",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [
+        "actionUrl (funcionamento do destino)"
+      ],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Fonte municipal consultada; conteúdo e funcionamento do sistema SIG de destino não confirmados."
+    },
+    {
+      "id": "bem-estar-animal-castracao",
+      "name": "Bem-Estar Animal · castração de cães e gatos",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/servico/projeto-bem-estar-animal/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/servico/projeto-bem-estar-animal/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/servico/projeto-bem-estar-animal/"
+      ],
+      "evidenceSummary": "A página específica descreve controle populacional de cães e gatos por castração e apresenta o acesso ao portal do projeto.",
+      "supportedFields": [
+        "name",
+        "description",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Não foram verificadas vagas, agenda ou regras de um pedido individual; a ficha já orienta essa confirmação."
+    },
+    {
+      "id": "vigilancia-saude-zoonoses",
+      "name": "Vigilância em Saúde · zoonoses",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1606",
+      "sourceUrl": "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1606",
+      "consultedUrls": [
+        "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1606",
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-saude-2/vigilancia-em-saude/"
+      ],
+      "evidenceSummary": "A Lei 1.851/2026 confirma o Departamento de Zoonoses. A página específica de Vigilância em Saúde, ainda vinculada à Saúde, publica 61 3618-1409, saude@, horário cadastrado e Avenida Brasília, Quadra 109, Lote 30/32.",
+      "supportedFields": [
+        "description",
+        "phone",
+        "email",
+        "hours",
+        "address"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "A página do atendimento continua vinculada à estrutura anterior da Saúde; o catálogo já orienta confirmar o encaminhamento. Nenhum telefone específico do Departamento de Zoonoses foi encontrado."
+    },
+    {
+      "id": "atendimento-juventude",
+      "name": "Atendimento municipal à juventude",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/"
+      ],
+      "evidenceSummary": "A Secretaria de Assistência Social publica o telefone e horário cadastrados; suas competências incluem cidadania, infância e juventude, sem anunciar uma inscrição ou programa específico aberto.",
+      "supportedFields": [
+        "description",
+        "phone",
+        "hours",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "O horário é o do contato institucional da Assistência Social; não comprova agenda de programa para jovens."
+    },
+    {
+      "id": "id-jovem",
+      "name": "ID Jovem · meia-entrada e transporte interestadual",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://idjovem.juventude.gov.br/emitir-id-jovem",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/obter-a-carteira-de-identidade-jovem",
+      "consultedUrls": [
+        "https://idjovem.juventude.gov.br/emitir-id-jovem",
+        "https://www.gov.br/pt-br/servicos/obter-a-carteira-de-identidade-jovem"
+      ],
+      "evidenceSummary": "O serviço federal descreve a ID Jovem, meia-entrada e benefícios no transporte interestadual. Confirma idade de 15 a 29 anos, renda familiar de até dois salários mínimos e CadÚnico atualizado nos últimos 24 meses, além de emissão com CPF ou NIS. A página original de emissão apresentou desafio de acesso; a descrição oficial do serviço ficou legível.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "guidance",
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Requisitos gerais conferidos na descrição oficial. A emissão autenticada da carteira e a elegibilidade de uma pessoa não foram testadas."
+    },
+    {
+      "id": "aprendizagem-profissional-jovem",
+      "name": "Aprendizagem Profissional · Jovem Aprendiz",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/aprendizagem-profissional",
+      "sourceUrl": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/aprendizagem-profissional",
+      "consultedUrls": [
+        "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/aprendizagem-profissional"
+      ],
+      "evidenceSummary": "O Ministério do Trabalho e Emprego informa que a aprendizagem atende jovens de 14 a 24 anos e que o limite máximo de idade não se aplica a pessoas com deficiência. A página encaminha ao cadastro de entidades e cursos autorizados e sustenta a orientação de consultar a oferta local sem prometer uma vaga.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Consulta documental em 14/12/2026. Nenhuma solicitação, autenticação ou operação com dados pessoais foi executada."
+    },
+    {
+      "id": "secretaria-esporte-lazer",
+      "name": "Secretaria Municipal de Esporte e Lazer",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/contatos/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/contatos/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/contatos/"
+      ],
+      "evidenceSummary": "A seção Telefones dos órgãos identifica Secretaria de Esporte e Lazer com 61 99310-2157 e esporteelazer@aguaslindasdegoias.go.gov.br.",
+      "supportedFields": [
+        "name",
+        "phone",
+        "email"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Contato institucional confirmado; a página não confirma turmas, inscrições ou calendário vigente."
+    },
+    {
+      "id": "projeto-multiesportes",
+      "name": "Projeto MultiEsportes · informações oficiais",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/prefeitura-de-aguas-lindas-por-intermedio-da-secretaria-de-esporte-torna-publico-o-edital-de-chamamento-publico-visando-a-selecao-de-organizacao-da-sociedade-civil-interessada-em-celebrar-termo-de-c/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/prefeitura-de-aguas-lindas-por-intermedio-da-secretaria-de-esporte-torna-publico-o-edital-de-chamamento-publico-visando-a-selecao-de-organizacao-da-sociedade-civil-interessada-em-celebrar-termo-de-c/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/prefeitura-de-aguas-lindas-por-intermedio-da-secretaria-de-esporte-torna-publico-o-edital-de-chamamento-publico-visando-a-selecao-de-organizacao-da-sociedade-civil-interessada-em-celebrar-termo-de-c/"
+      ],
+      "evidenceSummary": "O edital municipal publicado em março de 2025 inclui projeto recreativo, educacional e esportivo com karatê, futsal, vôlei, basquete, futebol e taekwondo.",
+      "supportedFields": [
+        "name",
+        "description",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Fonte histórica de chamamento de 2025; não comprova turmas ou inscrições abertas em dezembro de 2026. A orientação existente explicita esse limite."
+    },
+    {
+      "id": "secretaria-cultura-turismo",
+      "name": "Secretaria Municipal de Cultura e Turismo",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://cultura.aguaslindasdegoias.go.gov.br/plataforma-cultural-aguas-lindas",
+      "sourceUrl": "https://cultura.aguaslindasdegoias.go.gov.br/plataforma-cultural-aguas-lindas",
+      "consultedUrls": [
+        "https://cultura.aguaslindasdegoias.go.gov.br/plataforma-cultural-aguas-lindas",
+        "https://cultura.aguaslindasdegoias.go.gov.br/editais"
+      ],
+      "evidenceSummary": "A Plataforma Cultural confirma o atendimento institucional e o suporte ao cadastro. A página de editais do mesmo portal publica WhatsApp 61 99310-0497, cultura@, horário 08h–12h e 14h–18h e sala 2, terceiro andar, Instituto Marques Paiva.",
+      "supportedFields": [
+        "name",
+        "description",
+        "whatsappOnly",
+        "email",
+        "hours",
+        "address",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Dados de contato lidos no rodapé institucional da própria Secretaria, não em rodapé geral da Prefeitura."
+    },
+    {
+      "id": "cadastro-agente-cultural",
+      "name": "Cadastro Municipal de Agentes Culturais",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://cultura.aguaslindasdegoias.go.gov.br/plataforma-cultural-aguas-lindas.html?abrir=cadastro",
+      "sourceUrl": "https://cultura.aguaslindasdegoias.go.gov.br/plataforma-cultural-aguas-lindas?abrir=cadastro",
+      "consultedUrls": [
+        "https://cultura.aguaslindasdegoias.go.gov.br/plataforma-cultural-aguas-lindas?abrir=cadastro"
+      ],
+      "evidenceSummary": "O formulário público confirma gratuidade, requisitos de identificação e comprovação cultural e suporte presencial para quem tiver dificuldade digital. A URL com .html redireciona para a rota sem extensão.",
+      "supportedFields": [
+        "name",
+        "description",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "actionUrl",
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Consulta da tela pública; nenhum formulário foi preenchido ou enviado."
+    },
+    {
+      "id": "editais-cultura",
+      "name": "Editais e seleções públicas de cultura",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://cultura.aguaslindasdegoias.go.gov.br/editais",
+      "sourceUrl": "https://cultura.aguaslindasdegoias.go.gov.br/editais",
+      "consultedUrls": [
+        "https://cultura.aguaslindasdegoias.go.gov.br/editais"
+      ],
+      "evidenceSummary": "A página apresenta seleções, documentos, cronogramas, inscrições e histórico, com acesso ao calendário. Os contadores e parte da lista dependem de carregamento dinâmico.",
+      "supportedFields": [
+        "name",
+        "description",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Não foi declarada nenhuma inscrição aberta nem validado prazo de edital específico."
+    },
+    {
+      "id": "mapa-cultural",
+      "name": "Mapa Cultural de Águas Lindas",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://cultura.aguaslindasdegoias.go.gov.br/mapa-cultural.html",
+      "sourceUrl": "https://cultura.aguaslindasdegoias.go.gov.br/mapa-cultural",
+      "consultedUrls": [
+        "https://cultura.aguaslindasdegoias.go.gov.br/mapa-cultural"
+      ],
+      "evidenceSummary": "A página confirma agentes, espaços e Pontos de Cultura com filtros por linguagem/tipo e posição aproximada de agentes. A URL .html redireciona para a rota sem extensão; o texto atual não anuncia Pontões.",
+      "supportedFields": [
+        "name",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "description",
+        "actionUrl",
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Não foram auditados cadastros individuais, posições ou a efetividade técnica da anonimização."
+    },
+    {
+      "id": "calendario-cultural",
+      "name": "Calendário Cultural de Águas Lindas",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://cultura.aguaslindasdegoias.go.gov.br/calendario-cultural",
+      "sourceUrl": "https://cultura.aguaslindasdegoias.go.gov.br/calendario-cultural",
+      "consultedUrls": [
+        "https://cultura.aguaslindasdegoias.go.gov.br/calendario-cultural"
+      ],
+      "evidenceSummary": "A página confirma agenda da Secretaria, editais, alvarás, feriados e filtros de reuniões e prazos. O conteúdo dos eventos é carregado dinamicamente.",
+      "supportedFields": [
+        "name",
+        "description",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Não foram confirmados data, horário ou local de evento específico."
+    },
+    {
+      "id": "biblioteca-municipal",
+      "name": "Biblioteca Municipal · Jardim Barragem II",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-educacao/biblioteca/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-educacao/biblioteca/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-educacao/biblioteca/"
+      ],
+      "evidenceSummary": "A página da Biblioteca confirma 61 99160-8331, educacao@, atendimento das 08h às 12h e 13h às 17h e Qd 30, Lt 03, Jardim Barragem 02.",
+      "supportedFields": [
+        "name",
+        "description",
+        "phone",
+        "email",
+        "hours",
+        "address"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": ""
+    },
+    {
+      "id": "medicamentos-sus-municipal",
+      "name": "Lista de Medicamentos SUS · Águas Lindas",
+      "status": "blocked",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": null,
+      "originalSourceUrl": "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/medicamentos_sus",
+      "sourceUrl": "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/medicamentos_sus",
+      "consultedUrls": [
+        "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/medicamentos_sus"
+      ],
+      "evidenceSummary": "A abertura normal no navegador exibiu 403 Forbidden. O recurso de diagnóstico confirmou HTTP 403; uma única recarga manteve a restrição. A lista não foi carregada.",
+      "supportedFields": [],
+      "unconfirmedFields": [
+        "lista municipal vigente",
+        "data da publicação",
+        "conteúdo da consulta específica"
+      ],
+      "changedFields": [
+        "verificationNote"
+      ],
+      "limitation": "As referências em menus apenas identificam links. A REMUME histórica encontrada na busca não substitui a consulta específica vigente, e não foi usada para preencher sourceCheckedAt. Não houve login, solução de CAPTCHA, alteração de rede ou coleta de dados de pacientes."
+    },
+    {
+      "id": "medicamentos-alto-custo-municipal",
+      "name": "Medicamentos de Alto Custo · Águas Lindas",
+      "status": "blocked",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": null,
+      "originalSourceUrl": "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/medicamentos_altocusto",
+      "sourceUrl": "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/medicamentos_altocusto",
+      "consultedUrls": [
+        "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/medicamentos_altocusto"
+      ],
+      "evidenceSummary": "A consulta direta anterior foi negada. A verificação complementar no navegador confirmou restrição no mesmo portal, sem alcançar conteúdo dos serviços. O menu oficial não comprova o conteúdo desta consulta.",
+      "supportedFields": [],
+      "unconfirmedFields": [
+        "informações municipais vigentes sobre medicamentos de alto custo",
+        "data da publicação",
+        "fluxo municipal publicado"
+      ],
+      "changedFields": [
+        "verificationNote"
+      ],
+      "limitation": "As referências em menus apenas identificam links. A REMUME histórica encontrada na busca não substitui a consulta específica vigente, e não foi usada para preencher sourceCheckedAt. Não houve login, solução de CAPTCHA, alteração de rede ou coleta de dados de pacientes."
+    },
+    {
+      "id": "estoque-farmacias-publicas",
+      "name": "Estoque de medicamentos · farmácias públicas",
+      "status": "blocked",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": null,
+      "originalSourceUrl": "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/estoque_medicamentos_farmacias",
+      "sourceUrl": "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/estoque_medicamentos_farmacias",
+      "consultedUrls": [
+        "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/estoque_medicamentos_farmacias"
+      ],
+      "evidenceSummary": "A tentativa direta anterior terminou sem resposta utilizável. O navegador recebeu bloqueio ao acessar outra consulta do mesmo portal. Não foi obtido o estoque publicado nem sua data de atualização.",
+      "supportedFields": [],
+      "unconfirmedFields": [
+        "estoque atual das farmácias",
+        "data da última atualização",
+        "unidades abrangidas pela consulta"
+      ],
+      "changedFields": [
+        "verificationNote"
+      ],
+      "limitation": "As referências em menus apenas identificam links. A REMUME histórica encontrada na busca não substitui a consulta específica vigente, e não foi usada para preencher sourceCheckedAt. Não houve login, solução de CAPTCHA, alteração de rede ou coleta de dados de pacientes."
+    },
+    {
+      "id": "regulacao-municipal-lista-espera",
+      "name": "Lista de espera da Regulação Municipal",
+      "status": "blocked",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": null,
+      "originalSourceUrl": "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/lista_espera_regulacoes",
+      "sourceUrl": "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/lista_espera_regulacoes",
+      "consultedUrls": [
+        "https://acessoainformacao.aguaslindasdegoias.go.gov.br/cidadao/outras_informacoes/lista_espera_regulacoes"
+      ],
+      "evidenceSummary": "A consulta direta anterior foi negada. A verificação complementar do portal não permitiu chegar à identificação e aos metadados da publicação. Nenhum registro de paciente foi acessado ou copiado.",
+      "supportedFields": [],
+      "unconfirmedFields": [
+        "identificação e atualização da publicação da fila",
+        "funcionamento da consulta pública específica"
+      ],
+      "changedFields": [
+        "verificationNote"
+      ],
+      "limitation": "As referências em menus apenas identificam links. A REMUME histórica encontrada na busca não substitui a consulta específica vigente, e não foi usada para preencher sourceCheckedAt. Não houve login, solução de CAPTCHA, alteração de rede ou coleta de dados de pacientes."
+    },
+    {
+      "id": "recuperar-govbr",
+      "name": "Recuperar acesso à conta gov.br",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/atendimento-gov.br/duvidas-na-conta-gov.br/recuperar-senha-da-conta-gov.br",
+      "sourceUrl": "https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/atendimento-gov.br/duvidas-na-conta-gov.br/recuperar-senha-da-conta-gov.br",
+      "consultedUrls": [
+        "https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/atendimento-gov.br/duvidas-na-conta-gov.br/recuperar-senha-da-conta-gov.br"
+      ],
+      "evidenceSummary": "A orientação oficial lista recuperação de senha após informar CPF, com alternativas por reconhecimento facial, banco credenciado, e-mail e telefone. Quando essas opções não estão disponíveis, indica o formulário de atendimento. O conteúdo confirma a orientação e o destino de acesso da ficha.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "As opções foram lidas na página pública de ajuda; nenhuma conta foi recuperada nem foram usados códigos ou credenciais."
+    },
+    {
+      "id": "anatel-consumidor",
+      "name": "Anatel Consumidor · telefonia e internet",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/anatel/pt-br/consumidor/quer-reclamar/reclamacao",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/atendimento-ao-consumidor",
+      "consultedUrls": [
+        "https://www.gov.br/anatel/pt-br/consumidor/quer-reclamar/reclamacao",
+        "https://www.gov.br/pt-br/servicos/atendimento-ao-consumidor"
+      ],
+      "evidenceSummary": "A descrição oficial do serviço confirma reclamações de telecomunicações, necessidade do protocolo da prestadora e telefone 1331 gratuito em dias úteis, das 8h às 20h. Fornece o endereço AnatelConsumidor. A página original da Anatel exigiu desafio de acesso, enquanto a página de serviço no gov.br estava legível.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "phone",
+        "hours",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "hours",
+        "actionUrl",
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "O atendimento e o horário declarados foram conferidos em fonte oficial. Não houve ligação ao 1331 nem envio de reclamação; a mudança para dias úteis evita incluir feriados."
+    },
+    {
+      "id": "cadastro-pre-pago",
+      "name": "Cadastro Pré · linhas pré-pagas no seu CPF",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/anatel/pt-br/dados/utilidade-publica/cadastro-pre-pago/",
+      "sourceUrl": "https://www.tim.com.br/para-voce/projeto-cadastro-pre",
+      "consultedUrls": [
+        "https://www.gov.br/anatel/pt-br/dados/utilidade-publica/cadastro-pre-pago/",
+        "https://www.tim.com.br/para-voce/projeto-cadastro-pre",
+        "https://www.claro.com.br/faq/pre-pago/como-saber-o-meu-numero-da-claro",
+        "https://cadastropre.com.br/"
+      ],
+      "evidenceSummary": "A TIM, participante do projeto, descreve a consulta por CPF em cadastropre.com.br e afirma que o resultado traz apenas a relação de prestadoras com linhas pré-pagas ativas. Indica contato com a operadora quando houver linha em seu nome. A Claro confirma o mesmo canal e que a consulta abrange somente pré-pago. A Anatel exibiu desafio de acesso e o portal de consulta não ficou acessível pela ferramenta.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceLabel",
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Fonte primária alternativa da operadora foi lida, sem realizar consulta de CPF. A disponibilidade do fluxo completo em cadastropre.com.br continua sem teste. A fonte visível deve mudar para TIM, pois o conteúdo da Anatel não pôde ser lido nesta consulta."
+    },
+    {
+      "id": "nao-me-perturbe",
+      "name": "Não Me Perturbe · bloquear telemarketing",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/anatel/pt-br/consumidor/chamadas-abusivas",
+      "sourceUrl": "https://www.gov.br/mcom/pt-br/noticias/2026/copy_of_julho/saiba-como-bloquear-ligacoes-indesejadas-e-se-proteger-de-golpes-telefonicos",
+      "consultedUrls": [
+        "https://www.gov.br/anatel/pt-br/consumidor/chamadas-abusivas",
+        "https://www.gov.br/mcom/pt-br/noticias/2026/copy_of_julho/saiba-como-bloquear-ligacoes-indesejadas-e-se-proteger-de-golpes-telefonicos",
+        "https://www.gov.br/inss/pt-br/noticias/cidadao-nao-precisa-ter-conta-em-banco-para-receber-beneficio-previdenciario"
+      ],
+      "evidenceSummary": "O Ministério das Comunicações confirma cadastro gratuito para bloquear telemarketing de telecomunicações e instituições financeiras participantes, com exceções para cobrança, prevenção a fraude e contatos solicitados. O INSS confirma a aplicação a ofertas de crédito consignado e o endereço naomeperturbe.com.br. A página original da Anatel apresentou desafio de acesso.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceLabel",
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "As regras gerais de bloqueio foram conferidas em duas fontes governamentais. Nenhum número foi cadastrado e não foi medido o bloqueio efetivo de chamadas."
+    },
+    {
+      "id": "ibama-denuncia",
+      "name": "Ibama · denúncia ambiental",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/ibama/pt-br/assuntos/fiscalizacao-e-protecao-ambiental/fiscalizacao-ambiental/denuncias",
+      "sourceUrl": "https://www.gov.br/ibama/pt-br/assuntos/fiscalizacao-e-protecao-ambiental/fiscalizacao-ambiental/denuncias",
+      "consultedUrls": [
+        "https://www.gov.br/ibama/pt-br/assuntos/fiscalizacao-e-protecao-ambiental/fiscalizacao-ambiental/denuncias"
+      ],
+      "evidenceSummary": "A página do Ibama identifica a Linha Verde como canal da Ouvidoria para comunicar infrações ambientais e publica o telefone gratuito 0800 061 8080. O canal de denúncia e a finalidade correspondem à ficha.",
+      "supportedFields": [
+        "description",
+        "phone",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [
+        "guidance: campos específicos do formulário"
+      ],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "A fonte confirma a finalidade e o telefone. Não foi enviado relato nem realizada ligação. A orientação preventiva de não se expor não depende de contato com o órgão."
+    },
+    {
+      "id": "hospital-bom-jesus",
+      "name": "Hospital Municipal Bom Jesus",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://cnes2.datasus.gov.br/Mod_Conjunto.asp?VCo_Unidade=5200252442728",
+      "sourceUrl": "https://cnes2.datasus.gov.br/Mod_Conjunto.asp?VCo_Unidade=5200252442728",
+      "consultedUrls": [
+        "https://cnes2.datasus.gov.br/Mod_Conjunto.asp?VCo_Unidade=5200252442728",
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-saude-2/hospital-municipal-bom-jesus/"
+      ],
+      "evidenceSummary": "O CNES 2442728 segue marcando a unidade como desativada temporariamente por reforma desde 02/2026, com atualização cadastral em 12/02/2026. A página municipal declara atendimento 24h, endereço Q 109, Conjunto B, Lotes 30/32, Setor 10 e telefone (61) 3548-7604. O CNES apresenta outro telefone, (61) 3618-2662, e não resolve a divergência sobre funcionamento.",
+      "supportedFields": [
+        "description: status cadastral CNES",
+        "address: página municipal",
+        "phone: número publicado pela Prefeitura",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [
+        "funcionamento atual",
+        "hours: atendimento efetivo",
+        "phone: contato em operação"
+      ],
+      "changedFields": [
+        "guidance",
+        "sourceCheckedAt"
+      ],
+      "limitation": "A data registra a leitura das duas fontes, não confirmação de atendimento. Manter o aviso de funcionamento a confirmar. Próximo passo: confirmação direta com a Secretaria Municipal de Saúde ou com a unidade."
+    },
+    {
+      "id": "policia-civil-1",
+      "name": "1ª Delegacia de Polícia de Águas Lindas",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://goias.gov.br/policiacivil/telefones-enderecos-e-horarios-de-atendimento/",
+      "sourceUrl": "https://goias.gov.br/policiacivil/telefones-enderecos-e-horarios-de-atendimento/",
+      "consultedUrls": [
+        "https://goias.gov.br/policiacivil/telefones-enderecos-e-horarios-de-atendimento/",
+        "https://goias.gov.br/policiacivil/wp-content/uploads/sites/71/2026/06/Lista-Telefonica-2026.pdf"
+      ],
+      "evidenceSummary": "A seção de plantão da página, com atualização declarada em 30/09/2026, identifica a 1ª DP na Rua Adélia e publica 3618-5359. O PDF de junho apresenta outros telefones e um número malformado.",
+      "supportedFields": [
+        "name",
+        "address",
+        "phone (contato de plantão)"
+      ],
+      "unconfirmedFields": [
+        "phone anterior: (61) 3618-2716",
+        "horário do atendimento administrativo"
+      ],
+      "changedFields": [
+        "phone",
+        "verificationNote",
+        "sourceCheckedAt"
+      ],
+      "limitation": "A página HTML, seção iniciada na linha 187 e entrada nas linhas 256–259, informa o plantão. PDF visualmente conferido na página 11: 3618-1456 e 98424-2105; o número impresso 3613-97944 não foi adotado. A atualização da página não comprova que todos os contatos foram revistos nessa data."
+    },
+    {
+      "id": "pcgo-17-drp",
+      "name": "17ª Delegacia Regional de Polícia",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://goias.gov.br/policiacivil/delegacias-regionais/",
+      "sourceUrl": "https://goias.gov.br/policiacivil/wp-content/uploads/sites/71/2026/06/Lista-Telefonica-2026.pdf",
+      "consultedUrls": [
+        "https://goias.gov.br/policiacivil/delegacias-regionais/",
+        "https://goias.gov.br/policiacivil/wp-content/uploads/sites/71/2026/06/Lista-Telefonica-2026.pdf",
+        "https://goias.gov.br/policiacivil/telefones/"
+      ],
+      "evidenceSummary": "A página de regionais declara atualização em 28/11/2025. O PDF de junho/2026 repete Jardim Pérola II e 99506-5190 nas páginas 3 e 11, mas traz dois fixos diferentes.",
+      "supportedFields": [
+        "name",
+        "address conforme PDF 2026",
+        "phone celular repetido no PDF"
+      ],
+      "unconfirmedFields": [
+        "endereço presencial vigente diante de fontes divergentes",
+        "telefone fixo vigente"
+      ],
+      "changedFields": [
+        "address",
+        "phone",
+        "sourceUrl",
+        "mapQuery",
+        "verificationNote",
+        "sourceCheckedAt"
+      ],
+      "limitation": "PDF inspecionado visualmente: p. 3, linha da 17ª DRP, fixa 3618-7202; p. 11, coluna esquerda, fixa 3613-4582. Ambos repetem o celular escolhido. A página de regionais (linhas 213–217) registra Parque Águas Bonitas e 3613-4160. Não se afirmou desativação de canal nem confirmação física da mudança."
+    },
+    {
+      "id": "policia-civil-2",
+      "name": "2ª Delegacia de Polícia de Águas Lindas",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://goias.gov.br/policiacivil/wp-content/uploads/sites/71/2026/06/Lista-Telefonica-2026.pdf",
+      "sourceUrl": "https://goias.gov.br/policiacivil/wp-content/uploads/sites/71/2026/06/Lista-Telefonica-2026.pdf",
+      "consultedUrls": [
+        "https://goias.gov.br/policiacivil/wp-content/uploads/sites/71/2026/06/Lista-Telefonica-2026.pdf"
+      ],
+      "evidenceSummary": "A página 11 do PDF foi conferida visualmente, incluindo a continuação da entrada na coluna direita. Endereço e telefone da ficha coincidem.",
+      "supportedFields": [
+        "name",
+        "address",
+        "phone"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Lista oficial de junho/2026, página 11. Consulta documental, sem ligação à unidade."
+    },
+    {
+      "id": "deam-depai-dpca",
+      "name": "DEAM / DEPAI / DPCA · atendimento especializado",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://goias.gov.br/policiacivil/wp-content/uploads/sites/71/2026/06/Lista-Telefonica-2026.pdf",
+      "sourceUrl": "https://goias.gov.br/policiacivil/wp-content/uploads/sites/71/2026/06/Lista-Telefonica-2026.pdf",
+      "consultedUrls": [
+        "https://goias.gov.br/policiacivil/wp-content/uploads/sites/71/2026/06/Lista-Telefonica-2026.pdf"
+      ],
+      "evidenceSummary": "A entrada DEAM/DEPAI/DPCA na página 11 foi conferida visualmente. Endereço, fixo e dois celulares coincidem com a ficha.",
+      "supportedFields": [
+        "name",
+        "address",
+        "phone",
+        "extraPhone"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Lista oficial de junho/2026, página 11, coluna direita. Horários e funcionamento dos canais não foram confirmados por contato."
+    },
+    {
+      "id": "transito-mobilidade",
+      "name": "Secretaria de Trânsito e Mobilidade Urbana",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-transito-e-mobilidade-urbana/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-transito-e-mobilidade-urbana/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-transito-e-mobilidade-urbana/"
+      ],
+      "evidenceSummary": "A Secretaria publica atendimento 61 92003-6668 e plantão/agentes 61 92003-6674, horário das 08h às 12h e 13h às 17h e endereço da Quadra 45, Lote 01, Jardim Brasília.",
+      "supportedFields": [
+        "name",
+        "description",
+        "phone",
+        "extraPhone",
+        "hours",
+        "address"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": ""
+    },
+    {
+      "id": "superintendencia-transito",
+      "name": "Superintendência Municipal de Trânsito",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-transito-e-mobilidade-urbana/superintendencia-municipal-de-transito/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-transito-e-mobilidade-urbana/superintendencia-municipal-de-transito/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-transito-e-mobilidade-urbana/superintendencia-municipal-de-transito/"
+      ],
+      "evidenceSummary": "A página própria da Superintendência confirma 61 99310-4493 e 99310-4219, endereço da Quadra 45, Lote 01, Jardim Brasília e horário das 08h às 12h e 13h às 17h.",
+      "supportedFields": [
+        "name",
+        "phone",
+        "extraPhone",
+        "hours",
+        "address"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": ""
+    },
+    {
+      "id": "educacao-estado",
+      "name": "Rede Estadual de Educação",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/",
+      "sourceUrl": "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/",
+      "consultedUrls": [
+        "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/"
+      ],
+      "evidenceSummary": "A lista apresenta unidades por município, código, etapas de ensino, endereço e e-mail, incluindo Águas Lindas.",
+      "supportedFields": [
+        "description",
+        "sourceUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Consulta documental. Não houve ligação, visita presencial ou execução de atendimento autenticado."
+    },
+    {
+      "id": "cepi-juscelino",
+      "name": "CEPI Juscelino Kubitschek de Oliveira",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/",
+      "sourceUrl": "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/",
+      "consultedUrls": [
+        "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/"
+      ],
+      "evidenceSummary": "A linha da unidade em Águas Lindas, código 52075583, confirma nome, ensino integral e endereço. Publica e-mail da escola.",
+      "supportedFields": [
+        "name",
+        "description",
+        "address",
+        "email"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "email",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Linha 242 da lista; não confundir com unidades homônimas de Aparecida ou Caldas Novas. Telefone e horário não constam na linha."
+    },
+    {
+      "id": "coralina",
+      "name": "Colégio Estadual Cora Coralina",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/",
+      "sourceUrl": "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/",
+      "consultedUrls": [
+        "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/"
+      ],
+      "evidenceSummary": "A unidade de Águas Lindas, código 52079562, confirma endereço e oferta de Fundamental e Médio. Publica e-mail próprio.",
+      "supportedFields": [
+        "name",
+        "description",
+        "address",
+        "email"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "email",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Linha 260 da lista. Outras cidades possuem unidades homônimas; a associação foi feita por município e código."
+    },
+    {
+      "id": "pm-go-aguas-lindas",
+      "name": "Colégio Estadual da Polícia Militar de Goiás de Águas Lindas",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/",
+      "sourceUrl": "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/",
+      "consultedUrls": [
+        "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/"
+      ],
+      "evidenceSummary": "A unidade de Águas Lindas, código 52069630, confirma identidade e endereço da ficha. Publica e-mail institucional.",
+      "supportedFields": [
+        "name",
+        "description",
+        "address",
+        "email"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "email",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Linha 262 da lista, município Águas Lindas de Goiás. Não corresponde às unidades vizinhas de Padre Bernardo ou Santo Antônio."
+    },
+    {
+      "id": "paulo-freire",
+      "name": "Colégio Estadual Paulo Freire",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/",
+      "sourceUrl": "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/",
+      "consultedUrls": [
+        "https://goias.gov.br/educacao/lista-de-escolas-rede-estadual-de-educacao/"
+      ],
+      "evidenceSummary": "A unidade de Águas Lindas, código 52077411, confirma endereço e oferta de Fundamental e Médio. Publica e-mail próprio.",
+      "supportedFields": [
+        "name",
+        "description",
+        "address",
+        "email"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "email",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Linha 265 da lista; não foram inferidos telefone ou horários de matrícula."
+    },
+    {
+      "id": "desenvolvimento-economico",
+      "name": "Secretaria Municipal de Desenvolvimento Econômico",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-desenvolvimento-economico/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-desenvolvimento-economico/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-desenvolvimento-economico/",
+        "https://aguaslindasdegoias.go.gov.br/contatos/",
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-agricultura/"
+      ],
+      "evidenceSummary": "A página específica identifica como telefone principal 61 92003-8797 e mantém endereço, e-mail e horário do cadastro. A lista geral de contatos ainda mostra os números antigos; 61 99310-6862 também está identificado como Agricultura.",
+      "supportedFields": [
+        "name",
+        "description",
+        "phone (principal atualizado)",
+        "email",
+        "hours",
+        "address"
+      ],
+      "unconfirmedFields": [
+        "extraPhone (não é contato adicional confirmado da Secretaria)"
+      ],
+      "changedFields": [
+        "phone",
+        "extraPhone",
+        "verificationNote",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Proposta prioriza o contato explicitamente identificado como principal na página específica. null em extraPhone significa remover o campo antigo, sem criar um contato adicional."
+    },
+    {
+      "id": "sala-empreendedor",
+      "name": "Sala do Empreendedor · Águas Lindas",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/servico/sala-do-empreendedor/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/servico/sala-do-empreendedor/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/servico/sala-do-empreendedor/"
+      ],
+      "evidenceSummary": "A página específica confirma abertura, regularização e baixa de empresas/MEI, WhatsApp 61 99248-6697, e-mail saladoempreendedoraguaslindas@gmail.com, Quadra 50 Conjunto A 45 no Parque da Barragem e horário cadastrado.",
+      "supportedFields": [
+        "name",
+        "description",
+        "whatsappOnly",
+        "email",
+        "hours",
+        "address",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": ""
+    },
+    {
+      "id": "portal-empreendedor-mei",
+      "name": "Portal do Empreendedor · MEI",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/realizar-registro-como-microempreendedor-individual-mei",
+      "consultedUrls": [
+        "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/",
+        "https://www.gov.br/pt-br/servicos/realizar-registro-como-microempreendedor-individual-mei",
+        "https://www.gov.br/pt-br/servicos/declarar-receita-bruta-anual-para-o-mei"
+      ],
+      "evidenceSummary": "O serviço federal de formalização confirma acesso pelo Portal do Empreendedor, autenticação gov.br, emissão de CNPJ e gratuidade da formalização. A página também encaminha a CCMEI, DAS, alteração e baixa. A página da Receita para DASN-Simei confirma a declaração anual. A página inicial Empresas & Negócios não forneceu conteúdo legível nesta consulta.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Foram conferidas orientações públicas e os serviços relacionados. Não houve formalização, emissão de DAS ou declaração. O link de ação segue sendo o Portal do Empreendedor indicado na fonte, mas seu fluxo completo não foi testado."
+    },
+    {
+      "id": "abrir-cnpj-redesim",
+      "name": "Abrir CNPJ · REDESIM",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/empresas-e-negocios/pt-br/redesim/abrir-cnpj",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/inscrever-no-cnpj",
+      "consultedUrls": [
+        "https://www.gov.br/empresas-e-negocios/pt-br/redesim/abrir-cnpj",
+        "https://www.gov.br/pt-br/servicos/inscrever-no-cnpj"
+      ],
+      "evidenceSummary": "O serviço da Receita Federal descreve inscrição de empresa, associação ou outra pessoa jurídica no CNPJ e as etapas de viabilidade, registro e licenciamento. Orienta que MEI siga o Portal do Empreendedor. O endereço original de Empresas & Negócios apresentou desafio de acesso; a descrição de serviço da Receita estava legível.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "actionUrl",
+        "sourceLabel",
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Fluxo e orientações gerais lidos na fonte oficial. Nenhuma viabilidade, registro, licenciamento ou inscrição foi solicitada."
+    },
+    {
+      "id": "energia",
+      "name": "Equatorial Goiás · energia",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://go.equatorialenergia.com.br/canais-de-atendimento/",
+      "sourceUrl": "https://go.equatorialenergia.com.br/canais-de-atendimento/",
+      "consultedUrls": [
+        "https://go.equatorialenergia.com.br/canais-de-atendimento/"
+      ],
+      "evidenceSummary": "A Equatorial Goiás publica 0800 062 0196 para qualquer dia e horário, além da agência virtual para contas e serviços e canais para falta de energia. Os dados de telefone, horário e finalidade da ficha correspondem ao conteúdo lido.",
+      "supportedFields": [
+        "description",
+        "phone",
+        "hours",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Confirmação documental dos canais publicados pela distribuidora. Não houve ligação, registro de falta de energia ou consulta de unidade consumidora."
+    },
+    {
+      "id": "reclamar-distribuidora-aneel",
+      "name": "ANEEL · reclamar da distribuidora de energia",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/aneel/pt-br/canais_atendimento/reclame-da-distribuidora",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/registrar-reclamacao-sobre-demanda-junto-a-distribuidora-de-energia-eletrica-ANEEL",
+      "consultedUrls": [
+        "https://www.gov.br/aneel/pt-br/canais_atendimento/reclame-da-distribuidora",
+        "https://www.gov.br/pt-br/servicos/registrar-reclamacao-sobre-demanda-junto-a-distribuidora-de-energia-eletrica-ANEEL"
+      ],
+      "evidenceSummary": "A descrição oficial atualizada em 14/12/2026 orienta procurar primeiro distribuidora e ouvidoria, guardando protocolos. Confirma telefone 167, atendimento de segunda a sábado das 8h às 20h, e canais digitais da ANEEL. A página original é uma entrada oficial com instruções em imagem; a descrição de serviço possui texto verificável.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "phone",
+        "hours",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Orientação e contatos conferidos na fonte pública. Não houve ligação nem apresentação de reclamação."
+    },
+    {
+      "id": "carteira-trabalho-digital",
+      "name": "Carteira de Trabalho Digital",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/obter-a-carteira-de-trabalho",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/obter-a-carteira-de-trabalho",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/obter-a-carteira-de-trabalho"
+      ],
+      "evidenceSummary": "O serviço do Ministério do Trabalho confirma a Carteira de Trabalho Digital, acesso por CPF e conta gov.br, canais eletrônicos e Central 158. A ficha corresponde à orientação oficial para consultar o documento e os vínculos registrados.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "phone",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Consulta documental em 14/12/2026. Nenhuma solicitação, autenticação ou operação com dados pessoais foi executada."
+    },
+    {
+      "id": "meu-inss",
+      "name": "Meu INSS · benefícios e extratos",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/inss/pt-br/canais_atendimento/meu-inss/meu-inss",
+      "sourceUrl": "https://www.gov.br/inss/pt-br/canais_atendimento/meu-inss/meu-inss",
+      "consultedUrls": [
+        "https://www.gov.br/inss/pt-br/canais_atendimento/meu-inss/meu-inss"
+      ],
+      "evidenceSummary": "A página do INSS descreve o Meu INSS para benefícios, serviços, consulta e extratos por conta gov.br. O trecho de atendimento confirma a Central 135 de segunda a sábado, das 7h às 22h. Os dados gerais da ficha estão sustentados pela página.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "phone",
+        "hours",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "A página também contém texto histórico ligado à pandemia, que não foi adotado como regra atual. A consulta cobre canais e orientação geral, sem testar conta, benefício, CNIS ou atendimento telefônico."
+    },
+    {
+      "id": "bpc-idoso",
+      "name": "BPC/LOAS · pessoa idosa",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-ao-idoso",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-ao-idoso",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-ao-idoso"
+      ],
+      "evidenceSummary": "A descrição oficial do benefício confirma idade de 65 anos ou mais, baixa renda, Cadastro Único atualizado, solicitação pelo Meu INSS e contato 135. Esclarece que não é exigida contribuição prévia ao INSS, em concordância com a ficha.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "phone",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Requisitos gerais foram lidos, sem avaliar elegibilidade individual ou prometer concessão. Nenhum pedido foi enviado."
+    },
+    {
+      "id": "bpc-pessoa-deficiencia",
+      "name": "BPC/LOAS · pessoa com deficiência",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-a-pessoa-com-deficiencia",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-a-pessoa-com-deficiencia",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-a-pessoa-com-deficiencia"
+      ],
+      "evidenceSummary": "O serviço oficial confirma benefício assistencial para pessoa com deficiência de baixa renda, pedido pelo Meu INSS, contato 135 e ausência de contribuição prévia obrigatória. Os critérios e avaliações continuam sob análise do INSS; a ficha preserva essa condição.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "phone",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Consulta documental aos requisitos gerais. Não houve avaliação de deficiência, análise socioeconômica ou envio de pedido."
+    },
+    {
+      "id": "auxilio-incapacidade-temporaria",
+      "name": "Auxílio por incapacidade temporária · INSS",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/inss/pt-br/direitos-e-deveres/beneficios-por-incapacidade/auxilio-por-incapacidade-temporaria",
+      "sourceUrl": "https://www.gov.br/inss/pt-br/direitos-e-deveres/beneficios-por-incapacidade/auxilio-por-incapacidade-temporaria",
+      "consultedUrls": [
+        "https://www.gov.br/inss/pt-br/direitos-e-deveres/beneficios-por-incapacidade/auxilio-por-incapacidade-temporaria"
+      ],
+      "evidenceSummary": "O INSS descreve auxílio por incapacidade temporária e a possibilidade de análise documental Atestmed pelo Meu INSS, com documentos legíveis, além de perícia quando necessária. A página confirma o canal 135 e sustenta a orientação geral da ficha.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "phone",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Não foi feita avaliação médica ou previdenciária individual nem transmissão de documentos. O conteúdo lido não foi usado para prometer concessão ou dispensar perícia."
+    },
+    {
+      "id": "salario-maternidade-inss",
+      "name": "Salário-maternidade · INSS",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/solicitar-salario-maternidade-urbano",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/solicitar-salario-maternidade-urbano",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/solicitar-salario-maternidade-urbano"
+      ],
+      "evidenceSummary": "O serviço federal descreve salário-maternidade urbano por nascimento, adoção, guarda para adoção e aborto não criminoso. Confirma Meu INSS, contato 135 e distinção do pagamento pela empresa para empregada de empresa. A orientação geral da ficha é compatível com a fonte.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "phone",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Não se acrescentou regra de carência ou condição individual. A consulta não substitui análise do vínculo e dos requisitos aplicáveis, nem houve pedido."
+    },
+    {
+      "id": "cin-goias",
+      "name": "Carteira de Identidade Nacional · CIN Goiás",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://goias.gov.br/policiacivil/instituto-de-identificacao/",
+      "sourceUrl": "https://goias.gov.br/administracao/carteira-de-identidade-nacional-pode-ser-solicitada-sem-agendamento-no-vapt-vupt-em-duas-situacoes/",
+      "consultedUrls": [
+        "https://goias.gov.br/policiacivil/instituto-de-identificacao/",
+        "https://goias.gov.br/administracao/carteira-de-identidade-nacional-pode-ser-solicitada-sem-agendamento-no-vapt-vupt-em-duas-situacoes/",
+        "https://www.go.gov.br/servicos/servico/solicitar-carteira-de-identidade-nacional--cin"
+      ],
+      "evidenceSummary": "O Instituto encaminha ao serviço CIN do Expresso. A orientação da Sead, atualizada em 08/06/2026, descreve a modalidade simplificada digital e a retirada presencial para pessoas elegíveis.",
+      "supportedFields": [
+        "name",
+        "description",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceLabel",
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "O conteúdo explicativo oficial foi lido; o formulário do Expresso não produziu texto legível na ferramenta. Não foram testados login, elegibilidade individual nem agenda. A página histórica de RG de 2017 não foi usada para atualizar regras da CIN."
+    },
+    {
+      "id": "cnh-digital",
+      "name": "CNH Digital · Carteira Nacional de Habilitação",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/emitir-a-carteira-nacional-de-habilitacao-digital-cnh-e",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/emitir-a-carteira-nacional-de-habilitacao-digital-cnh-e",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/emitir-a-carteira-nacional-de-habilitacao-digital-cnh-e"
+      ],
+      "evidenceSummary": "A descrição oficial confirma validade jurídica da CNH digital equivalente ao documento físico, CNH válida com QR Code, conta gov.br e aplicativo CNH do Brasil. Nome do aplicativo e condições gerais da ficha estão compatíveis com o conteúdo lido.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "A fonte pública foi consultada; o aplicativo não foi instalado nem testado em aparelho físico e nenhum documento foi emitido."
+    },
+    {
+      "id": "antecedentes-criminais-goias",
+      "name": "Atestado de antecedentes criminais · Goiás",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://goias.gov.br/policiacivil/instituto-de-identificacao/",
+      "sourceUrl": "https://goias.gov.br/policiacivil/antecedentes-criminais/",
+      "consultedUrls": [
+        "https://goias.gov.br/policiacivil/instituto-de-identificacao/",
+        "https://goias.gov.br/policiacivil/antecedentes-criminais/",
+        "https://www.go.gov.br/servicos/servico/obter-atestado-de-antecedentes-criminais-online"
+      ],
+      "evidenceSummary": "A página específica explica a finalidade do atestado, e o acesso rápido do Instituto aponta exatamente para o serviço online do Expresso utilizado na ficha.",
+      "supportedFields": [
+        "name",
+        "description",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "A descrição institucional de antecedentes declara atualização de 2017, mas o acesso rápido atual do Instituto mantém o serviço do Expresso. A emissão efetiva não foi executada."
+    },
+    {
+      "id": "sic",
+      "name": "Serviço de Informação ao Cidadão · SIC",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/servico-de-informacao-ao-cidadao/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/servico-de-informacao-ao-cidadao/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/servico-de-informacao-ao-cidadao/"
+      ],
+      "evidenceSummary": "A seção SIC Físico confirma Área Especial 04, Avenida 02, Jardim Querência, telefone 61 99306-3637, sic@ e expediente 8h–12h/13h–17h. Há links separados para solicitar e acompanhar informação.",
+      "supportedFields": [
+        "name",
+        "description",
+        "address",
+        "phone",
+        "email",
+        "hours",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": ""
+    },
+    {
+      "id": "ouvidoria-municipal",
+      "name": "Ouvidoria Municipal",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/gabinete-do-prefeito/ouvidoria-municipal/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/gabinete-do-prefeito/ouvidoria-municipal/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/estrutura/gabinete-do-prefeito/ouvidoria-municipal/"
+      ],
+      "evidenceSummary": "A página da Ouvidoria confirma telefone 61 99306-3637, ouvidoria@, expediente 8h–12h/13h–17h e Quadra 47, Lote 12, Jardim Brasília.",
+      "supportedFields": [
+        "name",
+        "phone",
+        "email",
+        "hours",
+        "address",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "O trecho de competências na página refere-se à Ouvidoria SUS; não foi usado para ampliar as atribuições gerais do canal."
+    },
+    {
+      "id": "portal-transparencia-municipal",
+      "name": "Portal da Transparência · Prefeitura",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/transparencia/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/transparencia/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/transparencia/"
+      ],
+      "evidenceSummary": "O portal municipal apresenta busca e categorias de receitas, despesas, contratos, licitações, obras, diárias, recursos humanos, planejamento, SIC e Ouvidoria.",
+      "supportedFields": [
+        "name",
+        "description",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Disponibilidade ou completude de cada base e publicação individual não foram avaliadas."
+    },
+    {
+      "id": "portal-sei-processos",
+      "name": "Portal SEI · cadastro e suporte ao usuário externo",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://portalsei.aguaslindasdegoias.go.gov.br/cadastro-de-usuario-externo/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-administracao/assessoria-de-gestao-de-informacao-transparencia-e-processamento-de-dados/",
+      "consultedUrls": [
+        "https://portalsei.aguaslindasdegoias.go.gov.br/cadastro-de-usuario-externo/",
+        "https://portalsei.aguaslindasdegoias.go.gov.br/",
+        "https://sei.aguaslindasdegoias.go.gov.br/sei/controlador_externo.php?acao=usuario_externo_avisar_cadastro&id_orgao_acesso_externo=1",
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-administracao/assessoria-de-gestao-de-informacao-transparencia-e-processamento-de-dados/"
+      ],
+      "evidenceSummary": "As páginas informativas do Portal SEI exibem links de apostas/IPs alheios ao serviço no rodapé. O sistema SEI oficial abre a tela pública de cadastro externo. A página municipal específica do CPD confirma suporte SEI por WhatsApp, endereço e expediente. Título e descrição ajustados ao cadastro e suporte efetivamente consultados; o destino físico identifica o CPD e o endereço completo da página de suporte.",
+      "supportedFields": [
+        "phone",
+        "address",
+        "hours (suporte)",
+        "actionUrl (cadastro externo)"
+      ],
+      "unconfirmedFields": [
+        "guidance (liberação automática Gov.br Prata/Ouro)"
+      ],
+      "changedFields": [
+        "name",
+        "description",
+        "email",
+        "address",
+        "mapQuery",
+        "actionUrl",
+        "guidance",
+        "sourceUrl",
+        "whatsappOnly",
+        "hours",
+        "verificationNote",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Não foi realizada perícia nem acesso a conta; links suspeitos não foram abertos. A liberação automática via Gov.br não foi confirmada na tela do sistema, por isso a proposta retira essa promessa."
+    },
+    {
+      "id": "legislacao-municipal",
+      "name": "Legislação Municipal · leis e atos normativos",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://legislacao.aguaslindasdegoias.go.gov.br/",
+      "sourceUrl": "https://legislacao.aguaslindasdegoias.go.gov.br/leis",
+      "consultedUrls": [
+        "https://legislacao.aguaslindasdegoias.go.gov.br/leis",
+        "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1578"
+      ],
+      "evidenceSummary": "A raiz falhou nesta ferramenta, mas a rota /leis abre a busca por tipo, ano e categoria. O índice oficial recuperado pela busca lista leis de 2026 e as páginas individuais de normas foram lidas nesta auditoria.",
+      "supportedFields": [
+        "name",
+        "description",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "actionUrl",
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "A listagem depende de carregamento dinâmico; não foi verificada a completude do acervo."
+    },
+    {
+      "id": "saneago",
+      "name": "Saneago · água e esgoto",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.saneago.com.br/site",
+      "sourceUrl": "https://site.saneago.com.br/site",
+      "consultedUrls": [
+        "https://www.saneago.com.br/site",
+        "https://site.saneago.com.br/site",
+        "https://site.saneago.com.br/site/ouvidoria"
+      ],
+      "evidenceSummary": "A página atual da Saneago, em site.saneago.com.br/site, publica o telefone 0800 645 0115, atendimento 24h em todos os dias da semana e acesso à agência virtual. A página de Ouvidoria da mesma empresa repete esses canais. O endereço antigo www.saneago.com.br/site retornou 404 nesta consulta.",
+      "supportedFields": [
+        "description",
+        "phone",
+        "hours",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Telefone e horário foram confirmados documentalmente. Não houve ligação nem consulta da matrícula. A mudança corrige apenas o endereço da fonte; a agência virtual já apontava ao domínio oficial correto."
+    },
+    {
+      "id": "receita-federal-pav",
+      "name": "Receita Federal · ponto conveniado",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/receitafederal/pt-br/canais_atendimento/fale-conosco/presencial/go/aguas-lindas-de-goias",
+      "sourceUrl": "https://www.gov.br/receitafederal/pt-br/canais_atendimento/fale-conosco/presencial/go/aguas-lindas-de-goias",
+      "consultedUrls": [
+        "https://www.gov.br/receitafederal/pt-br/canais_atendimento/fale-conosco/presencial/go/aguas-lindas-de-goias"
+      ],
+      "evidenceSummary": "A página da Receita Federal identifica Águas Lindas de Goiás e o ponto de atendimento conveniado como órgão parceiro. Não apresenta endereço, telefone, horário ou catálogo local detalhado. A ficha já evita publicar esses dados sem confirmação.",
+      "supportedFields": [
+        "name",
+        "description",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [
+        "address",
+        "phone",
+        "hours",
+        "serviços disponíveis na unidade",
+        "necessidade de agendamento"
+      ],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "A data é de consulta da página que confirma o ponto conveniado, não do atendimento presencial. Próximo passo: solicitar à Receita ou ao parceiro municipal os dados operacionais e os serviços efetivamente oferecidos."
+    },
+    {
+      "id": "detran",
+      "name": "Detran-GO · CNH, veículo e licenciamento",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.detran.go.gov.br/",
+      "sourceUrl": "https://goias.gov.br/detran/telefones-enderecos-e-horarios-de-atendimento/",
+      "consultedUrls": [
+        "https://www.detran.go.gov.br/",
+        "https://goias.gov.br/detran/telefones-enderecos-e-horarios-de-atendimento/",
+        "https://goias.gov.br/detran/detran-go-passa-exigir-autenticacao-em-acesso-a-servicos/"
+      ],
+      "evidenceSummary": "O diretório estadual, atualizado em 16/11/2026, registra a Ciretran Águas Lindas sem telefone, com e-mail, endereço e faixa de 8h às 17h. O número anterior não é sustentado nessa entrada.",
+      "supportedFields": [
+        "name",
+        "address",
+        "email",
+        "hours",
+        "guidance sobre agendamento"
+      ],
+      "unconfirmedFields": [
+        "phone anterior: (61) 3613-4058",
+        "dias específicos de atendimento da Ciretran"
+      ],
+      "changedFields": [
+        "phone",
+        "sourceUrl",
+        "mapQuery",
+        "address",
+        "email",
+        "hours",
+        "verificationNote",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Linha 237 do diretório. phone:null significa proposta de retirar o telefone do destaque, não declarar que foi desativado. A página inicial do portal digital não retornou conteúdo textual legível; serviços autenticados não foram acessados."
+    },
+    {
+      "id": "cmdi",
+      "name": "Conselho Municipal do Direito do Idoso · CMDI",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/conselho-municipal-do-direito-do-idoso-cmdi/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/conselho-municipal-do-direito-do-idoso-cmdi/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/conselho-municipal-do-direito-do-idoso-cmdi/"
+      ],
+      "evidenceSummary": "A página do CMDI confirma 61 99302-7803, cmdiaguaslindas@gmail.com, atendimento presencial de segunda a sexta das 9h30 às 16h e endereço dentro do CCI, Quadra 53, Lote 1B, Avenida JK.",
+      "supportedFields": [
+        "name",
+        "phone",
+        "email",
+        "hours",
+        "address",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": ""
+    },
+    {
+      "id": "cci-idoso",
+      "name": "Centro de Convivência do Idoso · CCI",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/conselho-municipal-do-direito-do-idoso-cmdi/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/conselho-municipal-do-direito-do-idoso-cmdi/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-assistencia-social-cidadania-e-juventude/conselho-municipal-do-direito-do-idoso-cmdi/"
+      ],
+      "evidenceSummary": "A página do CMDI declara expressamente que o conselho funciona dentro do Centro de Convivência do Idoso, na Quadra 53, Lote 1B, Avenida JK.",
+      "supportedFields": [
+        "name",
+        "description",
+        "address",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "A fonte confirma a localização por associação ao CMDI; não informa programação, vagas ou horário próprio do CCI."
+    },
+    {
+      "id": "carteira-pessoa-idosa",
+      "name": "Carteira da Pessoa Idosa · transporte interestadual",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/adquirir-carteira-do-idoso/",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/adquirir-carteira-do-idoso/",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/adquirir-carteira-do-idoso/"
+      ],
+      "evidenceSummary": "A descrição federal confirma carteira para benefícios no transporte interestadual, idade a partir de 60 anos, renda individual de até dois salários mínimos, CadÚnico e emissão gratuita. Indica acesso digital por gov.br e apoio pelo CRAS, em concordância com a ficha.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Requisitos gerais e caminho de emissão foram lidos. Não houve emissão de carteira, consulta de CadÚnico ou confirmação de passagem disponível."
+    },
+    {
+      "id": "autoatendimento-eleitoral",
+      "name": "Autoatendimento Eleitoral · título e certidões",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.tse.jus.br/servicos-eleitorais/autoatendimento-eleitoral",
+      "sourceUrl": "https://www.tse.jus.br/comunicacao/noticias/2026/Novembro/justica-eleitoral-reabre-o-cadastro-eleitoral-nesta-terca-feira-3",
+      "consultedUrls": [
+        "https://www.tse.jus.br/servicos-eleitorais/autoatendimento-eleitoral",
+        "https://www.tse.jus.br/comunicacao/noticias/2026/Novembro/justica-eleitoral-reabre-o-cadastro-eleitoral-nesta-terca-feira-3"
+      ],
+      "evidenceSummary": "Comunicado oficial do TSE publicado em 02/11/2026 e atualizado em 06/11/2026 confirma reabertura do cadastro em 03/11/2026, permitindo primeiro título, transferência, revisão e regularização, pela internet ou unidade eleitoral conforme cada caso. Isso torna desatualizada a orientação da ficha que ainda apresenta a suspensão de 07/05 a 02/11 no presente.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "guidance",
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "O comunicado oficial confirma a reabertura e remete ao Autoatendimento. O aplicativo incorporado à página original não expôs suas telas internas para leitura; nenhum requerimento eleitoral foi feito."
+    },
+    {
+      "id": "consumidor-gov",
+      "name": "Consumidor.gov.br · reclamação contra empresas",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/mj/pt-br/acesso-a-informacao/perguntas-frequentes/consumidor/consumidor.Gov",
+      "sourceUrl": "https://www.gov.br/mj/pt-br/acesso-a-informacao/perguntas-frequentes/consumidor/consumidor.Gov",
+      "consultedUrls": [
+        "https://www.gov.br/mj/pt-br/acesso-a-informacao/perguntas-frequentes/consumidor/consumidor.Gov"
+      ],
+      "evidenceSummary": "A página do Ministério da Justiça descreve o Consumidor.gov.br como serviço público gratuito para tratar problemas de consumo diretamente entre consumidores e empresas participantes pela internet. Publica o mesmo endereço de ação da ficha.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "A finalidade e o canal foram conferidos na fonte. Não foi consultada a participação de empresa específica nem enviada reclamação."
+    },
+    {
+      "id": "delegacia-virtual-goias",
+      "name": "Delegacia Virtual de Goiás · boletim de ocorrência",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://goias.gov.br/policiacivil/delegacia-virtual/",
+      "sourceUrl": "https://goias.gov.br/policiacivil/acesso-a-informacao/projetos-de-inovacao-no-servico-publico-pagina/delegacia-virtual/",
+      "consultedUrls": [
+        "https://goias.gov.br/policiacivil/delegacia-virtual/",
+        "https://goias.gov.br/policiacivil/acesso-a-informacao/projetos-de-inovacao-no-servico-publico-pagina/delegacia-virtual/"
+      ],
+      "evidenceSummary": "A página oficial permite registros online e inclui ameaça em contexto doméstico entre os exemplos. A orientação atual da ficha é ampla demais ao encaminhar toda ameaça para atendimento presencial ou 190.",
+      "supportedFields": [
+        "name",
+        "description quanto a registro online",
+        "actionUrl",
+        "guidance sobre risco imediato"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "guidance",
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Página de 27/09/2023 ainda disponibilizada pela PCGO, linhas 122–126. Não foi enviado boletim nem testado acompanhamento de protocolo. Não se ampliou a lista de ocorrências aceitas além do texto oficial."
+    },
+    {
+      "id": "seguro-desemprego",
+      "name": "Seguro-Desemprego · solicitação e acompanhamento",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/solicitar-o-seguro-desemprego",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/solicitar-o-seguro-desemprego",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/solicitar-o-seguro-desemprego"
+      ],
+      "evidenceSummary": "O Ministério do Trabalho informa a solicitação digital do seguro-desemprego, o número do requerimento entregue pelo empregador e CPF, acesso gov.br e apoio pela Central 158. A ficha não promete elegibilidade ou concessão e está compatível com o conteúdo oficial.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "phone",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Requisitos operacionais gerais foram lidos. Não houve envio de requerimento nem avaliação de direito individual ao benefício."
+    },
+    {
+      "id": "expresso-goias",
+      "name": "Expresso Goiás · serviços estaduais em um só lugar",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.go.gov.br/",
+      "sourceUrl": "https://goias.gov.br/administracao/expresso-portal/",
+      "consultedUrls": [
+        "https://www.go.gov.br/",
+        "https://goias.gov.br/administracao/expresso-portal/",
+        "https://goias.gov.br/governo/wp-content/uploads/sites/11/2025/08/Termo-de-Uso-e-Politica-de-Privacidade-Portal-Expresso-Atualizada.pdf",
+        "https://goias.gov.br/administracao/portal-expresso-recebe-mais-de-55-milhoes-de-acessos-em-12-meses/"
+      ],
+      "evidenceSummary": "A página institucional da Sead descreve o Portal Expresso como reunião dos serviços estaduais. Os termos oficiais, página 3, identificam www.go.gov.br e a autenticação gov.br.",
+      "supportedFields": [
+        "name",
+        "description",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "A página inicial dinâmica não retornou texto legível, por isso a fonte passa a ser a descrição institucional efetivamente lida. Termos atualizados em maio/2025; não foram adotadas contagens antigas de serviços nem executado login."
+    },
+    {
+      "id": "saude-digital-goias",
+      "name": "Saúde Digital Goiás · prontuário, regulação e consultas",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://goias.gov.br/saude/saiba-como-acessar-os-servicos-digitais-da-saude-em-goias/",
+      "sourceUrl": "https://goias.gov.br/saude/saiba-como-acessar-os-servicos-digitais-da-saude-em-goias/",
+      "consultedUrls": [
+        "https://goias.gov.br/saude/saiba-como-acessar-os-servicos-digitais-da-saude-em-goias/"
+      ],
+      "evidenceSummary": "A matéria da SES, atualizada em 09/10/2026, descreve Meu PEP, fila de regulação, Canal Saúde e serviços do Cemac. O conteúdo corresponde à ficha.",
+      "supportedFields": [
+        "name",
+        "description",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Linhas 233–241. A disponibilidade de dados individuais depende do atendimento na rede; nenhum prontuário, fila individual ou pedido de medicamento foi acessado."
+    },
+    {
+      "id": "passe-livre-pcd-goias",
+      "name": "Passe Livre da Pessoa com Deficiência · Goiás",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://goias.gov.br/social/passe-livre-da-pessoa-com-deficiencia/",
+      "sourceUrl": "https://goias.gov.br/social/passe-livre-da-pessoa-com-deficiencia/",
+      "consultedUrls": [
+        "https://goias.gov.br/social/passe-livre-da-pessoa-com-deficiencia/",
+        "https://goias.gov.br/social/perguntas-e-respostas-frequentes-passe-livre-intermunicipal-da-pessoa-com-deficiencia/"
+      ],
+      "evidenceSummary": "A página atualizada em 29/10/2026 confirma linhas intermunicipais, CadÚnico, laudo, residência, foto e WhatsApp. A FAQ oficial confirma identificação/CPF e o e-mail já cadastrado.",
+      "supportedFields": [
+        "name",
+        "description",
+        "phone",
+        "whatsappOnly",
+        "email",
+        "guidance",
+        "documents"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "A FAQ de 04/08/2026 diverge da página de 29/10/2026 sobre prazo; nenhum prazo foi acrescentado à ficha. Documentos e contatos foram lidos, sem testar elegibilidade, resposta ao e-mail ou emissão."
+    },
+    {
+      "id": "servicos-urbanos-solicitacao",
+      "name": "Serviços urbanos · iluminação, buracos, bueiros e limpeza",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-infraestrutura-e-obras/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-infraestrutura-e-obras/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/estrutura/secretaria-de-infraestrutura-e-obras/"
+      ],
+      "evidenceSummary": "A Secretaria publica 61 99303-4608, infraeobras@, horário 08h–12h/13h–17h e Rua 16, Quadra 31, Setor 02. O telefone adicional 61 3613-9458 aparece especificamente na Recepção. A página também descreve iluminação, limpeza, vias e bueiros.",
+      "supportedFields": [
+        "name",
+        "description",
+        "phone",
+        "extraPhone",
+        "email",
+        "hours",
+        "address"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Horário mantido é do contato administrativo; setores operacionais podem ter expediente diferente."
+    },
+    {
+      "id": "defensoria-aguas-lindas",
+      "name": "Defensoria Pública · Mediação e Cidadania",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www2.defensoria.go.def.br/unidades-de-atendimento",
+      "sourceUrl": "https://www2.defensoria.go.def.br/unidades-de-atendimento",
+      "consultedUrls": [
+        "https://www2.defensoria.go.def.br/unidades-de-atendimento"
+      ],
+      "evidenceSummary": "O diretório da DPE-GO lista o Centro de Referência em Mediação e Cidadania em Águas Lindas no endereço já cadastrado, atendimento de segunda a sexta das 8h às 18h e Central Virtual (62) 3602-1224. A mesma página anuncia outra unidade com início previsto em 17/12/2026, posterior à consulta; ela não substitui os dados do centro já listado.",
+      "supportedFields": [
+        "name",
+        "description",
+        "guidance",
+        "address",
+        "phone",
+        "hours",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Diretório oficial lido em 14/12/2026. Não houve contato telefônico nem visita. Não antecipar a abertura da nova unidade ou trocar o endereço do Centro de Referência pela unidade anunciada para 17/12."
+    },
+    {
+      "id": "tjgo-balcao-virtual",
+      "name": "Balcão Virtual · TJGO",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.tjgo.jus.br/index.php/bc-virtual",
+      "sourceUrl": "https://www.tjgo.jus.br/index.php/bc-virtual",
+      "consultedUrls": [
+        "https://www.tjgo.jus.br/index.php/bc-virtual",
+        "https://www.tjgo.jus.br/index.php/processos/consulta-processual/"
+      ],
+      "evidenceSummary": "O TJGO descreve atendimento por videoconferência com a unidade escolhida e publica atendimento ao público de segunda a sexta, das 12h às 18h. O rodapé institucional confirma a central (62) 3216-2000. A ficha mantém a ressalva de variação específica por unidade.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "phone",
+        "hours",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Orientação e horários publicados foram lidos; não foi iniciada videoconferência nem realizada ligação a uma unidade."
+    },
+    {
+      "id": "tjgo-consulta-processual",
+      "name": "Consulta Processual · TJGO",
+      "status": "partial",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.tjgo.jus.br/index.php/processos/consulta-processual/",
+      "sourceUrl": "https://www.tjgo.jus.br/index.php/processos/consulta-processual/",
+      "consultedUrls": [
+        "https://www.tjgo.jus.br/index.php/processos/consulta-processual/",
+        "https://projudi.tjgo.jus.br/BuscaProcesso?PaginaAtual=4&TipoConsultaProcesso=24"
+      ],
+      "evidenceSummary": "A página oficial de consulta encaminha ao Projudi. O destino abriu a tela pública Busca de Processos, com instruções de numeração e campos para processo, inquérito/TCO, parte e CPF/CNPJ. Isso confirma o serviço público indicado pela ficha além da simples existência do menu.",
+      "supportedFields": [
+        "description",
+        "sourceUrl",
+        "actionUrl",
+        "guidance: existência de consulta pública"
+      ],
+      "unconfirmedFields": [
+        "guidance: regras específicas de exibição de processos sob sigilo"
+      ],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Foi lida a tela pública de consulta acessada pelo portal oficial. Não se pesquisou pessoa, processo ou CPF; as restrições de um processo concreto não foram testadas."
+    },
+    {
+      "id": "creches-lista-espera",
+      "name": "Creches municipais · vagas e lista de espera",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aguaslindasdegoias.go.gov.br/lista-de-espera-em-creches/",
+      "sourceUrl": "https://aguaslindasdegoias.go.gov.br/lista-de-espera-em-creches/",
+      "consultedUrls": [
+        "https://aguaslindasdegoias.go.gov.br/lista-de-espera-em-creches/"
+      ],
+      "evidenceSummary": "A página municipal apresenta o Guia de Acesso às Vagas pela Gerência de Matrículas Escolares e os critérios de prioridade, com referência à consulta incorporada de vagas/lista de espera.",
+      "supportedFields": [
+        "name",
+        "description",
+        "actionUrl",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Nenhuma vaga individual ou posição na fila foi consultada."
+    },
+    {
+      "id": "vigilancia-saude-municipal",
+      "name": "Vigilância em Saúde · sanitária, endemias e zoonoses",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1606",
+      "sourceUrl": "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1606",
+      "consultedUrls": [
+        "https://legislacao.aguaslindasdegoias.go.gov.br/leis/1606",
+        "https://aguaslindasdegoias.go.gov.br/contatos/"
+      ],
+      "evidenceSummary": "A Lei 1.851/2026 cria a Secretaria de Vigilância em Saúde e enumera vigilâncias epidemiológica, sanitária, ambiental, do trabalhador e zoonoses. A página de contatos publica e-mail específico vigilanciasaude@aguaslindasdegoias.go.gov.br, sem telefone válido na seção do órgão.",
+      "supportedFields": [
+        "name",
+        "description",
+        "guidance"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "guidance",
+        "email",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Não há telefone único válido divulgado para toda a Secretaria na página de contatos; não usar o placeholder 61 00000-0000."
+    },
+    {
+      "id": "alistamento-militar",
+      "name": "Alistamento Militar · serviço oficial",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/alistar-se-no-servico-militar-obrigatorio",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/alistar-se-no-servico-militar-obrigatorio",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/alistar-se-no-servico-militar-obrigatorio"
+      ],
+      "evidenceSummary": "O serviço do Ministério da Defesa informa o alistamento obrigatório, a janela anual de acesso online e a procura da Junta de Serviço Militar fora do prazo. Confirma o endereço alistamento.eb.mil.br/alistamento. A ficha corretamente remete às regras atuais em vez de prometer inscrição online aberta em dezembro.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Fluxo oficial e orientação para Junta foram lidos. Não houve alistamento nem confirmação de atendimento de uma Junta local."
+    },
+    {
+      "id": "pe-de-meia",
+      "name": "Pé-de-Meia · consulta do estudante",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://estudante.pedemeia.mec.gov.br/",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/consultar-elegibilidade-para-o-programa-pe-de-meia",
+      "consultedUrls": [
+        "https://estudante.pedemeia.mec.gov.br/",
+        "https://www.gov.br/pt-br/servicos/consultar-elegibilidade-para-o-programa-pe-de-meia"
+      ],
+      "evidenceSummary": "O serviço oficial do MEC descreve a consulta da participação no Pé-de-Meia, fornece o link estudante.pedemeia.mec.gov.br e orienta entrar com gov.br. O portal do estudante não ficou acessível pela ferramenta; a descrição do serviço federal ficou legível e também publica canais de apoio do MEC.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "A página contém critérios e datas de 2025 que não foram tratados como regras vigentes de 2026. A ficha limita-se à finalidade e ao canal de consulta. Não houve login, consulta de estudante ou confirmação de pagamento."
+    },
+    {
+      "id": "fies",
+      "name": "Fies · financiamento estudantil",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/obter-financiamento-do-fies",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/obter-financiamento-do-fies",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/obter-financiamento-do-fies"
+      ],
+      "evidenceSummary": "A descrição do MEC confirma financiamento para graduação em instituições privadas, acesso ao processo seletivo e contratação com obrigações. A orientação da ficha para consultar o edital e diferenciar financiamento de bolsa permanece apropriada.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "O conteúdo inclui calendário antigo, que não foi convertido em prazo atual. Não houve inscrição, simulação financeira nem validação de edital aberto em 14/12/2026."
+    },
+    {
+      "id": "sisu",
+      "name": "Sisu · vagas em universidades públicas",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/inscrever-se-no-sisu-sistema-de-selecao-unificada",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/inscrever-se-no-sisu-sistema-de-selecao-unificada",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/inscrever-se-no-sisu-sistema-de-selecao-unificada"
+      ],
+      "evidenceSummary": "O MEC descreve seleção para vagas em instituições públicas de ensino superior, uso do Enem, acesso com gov.br e o sistema sisualuno.mec.gov.br. A ficha remete corretamente ao edital vigente para saber quais edições do Enem e etapas se aplicam.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "A página contém referências de edições anteriores. Foram confirmados finalidade e canal, sem declarar calendário ou aceitar como atual uma edição antiga do Enem. Nenhuma inscrição foi feita."
+    },
+    {
+      "id": "prouni",
+      "name": "Prouni · bolsas em faculdades particulares",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/obter-bolsa-de-estudo-do-prouni",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/obter-bolsa-de-estudo-do-prouni",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/obter-bolsa-de-estudo-do-prouni"
+      ],
+      "evidenceSummary": "A descrição oficial do MEC confirma bolsas integrais e parciais em instituições privadas, acesso pelo sistema prounialuno.mec.gov.br e apresentação de documentos conforme as condições do processo. A ficha preserva a necessidade de consultar edital e prazos atuais.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Não foram reutilizadas datas antigas publicadas na página como calendário vigente. Não houve inscrição, envio de documentos ou avaliação de elegibilidade."
+    },
+    {
+      "id": "aprenda-mais-mec",
+      "name": "Aprenda Mais · cursos gratuitos do MEC",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://aprendamais.mec.gov.br/mod/page/view.php?id=100&lang=pt_br",
+      "sourceUrl": "https://aprendamais.mec.gov.br/mod/page/view.php?id=100&lang=pt_br",
+      "consultedUrls": [
+        "https://aprendamais.mec.gov.br/mod/page/view.php?id=100&lang=pt_br"
+      ],
+      "evidenceSummary": "A apresentação oficial da plataforma confirma cursos online abertos e gratuitos da Rede Federal, sem tutoria, e certificado conforme cumprimento de critérios de aprovação e prazo mínimo. As informações da ficha sobre catálogo, condições e certificação correspondem ao conteúdo lido.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Foram lidas as regras gerais da plataforma. Não houve matrícula, realização de curso ou emissão de certificado."
+    },
+    {
+      "id": "escola-virtual-governo",
+      "name": "Escola Virtual de Governo · cursos gratuitos",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/inscrever-se-em-cursos-autoinstrucionais-na-escola-virtual-de-governo",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/inscrever-se-em-cursos-autoinstrucionais-na-escola-virtual-de-governo",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/inscrever-se-em-cursos-autoinstrucionais-na-escola-virtual-de-governo"
+      ],
+      "evidenceSummary": "O serviço oficial confirma cursos gratuitos da EV.G coordenada pela Enap para cidadãos e servidores, inscrição na plataforma e certificado mediante aprovação e cumprimento das condições do curso. O endereço escolavirtual.gov.br está indicado na fonte.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Regras gerais conferidas sem inscrição em curso, acesso a aulas ou emissão de certificado."
+    },
+    {
+      "id": "valores-a-receber-bc",
+      "name": "Valores a Receber · dinheiro esquecido",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.bcb.gov.br/meubc/valores-a-receber",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/consultar-e-solicitar-a-devolucao-de-valores-a-receber",
+      "consultedUrls": [
+        "https://www.bcb.gov.br/meubc/valores-a-receber",
+        "https://www.gov.br/pt-br/servicos/consultar-e-solicitar-a-devolucao-de-valores-a-receber"
+      ],
+      "evidenceSummary": "A descrição oficial do Banco Central confirma valores esquecidos em instituições, consulta em valoresareceber.bcb.gov.br e autenticação gov.br prata ou ouro com duas etapas para acessar valores e solicitar devolução. Distingue as regras para pessoa jurídica e falecidos. A página original do BC expôs apenas aplicação dependente de JavaScript.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceUrl",
+        "sourceCheckedAt"
+      ],
+      "limitation": "Condições de acesso foram lidas em fonte do próprio BC no gov.br. Não houve consulta de CPF, saldo, pessoa falecida ou pedido de devolução."
+    },
+    {
+      "id": "registrato-emprestimos-scr",
+      "name": "Registrato · empréstimos e financiamentos",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/obter-relatorio-do-sistema-de-informacoes-de-credito-scr",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/obter-relatorio-do-sistema-de-informacoes-de-credito-scr",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/obter-relatorio-do-sistema-de-informacoes-de-credito-scr"
+      ],
+      "evidenceSummary": "O Banco Central descreve o relatório SCR como registro de dívidas e operações de crédito com bancos e financeiras, útil também para identificar contratos não reconhecidos. Confirma acesso ao Meu BC e orientação para procurar a instituição responsável em caso de inconsistência.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Conteúdo e canal conferidos na página pública. Não houve autenticação, emissão de relatório sigiloso ou consulta de contratos."
+    },
+    {
+      "id": "registrato-contas-ccs",
+      "name": "Registrato · contas e relacionamentos bancários",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/gerar-relatorio-de-contas-e-investimentos-ccs",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/gerar-relatorio-de-contas-e-investimentos-ccs",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/gerar-relatorio-de-contas-e-investimentos-ccs"
+      ],
+      "evidenceSummary": "O Banco Central descreve o relatório CCS como relação de instituições em que uma pessoa tem ou teve contas e outros vínculos, com datas, sem saldos ou movimentações. Confirma o Meu BC e a orientação de verificar com a instituição relacionamentos desconhecidos.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Página pública lida sem autenticação ou emissão de relatório. Não houve consulta de relacionamentos bancários de qualquer pessoa."
+    },
+    {
+      "id": "reclamacao-bancos-bc",
+      "name": "Banco Central · reclamar contra bancos",
+      "status": "confirmed",
+      "attemptedAt": "2026-12-14",
+      "sourceCheckedAt": "14/12/2026",
+      "originalSourceUrl": "https://www.gov.br/pt-br/servicos/registrar-reclamacao-contra-instituicao-supervisionada-pelo-banco-central",
+      "sourceUrl": "https://www.gov.br/pt-br/servicos/registrar-reclamacao-contra-instituicao-supervisionada-pelo-banco-central",
+      "consultedUrls": [
+        "https://www.gov.br/pt-br/servicos/registrar-reclamacao-contra-instituicao-supervisionada-pelo-banco-central"
+      ],
+      "evidenceSummary": "O serviço do Banco Central confirma reclamações contra instituições supervisionadas, conta gov.br prata ou ouro com duas etapas para pessoa física e resposta pela instituição reclamada. Esclarece que o BC não resolve individualmente o contrato e aponta SAC, ouvidoria, Procon e Consumidor.gov.br.",
+      "supportedFields": [
+        "description",
+        "guidance",
+        "sourceUrl",
+        "actionUrl"
+      ],
+      "unconfirmedFields": [],
+      "changedFields": [
+        "sourceCheckedAt"
+      ],
+      "limitation": "Orientações e requisitos gerais conferidos sem login ou envio de reclamação. Não houve avaliação de contrato, instituição ou caso individual."
+    }
+  ]
+}

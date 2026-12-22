@@ -70,3 +70,20 @@ it("preloads only the planner when a service route is about to be opened", () =>
   fireEvent.pointerEnter(screen.getByRole("button", { name: /Planejar rota/i }));
   expect(plannerPreload).toHaveBeenCalledWith("/planejar");
 });
+
+it("mostra a consulta da fonte sem ocultar a conferência anterior", () => {
+  showService({ ...baseService, verifiedAt: "01/10/2026", sourceCheckedAt: "14/12/2026" });
+  expect(screen.getByRole("link", {
+    name: /conferido em 01\/10\/2026.*fonte consultada em 14\/12\/2026/,
+  })).toBeTruthy();
+});
+
+it.each([
+  { verifiedAt: undefined, sourceCheckedAt: "14/12/2026", dates: " · fonte consultada em 14/12/2026" },
+  { verifiedAt: "01/10/2026", sourceCheckedAt: undefined, dates: " · conferido em 01/10/2026" },
+  { verifiedAt: undefined, sourceCheckedAt: undefined, dates: " · data de conferência não informada" },
+  { verifiedAt: "14/12/2026", sourceCheckedAt: "14/12/2026", dates: " · conferido em 14/12/2026" },
+])("apresenta somente as datas declaradas: $dates", ({ verifiedAt, sourceCheckedAt, dates }) => {
+  showService({ ...baseService, verifiedAt, sourceCheckedAt });
+  expect(screen.getByRole("link", { name: `Fonte: ${baseService.sourceLabel}${dates}` })).toBeTruthy();
+});
